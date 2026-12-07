@@ -67,8 +67,8 @@ android {
         applicationId = "com.rafal.impostorparty"
         minSdk = 26
         targetSdk = 36
-        versionCode = 29
-        versionName = "1.1.17"
+        versionCode = 31
+        versionName = "1.1.19"
     }
     buildFeatures {
         compose = true

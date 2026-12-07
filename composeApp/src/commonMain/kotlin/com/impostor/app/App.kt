@@ -64,6 +64,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -255,6 +256,9 @@ internal val routeStackSaver = listSaver<List<Route>, String>(
 fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     var route by rememberSaveable(stateSaver = routeSaver) { mutableStateOf<Route>(Route.Home) }
     var routeBackStack by rememberSaveable(stateSaver = routeStackSaver) { mutableStateOf(emptyList()) }
+    var homeIntroStarted by rememberSaveable { mutableStateOf(false) }
+    val animateHomeIntro = !homeIntroStarted
+    SideEffect { homeIntroStarted = true }
     fun navigateTo(destination: Route) {
         if (route != destination) {
             routeBackStack = routeBackStack + route
@@ -270,6 +274,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             route = Route.Home
         }
     }
+    PlatformBackHandler(enabled = route != Route.Home, onBack = ::navigateBack)
     var launchSoundRequested by rememberSaveable { mutableStateOf(false) }
     val launchSoundPlayer = remember { platformLaunchSoundPlayer() }
     var holidaySequencePhase by remember { mutableStateOf(HomeHolidaySequencePhase.IDLE) }
@@ -598,12 +603,14 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             color = Color.Transparent,
             modifier = Modifier.fillMaxSize().then(
                 if (route == Route.Premium) Modifier
+                else if (route == Route.Home) Modifier.windowInsetsPadding(homeScreenWindowInsets())
                 else Modifier.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
             ),
         ) {
             AnimatedContent(route) { current ->
                 when (current) {
                     Route.Home -> HomeScreen(players, impostorCount, hintsEnabled, error,
+                        animateIntro = animateHomeIntro,
                         selectedCategorySummary = categories.filter { it.id in selectedCategories }
                             .map { it.displayName }.takeIf { it.isNotEmpty() }?.joinToString(", "),
                         onPlayers = { navigateTo(Route.Players) }, onCategories = { navigateTo(Route.Categories) },
@@ -1162,6 +1169,7 @@ private fun Shell(
     impostorCount: Int,
     hintsEnabled: Boolean,
     error: SetupValidation.Reason?,
+    animateIntro: Boolean,
     selectedCategorySummary: String?,
     holidaySequencePhase: HomeHolidaySequencePhase,
     onPlayers: () -> Unit,
@@ -1219,21 +1227,21 @@ private fun Shell(
                     Modifier.weight(1f).padding(top = 56.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    HomeReveal(index = 0, height = 20.dp) {
+                    HomeReveal(index = 0, height = 20.dp, animateIntro = animateIntro) {
                         Text(stringResource(Res.string.home_tagline), color = Frost.copy(alpha = .78f),
                             fontSize = 11.sp, letterSpacing = 5.sp, textAlign = TextAlign.Center)
                     }
                     Spacer(Modifier.height(8.dp))
-                    HomeReveal(index = 1, height = 1.dp) {
+                    HomeReveal(index = 1, height = 1.dp, animateIntro = animateIntro) {
                         LongPressLogo(onLongPress = onHolidayLongPress, onTripleTap = onShowSexCategoryIntro)
                     }
                     Spacer(Modifier.height(10.dp))
                     val playingNow = remember { playersOnline(currentLocalMoment()) }
-                    HomeReveal(index = 2, height = 20.dp) {
+                    HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
                         Text("${stringResource(Res.string.home_playing_now)}: $playingNow",
                             color = Cyan, fontSize = 13.sp, letterSpacing = 2.sp)
                     }
-                    HomeReveal(index = 3, height = 1.dp) {
+                    HomeReveal(index = 3, height = 1.dp, animateIntro = animateIntro) {
                         Box(
                             Modifier.fullWidthHolidayLane(screenWidth, 24.dp)
                                 .fillMaxWidth().aspectRatio(1125f / 647f),
@@ -1252,21 +1260,21 @@ private fun Shell(
                         .graphicsLayer { translationX = buttonOffset.value * screenWidthPx },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HomeReveal(index = 4, height = 88.dp) {
+                    HomeReveal(index = 4, height = 88.dp, animateIntro = animateIntro) {
                         FrostSettingButton(stringResource(Res.string.home_players), players.size.toString(),
                             onPlayers, autoPulse = true, pulseDelayMillis = 0L)
                     }
-                    HomeReveal(index = 5, height = 88.dp) {
+                    HomeReveal(index = 5, height = 88.dp, animateIntro = animateIntro) {
                         FrostSettingButton(stringResource(Res.string.home_categories), "→", onCategories,
                             autoPulse = true, pulseDelayMillis = 600L,
                             subtitle = selectedCategorySummary?.let {
                                 stringResource(Res.string.home_selected_category, it)
                             })
                     }
-                    HomeReveal(index = 6, height = 72.dp) {
+                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
                         FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
                     }
-                    HomeReveal(index = 7, height = 88.dp) {
+                    HomeReveal(index = 7, height = 88.dp, animateIntro = animateIntro) {
                         FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
                     }
                     error?.let { reason ->
@@ -1278,23 +1286,23 @@ private fun Shell(
                             SetupValidation.Reason.DUPLICATE_PLAYER_NAMES -> stringResource(Res.string.validation_duplicate_player_names)
                             SetupValidation.Reason.EMPTY_PLAYER_NAME -> stringResource(Res.string.validation_empty_player_name)
                         }
-                        HomeReveal(index = 8, height = 24.dp) {
+                        HomeReveal(index = 8, height = 24.dp, animateIntro = animateIntro) {
                             Text(stringResource(Res.string.home_validation_error, reasonLabel),
                                 color = Color(0xFFFFA5B3), fontSize = 13.sp)
                         }
                     }
-                    HomeReveal(index = 9, height = snowmanLaneHeight) {
+                    HomeReveal(index = 9, height = snowmanLaneHeight, animateIntro = animateIntro) {
                         SnowmanLane(
                             height = snowmanLaneHeight,
                             modifier = Modifier.fullWidthHolidayLane(screenWidth, screenWidth / 2 + 12.dp),
                         )
                     }
-                    HomeReveal(index = 10, height = 56.dp) {
+                    HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
                         FrostButton(stringResource(Res.string.play), onStart, Modifier.fillMaxWidth(),
                             style = FrostButtonStyle.Primary, autoPulse = true, pulseDelayMillis = 1200L)
                     }
                     Spacer(Modifier.height(10.dp))
-                    HomeReveal(index = 11, height = 56.dp) {
+                    HomeReveal(index = 11, height = 56.dp, animateIntro = animateIntro) {
                         FrostButton(stringResource(Res.string.unlock_full_version), onCodes, Modifier.fillMaxWidth(),
                             style = FrostButtonStyle.Subtle, autoPulse = true, pulseDelayMillis = 1800L)
                     }
@@ -1302,7 +1310,7 @@ private fun Shell(
                     val uriHandler = LocalUriHandler.current
                     val creatorLinkInteractionSource = remember { MutableInteractionSource() }
                     val isCreatorLinkHovered by creatorLinkInteractionSource.collectIsHoveredAsState()
-                    HomeReveal(index = 12, height = 16.dp) {
+                    HomeReveal(index = 12, height = 16.dp, animateIntro = animateIntro) {
                         Text(
                             "Made by CodeWithHoney",
                             color = Frost.copy(alpha = if (isCreatorLinkHovered) .78f else .56f),
@@ -1314,7 +1322,7 @@ private fun Shell(
                                 },
                         )
                     }
-                    HomeReveal(index = 13, height = 14.dp) {
+                    HomeReveal(index = 13, height = 14.dp, animateIntro = animateIntro) {
                         Text(
                             "v${appVersion()}",
                             color = Frost.copy(alpha = .42f),
@@ -1327,18 +1335,21 @@ private fun Shell(
         } else Column(
             modifier = Modifier.fillMaxSize()
                 .imePadding()
-                .padding(vertical = verticalPadding),
+                .padding(
+                    top = verticalPadding,
+                    bottom = homeScreenBottomPadding(verticalPadding),
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                HomeReveal(index = 0, height = 20.dp) {
+                HomeReveal(index = 0, height = 20.dp, animateIntro = animateIntro) {
                     Text(stringResource(Res.string.home_tagline), color = Frost.copy(alpha = .78f), fontSize = 11.sp, letterSpacing = 5.sp)
                 }
                 Spacer(Modifier.height(8.dp))
-                HomeReveal(index = 1, height = 1.dp) {
+                HomeReveal(index = 1, height = 1.dp, animateIntro = animateIntro) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         LongPressLogo(
                             onLongPress = onHolidayLongPress,
@@ -1357,7 +1368,7 @@ private fun Shell(
                 }
                 Spacer(Modifier.height(10.dp))
                 val playingNow = remember { playersOnline(currentLocalMoment()) }
-                HomeReveal(index = 2, height = 20.dp) {
+                HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
                     Text(
                         "${stringResource(Res.string.home_playing_now)}: $playingNow",
                         color = Cyan,
@@ -1365,7 +1376,7 @@ private fun Shell(
                         letterSpacing = 2.sp,
                     )
                 }
-                HomeReveal(index = 3, height = 1.dp) {
+                HomeReveal(index = 3, height = 1.dp, animateIntro = animateIntro) {
                     Box(
                         Modifier.layout { measurable, constraints ->
                             val placeable = measurable.measure(constraints)
@@ -1390,7 +1401,7 @@ private fun Shell(
                     },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HomeReveal(index = 4, height = 88.dp) {
+                    HomeReveal(index = 4, height = 88.dp, animateIntro = animateIntro) {
                         FrostSettingButton(
                             stringResource(Res.string.home_players),
                             players.size.toString(),
@@ -1399,7 +1410,7 @@ private fun Shell(
                             pulseDelayMillis = 0L,
                         )
                     }
-                    HomeReveal(index = 5, height = 88.dp) {
+                    HomeReveal(index = 5, height = 88.dp, animateIntro = animateIntro) {
                         FrostSettingButton(
                             stringResource(Res.string.home_categories),
                             "→",
@@ -1411,10 +1422,10 @@ private fun Shell(
                             },
                         )
                     }
-                    HomeReveal(index = 6, height = 72.dp) {
+                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
                         FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
                     }
-                    HomeReveal(index = 7, height = 88.dp) {
+                    HomeReveal(index = 7, height = 88.dp, animateIntro = animateIntro) {
                         FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
                     }
                     val validationMessage = error?.let { reason ->
@@ -1429,7 +1440,7 @@ private fun Shell(
                         stringResource(Res.string.home_validation_error, reasonLabel)
                     }
                     if (validationMessage != null) {
-                        HomeReveal(index = 8, height = 24.dp) {
+                        HomeReveal(index = 8, height = 24.dp, animateIntro = animateIntro) {
                             Text(
                                 validationMessage,
                                 color = Color(0xFFFFA5B3),
@@ -1445,10 +1456,10 @@ private fun Shell(
                 },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                HomeReveal(index = 9, height = snowmanLaneHeight) {
+                HomeReveal(index = 9, height = snowmanLaneHeight, animateIntro = animateIntro) {
                     SnowmanLane(height = snowmanLaneHeight)
                 }
-                HomeReveal(index = 10, height = 56.dp) {
+                HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
                     FrostButton(
                         text = stringResource(Res.string.play),
                         onClick = onStart,
@@ -1459,7 +1470,7 @@ private fun Shell(
                     )
                 }
                 Spacer(Modifier.height(18.dp))
-                HomeReveal(index = 11, height = 56.dp) {
+                HomeReveal(index = 11, height = 56.dp, animateIntro = animateIntro) {
                     FrostButton(
                         text = stringResource(Res.string.unlock_full_version),
                         onClick = onCodes,
@@ -1473,7 +1484,7 @@ private fun Shell(
                 val uriHandler = LocalUriHandler.current
                 val creatorLinkInteractionSource = remember { MutableInteractionSource() }
                 val isCreatorLinkHovered by creatorLinkInteractionSource.collectIsHoveredAsState()
-                HomeReveal(index = 12, height = 16.dp) {
+                HomeReveal(index = 12, height = 16.dp, animateIntro = animateIntro) {
                     Text(
                         "Made by CodeWithHoney",
                         color = Frost.copy(alpha = if (isCreatorLinkHovered) .78f else .56f),
@@ -1486,7 +1497,7 @@ private fun Shell(
                             },
                     )
                 }
-                HomeReveal(index = 13, height = 14.dp) {
+                HomeReveal(index = 13, height = 14.dp, animateIntro = animateIntro) {
                     Text(
                         "v${appVersion()}",
                         color = Frost.copy(alpha = .42f),
@@ -1501,6 +1512,7 @@ private fun Shell(
         HomeReveal(
             index = 0,
             height = 52.dp,
+            animateIntro = animateIntro,
             modifier = Modifier.align(Alignment.TopStart).padding(20.dp).size(52.dp),
         ) {
             FrostButton(
@@ -1835,12 +1847,13 @@ private fun WalkingLadyOverlay(onDismiss: () -> Unit) {
 private fun HomeReveal(
     index: Int,
     height: androidx.compose.ui.unit.Dp,
+    animateIntro: Boolean,
     modifier: Modifier = Modifier.fillMaxWidth(),
     content: @Composable () -> Unit,
 ) {
     Box(modifier.heightIn(min = height), contentAlignment = Alignment.Center) {
         AnimatedVisibility(
-            visibleState = remember { MutableTransitionState(false).apply { targetState = true } },
+            visibleState = remember { MutableTransitionState(!animateIntro).apply { targetState = true } },
             enter = fadeIn(
                 animationSpec = tween(
                     durationMillis = 500,
