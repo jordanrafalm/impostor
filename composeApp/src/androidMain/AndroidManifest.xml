@@ -11,6 +11,7 @@
         android:theme="@style/Theme.Impostor">
         <activity
             android:name="com.impostor.app.MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

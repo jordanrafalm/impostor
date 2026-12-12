@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">كلاسيكي</string>
+    <string name="duel_mode_classic_players">٣ لاعبين أو أكثر</string>
+    <string name="duel_mode_duel">مبارزة</string>
+    <string name="duel_mode_duel_players">لاعبان</string>
     <string name="app_language_code">ar</string>
     <string name="home_tagline">الجزء</string>
     <string name="home_players">لاعبون</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">لم يتمكن من فتح المتجر. حاول مرة أخرى</string>
     <string name="sex_category_description">The SEX category contains more explicit adult prompts. يمكنك أن تُمكّنها من تحديد الفئات</string>
     <string name="ok">حسناً</string>
-    <string name="rules_title">كيف تلعب</string>
-    <string name="rules_step_1">1. Set up the players and category, then start the game.</string>
-    <string name="rules_step_2">2 - يحتفظ كل لاعب بالشاشة ليرى دوره وسرعته.</string>
-    <string name="rules_step_3">3 - العملاء يعرفون السرعة. يحاول المحتال التخمين دون أن يتخلى عن نفسه</string>
-    <string name="rules_step_4">4 - بعد الجولة، نناقش ونشير إلى من تعتقد هو المخادع.</string>
+    <string name="rules_title">كيف تلعب الوضع الكلاسيكي</string>
+    <string name="rules_step_1">١. اختر اللاعبين والفئة وعدد المحتالين، ثم اضغط «العب».</string>
+    <string name="rules_step_2">٢. مرّروا الهاتف بينكم. يضغط كل لاعب مطولًا على الشاشة ليرى دوره سرًّا.</string>
+    <string name="rules_step_3">٣. الأبرياء يرون الكلمة السرية. المحتال لا يعرفها وعليه أن يتظاهر بأنه يعرفها.</string>
+    <string name="rules_step_4">٤. ناقشوا معًا، ثم أشيروا إلى من تظنون أنه المحتال.</string>
     <string name="close">CLOSE</string>
     <string name="comet_animation">النملة</string>
     <string name="walking_lady_animation">مسير السيدة المتحركة</string>

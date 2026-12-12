@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">The saved duel could not be accessed. Your last action may not have been saved.</string>
+    <string name="duel_storage_retry">RETRY</string>
+    <string name="duel_storage_discard">ABANDON SAVED MATCH</string>
+</resources>

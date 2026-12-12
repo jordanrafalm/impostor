@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">Δεν ήταν δυνατή η πρόσβαση στην αποθηκευμένη μονομαχία. Η τελευταία ενέργεια ίσως δεν αποθηκεύτηκε.</string>
+    <string name="duel_storage_retry">ΔΟΚΙΜΑΣΤΕ ΞΑΝΑ</string>
+    <string name="duel_storage_discard">ΕΓΚΑΤΑΛΕΙΨΗ ΑΠΟΘΗΚΕΥΜΕΝΗΣ ΜΟΝΟΜΑΧΙΑΣ</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">НОВИЙ РЕЖИМ ГРИ</string>
+    <string name="duel_promo_subtitle">Двобій для двох гравців</string>
+    <string name="duel_promo_f1_title">2 гравці</string>
+    <string name="duel_promo_f1_text">Віч-на-віч на одному телефоні</string>
+    <string name="duel_promo_f2_title">Блеф і дедукція</string>
+    <string name="duel_promo_f2_text">Переконайте суперника, що знаєте слово</string>
+    <string name="duel_promo_f3_title">Гра до %1$d очок</string>
+    <string name="duel_promo_f3_text">Двобій, сповнений емоцій і поворотів</string>
+    <string name="duel_promo_try">СПРОБУЙ DUEL</string>
+    <string name="duel_promo_later">ПІЗНІШЕ</string>
+</resources>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">ΝΕΟΣ ΤΡΟΠΟΣ ΠΑΙΧΝΙΔΙΟΥ</string>
+    <string name="duel_promo_subtitle">Μονομαχία για δύο παίκτες</string>
+    <string name="duel_promo_f1_title">2 παίκτες</string>
+    <string name="duel_promo_f1_text">Πρόσωπο με πρόσωπο σε ένα τηλέφωνο</string>
+    <string name="duel_promo_f2_title">Μπλόφα και παραγωγή συμπερασμάτων</string>
+    <string name="duel_promo_f2_text">Πείσε τον αντίπαλο ότι ξέρεις τη λέξη</string>
+    <string name="duel_promo_f3_title">Παίξτε μέχρι %1$d πόντους</string>
+    <string name="duel_promo_f3_text">Μια μονομαχία γεμάτη συγκίνηση και ανατροπές</string>
+    <string name="duel_promo_try">ΔΟΚΙΜΑΣΕ ΤΟ DUEL</string>
+    <string name="duel_promo_later">ΑΡΓΟΤΕΡΑ</string>
+</resources>

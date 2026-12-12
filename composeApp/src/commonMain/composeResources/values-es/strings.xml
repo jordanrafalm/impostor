@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ jugadores</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 jugadores</string>
     <string name="app_language_code">es</string>
     <string name="home_tagline">PARTE GAME</string>
     <string name="home_players">Jugadores</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">No podía abrir la tienda. Por favor, inténtalo de nuevo.</string>
     <string name="sex_category_description">La categoría SEX contiene indicaciones más explícitas para adultos. Puede habilitarlo en la configuración de la categoría.</string>
     <string name="ok">OK</string>
-    <string name="rules_title">Cómo jugar</string>
-    <string name="rules_step_1">1. Establecer los jugadores y la categoría, luego comenzar el juego.</string>
-    <string name="rules_step_2">2. Cada jugador sostiene la pantalla para ver su papel y su rapidez.</string>
-    <string name="rules_step_3">3. Los agentes conocen el aviso. El impostor intenta adivinarlo sin darse por vencido.</string>
-    <string name="rules_step_4">4. Después de la ronda, discuta y señala quién cree que es el impostor.</string>
+    <string name="rules_title">CÓMO JUGAR AL MODO CLÁSICO</string>
+    <string name="rules_step_1">1. Elige jugadores, categoría y número de impostores, y pulsa Jugar.</string>
+    <string name="rules_step_2">2. Pasaos el móvil. Cada jugador mantiene pulsada la pantalla para ver su rol en secreto.</string>
+    <string name="rules_step_3">3. Los inocentes ven la palabra secreta. El impostor no la conoce y debe fingir que sí.</string>
+    <string name="rules_step_4">4. Debatid juntos y señalad a quién creéis que es el impostor.</string>
     <string name="close">CLOSE</string>
     <string name="comet_animation">Animación de cometa</string>
     <string name="walking_lady_animation">Animación de la señora caminando</string>

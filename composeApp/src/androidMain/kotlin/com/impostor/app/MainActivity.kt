@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.impostor.data.initializeBundledCatalog
+import com.impostor.data.initializeDuelSnapshotStore
 import com.impostor.data.initializePlatformStoreBilling
 
 class MainActivity : ComponentActivity() {
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
         currentActivity = this
         initializePreferenceStore(applicationContext)
         initializeBundledCatalog(applicationContext)
+        initializeDuelSnapshotStore(applicationContext)
         initializePlatformStoreBilling(this)
         enableEdgeToEdge()
         setContent { ImpostorApp(debugUnlockCategories = com.rafal.impostorparty.BuildConfig.DEBUG) }

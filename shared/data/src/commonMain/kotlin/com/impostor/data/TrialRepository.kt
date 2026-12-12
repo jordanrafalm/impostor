@@ -29,6 +29,20 @@ interface TrialStore {
     fun write(state: CachedTrialState)
 }
 
+/** A successful return acknowledges a synchronous persistence request. */
+interface DurableTrialStore : TrialStore {
+    fun writeDurably(state: CachedTrialState): Boolean
+}
+
+/**
+ * Capability for an idempotent [TrialRepository]. Acknowledgement is true only
+ * when this ID was counted and its complete accounting state was flushed.
+ */
+interface DurableTrialAcknowledgement {
+    val supportsDurableTrialAccounting: Boolean
+    suspend fun acknowledgeRecordedGame(sessionId: String): Boolean
+}
+
 private class InMemoryTrialStore : TrialStore {
     private var value = CachedTrialState(0, null)
 
@@ -40,19 +54,33 @@ private class InMemoryTrialStore : TrialStore {
 }
 
 private val fallbackTrialStore = InMemoryTrialStore()
+private val trialMutex = Mutex()
 
 expect fun platformTrialStore(): TrialStore
 
 class TrialRepositoryImpl(
     private val store: TrialStore = platformTrialStore(),
-) : TrialRepository {
-    private val mutex = Mutex()
+) : TrialRepository, DurableTrialAcknowledgement {
     private val initial = store.read().toDomain()
     private val _state = MutableStateFlow(initial)
 
     override val state: StateFlow<TrialState> = _state.asStateFlow()
 
-    override suspend fun recordStartedGame(sessionId: String): TrialState = mutex.withLock {
+    override val supportsDurableTrialAccounting: Boolean
+        get() = store is DurableTrialStore
+
+    override suspend fun acknowledgeRecordedGame(sessionId: String): Boolean = trialMutex.withLock {
+        val durable = store as? DurableTrialStore ?: return@withLock false
+        val cached = store.read()
+        if (cached.lastStartedSessionId != sessionId && sessionId !in cached.countedSessionIds) {
+            return@withLock false
+        }
+        // Even a previously counted ID must be flushed: a prior write may have failed
+        // after changing the preferences' in-memory view.
+        durable.writeDurably(cached)
+    }
+
+    override suspend fun recordStartedGame(sessionId: String): TrialState = trialMutex.withLock {
         val cached = store.read()
         if (cached.lastStartedSessionId == sessionId || sessionId in cached.countedSessionIds) {
             return cached.toDomain().also { _state.value = it }
@@ -73,7 +101,7 @@ class TrialRepositoryImpl(
         return next.toDomain().also { _state.value = it }
     }
 
-    override suspend fun claimBlackFriday(): TrialState = mutex.withLock {
+    override suspend fun claimBlackFriday(): TrialState = trialMutex.withLock {
         val cached = store.read()
         val next = if (cached.blackFridayClaimed) cached else cached.copy(blackFridayClaimed = true)
         if (next != cached) store.write(next)

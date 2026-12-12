@@ -348,7 +348,7 @@ private class SharedPreferencesEntitlementStore(
 
 private class SharedPreferencesTrialStore(
 	private val preferences: SharedPreferences,
-) : TrialStore {
+) : DurableTrialStore {
 	override fun read(): CachedTrialState = preferences.getString(KEY_STATE, null)?.let(::decodeTrialState)
 		?: CachedTrialState(
 			startedGames = preferences.getInt(KEY_COMPLETED_GAMES, 0),
@@ -356,12 +356,16 @@ private class SharedPreferencesTrialStore(
 		)
 
 	override fun write(state: CachedTrialState) {
+		editor(state).apply()
+	}
+
+	override fun writeDurably(state: CachedTrialState): Boolean = editor(state).commit()
+
+	private fun editor(state: CachedTrialState): SharedPreferences.Editor =
 		preferences.edit()
 			.putString(KEY_STATE, encodeTrialState(state))
 			.putInt(KEY_COMPLETED_GAMES, state.startedGames)
 			.putString(KEY_LAST_SESSION_ID, state.lastStartedSessionId)
-			.apply()
-	}
 
 	private companion object {
 		// Keep legacy keys so an app update preserves the used trial allowance.

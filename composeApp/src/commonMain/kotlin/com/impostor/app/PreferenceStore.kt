@@ -13,6 +13,11 @@ internal expect fun platformPreferenceStore(): PreferenceStore
 
 internal object PreferenceKeys {
     const val SAVED_PLAYER_NAMES = "savedPlayerNames"
+    const val DUEL_PROMO_SEEN = "duelPromoSeen"
+    const val DUEL_PROMO_DUE = "duelPromoDueLaunch"
+    const val DUEL_PROMO_LAUNCHES = "duelPromoLaunches"
+    const val DUEL_FIRST_NAME = "duelFirstName"
+    const val DUEL_SECOND_NAME = "duelSecondName"
     const val SELECTED_CATEGORY_IDS = "selectedCategoryIds"
     const val SELECTED_CATEGORY = "selectedCategoryId"
     const val SEX_INTRO_ELIGIBILITY = "sexCategoryIntroEligibility"

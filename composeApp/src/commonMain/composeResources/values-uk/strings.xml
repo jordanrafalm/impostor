@@ -1,4 +1,8 @@
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ гравців</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 гравці</string>
     <string name="app_language_code">uk</string>
     <string name="home_tagline">ВЕЧІРКОВА ГРА</string>
     <string name="home_players">Гравці</string>
@@ -21,11 +25,11 @@
     <string name="review_open_failed">Не вдалося відкрити магазин. Спробуйте ще раз.</string>
     <string name="sex_category_description">Категорія SEX містить відвертіші слова для дорослих. Її можна ввімкнути в налаштуваннях категорій.</string>
     <string name="ok">OK</string>
-    <string name="rules_title">ЯК ГРАТИ</string>
-    <string name="rules_step_1">1. Налаштуйте гравців і категорію, потім почніть гру.</string>
-    <string name="rules_step_2">2. Кожен гравець утримує екран, щоб побачити свою роль і слово.</string>
-    <string name="rules_step_3">3. Агенти знають слово. Імпостер намагається вгадати його, не видавши себе.</string>
-    <string name="rules_step_4">4. Після раунду обговоріть і вкажіть, кого вважаєте імпостером.</string>
+    <string name="rules_title">ЯК ГРАТИ В РЕЖИМ CLASSIC</string>
+    <string name="rules_step_1">1. Оберіть гравців, категорію та кількість імпостерів і натисніть «Грати».</string>
+    <string name="rules_step_2">2. Передавайте телефон по колу. Кожен утримує екран, щоб таємно побачити свою роль.</string>
+    <string name="rules_step_3">3. Невинні бачать секретне слово. Імпостер його не знає і має вдавати, що знає.</string>
+    <string name="rules_step_4">4. Обговоріть разом і вкажіть, кого вважаєте імпостером.</string>
     <string name="close">ЗАКРИТИ</string>
     <string name="comet_animation">Анімація комети</string>
     <string name="walking_lady_animation">Анімація жінки, що йде</string>

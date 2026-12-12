@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">No se puede acceder al duelo guardado. Es posible que la última acción no se haya guardado.</string>
+    <string name="duel_storage_retry">REINTENTAR</string>
+    <string name="duel_storage_discard">ABANDONAR DUELO GUARDADO</string>
+</resources>

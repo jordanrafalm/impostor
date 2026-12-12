@@ -3,8 +3,12 @@ package com.impostor.app
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.FastOutLinearInEasing
@@ -68,6 +72,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.listSaver
@@ -100,6 +106,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -126,9 +133,22 @@ import com.impostor.data.syncedCatalogRepository
 import com.impostor.data.analyticsService
 import com.impostor.data.SubscriptionRepositoryImpl
 import com.impostor.data.TrialRepositoryImpl
+import com.impostor.data.ClassicDuelSessionCoordinator
+import com.impostor.data.ClassicDuelSessionResult
+import com.impostor.data.platformDuelSnapshotStore
 import com.impostor.domain.AnalyticsEvent
 import com.impostor.domain.GameSession
 import com.impostor.domain.GameSetup
+import com.impostor.domain.ClassicDuelGame
+import com.impostor.domain.ClassicDuelMatch
+import com.impostor.domain.ClassicDuelPlayer
+import com.impostor.domain.ClassicDuelPrompt
+import com.impostor.domain.ClassicDuelSetup
+import com.impostor.domain.ClassicDuelSetupValidation
+import com.impostor.domain.CLASSIC_DUEL_WINNING_SCORE
+import com.impostor.domain.CLASSIC_DUEL_MIN_TARGET_SCORE
+import com.impostor.domain.CLASSIC_DUEL_MAX_TARGET_SCORE
+import com.impostor.domain.validateClassicDuelSetup
 import com.impostor.domain.Player
 import com.impostor.domain.RandomSource
 import com.impostor.domain.Role
@@ -193,9 +213,45 @@ internal sealed interface Route {
     data object Players : Route
     data object Categories : Route
     data object Premium : Route
+    data object Duel : Route
     data class Reveal(val session: GameSession) : Route
     data class GameStart(val session: GameSession) : Route
 }
+
+internal enum class DuelDialog { STORAGE_ERROR, NO_PROMPTS, EXIT }
+
+internal fun currentDuelDialog(
+    storageError: Boolean,
+    noPrompts: Boolean,
+    exitRequested: Boolean,
+    onDuelRoute: Boolean,
+): DuelDialog? = when {
+    storageError -> DuelDialog.STORAGE_ERROR
+    onDuelRoute && noPrompts -> DuelDialog.NO_PROMPTS
+    onDuelRoute && exitRequested -> DuelDialog.EXIT
+    else -> null
+}
+
+internal fun duelCategoryUnlocked(categoryId: String, premium: Boolean, trialGranted: Boolean): Boolean =
+    categoryId in com.impostor.domain.AlwaysFreeCategoryIds || premium || trialGranted
+
+internal fun createClassicDuelSetup(
+    firstName: String,
+    secondName: String,
+    selectedCategories: Set<String>,
+    associations: Int,
+    targetScore: Int = CLASSIC_DUEL_WINNING_SCORE,
+): ClassicDuelSetup = ClassicDuelSetup(
+    players = listOf(firstName, secondName).mapIndexed { index, name ->
+        ClassicDuelPlayer("duel-$index", normalizePlayerName(name))
+    },
+    selectedCategoryIds = selectedCategories,
+    associationsPerPlayer = associations,
+    targetScore = targetScore,
+)
+
+internal fun duelPlayerName(input: String, defaultName: String): String =
+    input.ifBlank { defaultName }
 
 internal fun saveRoute(route: Route): List<String> =
         when (route) {
@@ -203,6 +259,7 @@ internal fun saveRoute(route: Route): List<String> =
             Route.Players -> listOf("players")
             Route.Categories -> listOf("categories")
             Route.Premium -> listOf("premium")
+            Route.Duel -> listOf("home")
             is Route.Reveal -> listOf("reveal") + saveGameSession(route.session)
             is Route.GameStart -> listOf("gameStart") + saveGameSession(route.session)
         }
@@ -256,6 +313,29 @@ internal val routeStackSaver = listSaver<List<Route>, String>(
 fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     var route by rememberSaveable(stateSaver = routeSaver) { mutableStateOf<Route>(Route.Home) }
     var routeBackStack by rememberSaveable(stateSaver = routeStackSaver) { mutableStateOf(emptyList()) }
+    var duelSelected by rememberSaveable { mutableStateOf(false) }
+    var duelTargetScore by rememberSaveable { mutableStateOf(CLASSIC_DUEL_WINNING_SCORE) }
+    val duelPromoDue = rememberSaveable { registerDuelPromoLaunch() }
+    var duelPromoHandled by rememberSaveable { mutableStateOf(false) }
+    var showDuelPromo by rememberSaveable { mutableStateOf(false) }
+    val duelPreferences = remember { platformPreferenceStore() }
+    var duelFirstName by rememberSaveable {
+        mutableStateOf(duelPreferences.getString(PreferenceKeys.DUEL_FIRST_NAME).orEmpty())
+    }
+    var duelSecondName by rememberSaveable {
+        mutableStateOf(duelPreferences.getString(PreferenceKeys.DUEL_SECOND_NAME).orEmpty())
+    }
+    var duelError by remember { mutableStateOf(0) }
+    var duelMatch by remember { mutableStateOf<ClassicDuelMatch?>(null) }
+    var duelMatchId by remember { mutableStateOf<String?>(null) }
+    var duelInitiallyCovered by remember { mutableStateOf(false) }
+    var duelTrialGranted by remember { mutableStateOf(false) }
+    var duelCategoryPicker by remember { mutableStateOf(false) }
+    var duelReady by remember { mutableStateOf(false) }
+    var duelBusy by remember { mutableStateOf(false) }
+    var duelStorageError by remember { mutableStateOf(false) }
+    var duelNoPrompts by remember { mutableStateOf(false) }
+    var duelExitDialog by remember { mutableStateOf(false) }
     var homeIntroStarted by rememberSaveable { mutableStateOf(false) }
     val animateHomeIntro = !homeIntroStarted
     SideEffect { homeIntroStarted = true }
@@ -266,6 +346,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         }
     }
     fun navigateBack() {
+        if (duelBusy) return
         val previous = routeBackStack.lastOrNull()
         if (previous != null) {
             routeBackStack = routeBackStack.dropLast(1)
@@ -274,7 +355,12 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             route = Route.Home
         }
     }
-    PlatformBackHandler(enabled = route != Route.Home, onBack = ::navigateBack)
+    PlatformBackHandler(enabled = route != Route.Home, onBack = {
+        if (!duelBusy) {
+            if (route == Route.Duel && duelCategoryPicker) duelCategoryPicker = false
+            else if (route == Route.Duel) duelExitDialog = true else navigateBack()
+        }
+    })
     var launchSoundRequested by rememberSaveable { mutableStateOf(false) }
     val launchSoundPlayer = remember { platformLaunchSoundPlayer() }
     var holidaySequencePhase by remember { mutableStateOf(HomeHolidaySequencePhase.IDLE) }
@@ -337,6 +423,96 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     val subscriptionRepository = remember { SubscriptionRepositoryImpl() }
     val trialRepository = remember { TrialRepositoryImpl() }
     val scope = rememberCoroutineScope()
+    val duelCoordinator = remember(trialRepository) {
+        ClassicDuelSessionCoordinator(platformDuelSnapshotStore(), trialRepository)
+    }
+    fun applyDuelSessionResult(result: ClassicDuelSessionResult, restored: Boolean) {
+        when (result) {
+            is ClassicDuelSessionResult.Available -> {
+                duelMatch = ClassicDuelGame.restoreSnapshot(result.persisted.snapshot)
+                duelMatchId = result.persisted.matchId
+                duelTrialGranted = result.persisted.trialGranted
+                duelInitiallyCovered = restored
+                duelStorageError = false
+                duelReady = true
+                if (restored) {
+                    duelExitDialog = false
+                    routeBackStack = emptyList()
+                    route = Route.Duel
+                }
+            }
+            ClassicDuelSessionResult.Empty -> {
+                duelMatch = null
+                duelMatchId = null
+                duelTrialGranted = false
+                duelCategoryPicker = false
+                duelStorageError = false
+                duelReady = true
+                if (route == Route.Duel) {
+                    route = Route.Home
+                    routeBackStack = emptyList()
+                }
+            }
+            ClassicDuelSessionResult.Invalid,
+            ClassicDuelSessionResult.TemporarilyUnavailable,
+            ClassicDuelSessionResult.Conflict -> {
+                duelStorageError = true
+                duelReady = false
+            }
+        }
+    }
+    fun loadDuelSession() {
+        if (duelBusy) return
+        duelBusy = true
+        scope.launch {
+            try {
+                applyDuelSessionResult(duelCoordinator.read(), restored = true)
+            } finally {
+                duelBusy = false
+            }
+        }
+    }
+    fun updateDuelSession(
+        match: ClassicDuelMatch,
+        onSuccess: () -> Unit = {},
+        transition: (ClassicDuelMatch) -> ClassicDuelMatch,
+    ) {
+        val matchId = duelMatchId ?: return
+        if (duelBusy || !duelReady) return
+        val updated = transition(match)
+        duelBusy = true
+        scope.launch {
+            try {
+                val result = duelCoordinator.update(
+                    matchId,
+                    ClassicDuelGame.exportSnapshot(match),
+                    ClassicDuelGame.exportSnapshot(updated),
+                )
+                applyDuelSessionResult(result, restored = false)
+                if (result is ClassicDuelSessionResult.Available) onSuccess()
+            } finally {
+                duelBusy = false
+            }
+        }
+    }
+    fun deleteDuelSession() {
+        if (duelBusy) return
+        duelBusy = true
+        scope.launch {
+            try {
+                applyDuelSessionResult(duelCoordinator.delete(), restored = false)
+                if (!duelStorageError) {
+                    duelExitDialog = false
+                    duelNoPrompts = false
+                    route = Route.Home
+                    routeBackStack = emptyList()
+                }
+            } finally {
+                duelBusy = false
+            }
+        }
+    }
+    LaunchedEffect(duelCoordinator) { loadDuelSession() }
     var startingGame by remember { mutableStateOf(false) }
     val analytics = remember { analyticsService() }
     val appLanguageStore = remember { platformPreferenceStore() }
@@ -560,6 +736,20 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             }
         }
     }
+    LaunchedEffect(
+        route, appInForeground, reviewLaunchChecked, showBlackFriday, showSexCategoryIntro,
+        showReviewPrompt, showMonthlyPriceNotice, updatePhase, duelReady,
+    ) {
+        if (duelPromoDue && !duelPromoHandled && duelReady && route == Route.Home && appInForeground &&
+            reviewLaunchChecked && !showBlackFriday && !showSexCategoryIntro && !showReviewPrompt &&
+            !showMonthlyPriceNotice && updatePhase != "available" && updatePhase != "shown"
+        ) {
+            duelPromoHandled = true
+            markDuelPromoSeen()
+            showDuelPromo = true
+            analytics.log(AnalyticsEvent.DUEL_PROMO_SHOWN)
+        }
+    }
     LaunchedEffect(route, holidaySequencePhase) {
         if (route != Route.Home) {
             if (holidaySequencePhase != HomeHolidaySequencePhase.IDLE) {
@@ -603,13 +793,34 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             color = Color.Transparent,
             modifier = Modifier.fillMaxSize().then(
                 if (route == Route.Premium) Modifier
-                else if (route == Route.Home) Modifier.windowInsetsPadding(homeScreenWindowInsets())
+                else if (route == Route.Home || route == Route.Duel) Modifier.windowInsetsPadding(homeScreenWindowInsets())
                 else Modifier.windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout)),
             ),
         ) {
             AnimatedContent(route) { current ->
                 when (current) {
                     Route.Home -> HomeScreen(players, impostorCount, hintsEnabled, error,
+                        duelSelected = duelSelected,
+                        duelTargetScore = duelTargetScore,
+                        onDuelTargetDecrease = { duelTargetScore = (duelTargetScore - 1).coerceAtLeast(CLASSIC_DUEL_MIN_TARGET_SCORE) },
+                        onDuelTargetIncrease = { duelTargetScore = (duelTargetScore + 1).coerceAtMost(CLASSIC_DUEL_MAX_TARGET_SCORE) },
+                        onDuelSelected = { duelSelected = it; error = null; duelError = 0 },
+                        duelFirstName = duelFirstName,
+                        duelSecondName = duelSecondName,
+                        onDuelFirstName = {
+                            duelFirstName = it; duelError = 0
+                            duelPreferences.putString(PreferenceKeys.DUEL_FIRST_NAME, it)
+                        },
+                        onDuelSecondName = {
+                            duelSecondName = it; duelError = 0
+                            duelPreferences.putString(PreferenceKeys.DUEL_SECOND_NAME, it)
+                        },
+                        duelError = when (duelError) {
+                            1 -> stringResource(Res.string.duel_names_error)
+                            2 -> stringResource(Res.string.duel_no_prompts)
+                            3 -> stringResource(Res.string.home_validation_error, stringResource(Res.string.duel_setup))
+                            else -> null
+                        },
                         animateIntro = animateHomeIntro,
                         selectedCategorySummary = categories.filter { it.id in selectedCategories }
                             .map { it.displayName }.takeIf { it.isNotEmpty() }?.joinToString(", "),
@@ -648,8 +859,11 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                             sexIntroIsUpgradeNotice = false
                             showSexCategoryIntro = true
                         },
-                        onStart = start@{
-                            if (startingGame || route != Route.Home) return@start
+                        onStart = run {
+                            val firstDefault = stringResource(Res.string.default_player, 1)
+                            val secondDefault = stringResource(Res.string.default_player, 2)
+                            val action: () -> Unit = start@{
+                            if (startingGame || duelBusy || route != Route.Home) return@start
                             if (selectedCategories.isEmpty()) {
                                 error = null
                                 navigateTo(Route.Categories)
@@ -666,6 +880,63 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                             ) {
                                 showFreeLimitDialog = true
                                 navigateTo(Route.Categories)
+                                return@start
+                            }
+                            if (duelSelected) {
+                                if (!duelReady) {
+                                    if (!duelBusy) duelStorageError = true
+                                    return@start
+                                }
+                                val setup = createClassicDuelSetup(
+                                    duelPlayerName(duelFirstName, firstDefault),
+                                    duelPlayerName(duelSecondName, secondDefault),
+                                    selectedCategories,
+                                    associations = 3,
+                                    targetScore = duelTargetScore,
+                                )
+                                val setupValidation = validateClassicDuelSetup(setup)
+                                val duelPrompts = prompts.mapNotNull { prompt ->
+                                    categories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
+                                        ClassicDuelPrompt(prompt.id, prompt.categoryId, category.displayName, prompt.text)
+                                    }
+                                }.filter {
+                                    it.categoryId in selectedCategories && it.id.isNotBlank() &&
+                                        it.categoryName.isNotBlank() && it.secretWord.isNotBlank()
+                                }
+                                when {
+                                    !selectedCategories.all { it in unlockedCategories } -> {
+                                        showFreeLimitDialog = true
+                                        navigateTo(Route.Categories)
+                                    }
+                                    setupValidation is ClassicDuelSetupValidation.Invalid -> {
+                                        duelError = when (setupValidation.reason) {
+                                            ClassicDuelSetupValidation.Reason.EMPTY_PLAYER_NAME,
+                                            ClassicDuelSetupValidation.Reason.DUPLICATE_PLAYER_NAMES -> 1
+                                            else -> 3
+                                        }
+                                    }
+                                    duelPrompts.isEmpty() || duelPrompts.map { it.id }.toSet().size != duelPrompts.size -> duelError = 2
+                                    else -> {
+                                        duelError = 0
+                                        val match = ClassicDuelGame.start(setup, duelPrompts, RandomSource { Random.nextInt(it) })
+                                        val matchId = "${Random.nextLong()}-${Random.nextLong()}"
+                                        val requiresTrial = shouldRecordCategoryTrial(
+                                            debugUnlockCategories, selectedCategories, entitlement,
+                                        )
+                                        duelBusy = true
+                                        scope.launch {
+                                            try {
+                                                val result = duelCoordinator.create(
+                                                    matchId, ClassicDuelGame.exportSnapshot(match), requiresTrial,
+                                                )
+                                                applyDuelSessionResult(result, restored = false)
+                                                if (result is ClassicDuelSessionResult.Available) navigateTo(Route.Duel)
+                                            } finally {
+                                                duelBusy = false
+                                            }
+                                        }
+                                    }
+                                }
                                 return@start
                             }
                             val setup = GameSetup(players, selectedCategories, impostorCount, hintsEnabled)
@@ -697,6 +968,8 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                                 }
                                 is SetupValidation.Invalid -> error = validation.reason
                             }
+                            }
+                            action
                         })
                     Route.Players -> PlayersScreen(players, onBack = ::navigateBack, onPlayers = {
                         error = null
@@ -722,6 +995,121 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                         analytics = analytics,
                         onClose = ::navigateBack,
                     )
+                    Route.Duel -> duelMatch?.let { match ->
+                        val nextCategoryIds = match.nextCategoryId?.let { setOf(it) } ?: match.setup.selectedCategoryIds
+                        val duelPrompts = prompts.mapNotNull { prompt ->
+                            categories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
+                                ClassicDuelPrompt(prompt.id, prompt.categoryId, category.displayName, prompt.text)
+                            }
+                        }
+                        val random = RandomSource { Random.nextInt(it) }
+                        val usablePrompts = duelPrompts.filter {
+                            it.categoryId in nextCategoryIds &&
+                                it.id.isNotBlank() && it.categoryName.isNotBlank() && it.secretWord.isNotBlank()
+                        }
+                        val promptsAvailable = usablePrompts.isNotEmpty() &&
+                            usablePrompts.map { it.id }.toSet().size == usablePrompts.size
+                        Box(Modifier.fillMaxSize()) {
+                        ClassicDuelScreen(
+                            match = match,
+                            selectedCategorySummary = (
+                                categories.filter { it.id in nextCategoryIds }.map { it.displayName } +
+                                    (nextCategoryIds - allCategoryIds).sorted()
+                                ).joinToString(", "),
+                            active = appInForeground && !duelExitDialog && !duelStorageError && !duelNoPrompts,
+                            initiallyCovered = duelInitiallyCovered,
+                            canExit = !duelBusy,
+                            onRequestExit = { if (!duelBusy) duelExitDialog = true },
+                            actions = ClassicDuelActions(
+                                revealRole = { seat -> updateDuelSession(match) { ClassicDuelGame.revealRoleCard(it, seat) } },
+                                hideRole = { seat -> updateDuelSession(match) { ClassicDuelGame.hideRoleCard(it, seat) } },
+                                completeAssociations = { updateDuelSession(match) { ClassicDuelGame.completeAssociations(it) } },
+                                revealVote = { seat -> updateDuelSession(match) { ClassicDuelGame.revealPrivateVote(it, seat) } },
+                                vote = { seat, vote, guess -> updateDuelSession(match) { ClassicDuelGame.submitPrivateTurn(it, seat, vote, guess) } },
+                                continueDecision = { seat -> updateDuelSession(match) { ClassicDuelGame.continuePrivateDecision(it, seat) } },
+                                guess = { seat, guess -> updateDuelSession(match) { ClassicDuelGame.submitGuess(it, seat, guess) } },
+                                completePass = { seat -> updateDuelSession(match) { ClassicDuelGame.completePrivatePass(it, seat) } },
+                                revealResults = { updateDuelSession(match) { ClassicDuelGame.finalizeTrustedRound(it) } },
+                                next = {
+                                    if (!nextCategoryIds.all {
+                                            duelCategoryUnlocked(it, premiumUnlocked || debugUnlockCategories, duelTrialGranted)
+                                        }) {
+                                        navigateTo(Route.Premium)
+                                    } else if (promptsAvailable) {
+                                        updateDuelSession(match) { ClassicDuelGame.nextRound(it, usablePrompts, random) }
+                                    } else {
+                                        duelNoPrompts = true
+                                    }
+                                },
+                                changeCategory = { if (!duelBusy) duelCategoryPicker = true },
+                                rematch = rematch@{
+                                    if (duelBusy || !duelReady) return@rematch
+                                    if (!promptsAvailable) {
+                                        duelNoPrompts = true
+                                        return@rematch
+                                    }
+                                    if (!match.setup.selectedCategoryIds.all { it in unlockedCategories }) {
+                                        showFreeLimitDialog = true
+                                        navigateTo(Route.Categories)
+                                        return@rematch
+                                    }
+                                    val previousId = duelMatchId ?: return@rematch
+                                    val replacement = ClassicDuelGame.rematch(match, usablePrompts, random)
+                                    val newId = "${Random.nextLong()}-${Random.nextLong()}"
+                                    val requiresTrial = shouldRecordCategoryTrial(
+                                        debugUnlockCategories, match.setup.selectedCategoryIds, entitlement,
+                                    )
+                                    duelBusy = true
+                                    scope.launch {
+                                        try {
+                                            val result = duelCoordinator.rematch(
+                                                previousId,
+                                                ClassicDuelGame.exportSnapshot(match),
+                                                newId,
+                                                ClassicDuelGame.exportSnapshot(replacement),
+                                                requiresTrial,
+                                            )
+                                            applyDuelSessionResult(result, restored = false)
+                                        } finally {
+                                            duelBusy = false
+                                        }
+                                    }
+                                },
+                                exit = ::deleteDuelSession,
+                            ),
+                        )
+                        if (duelCategoryPicker) {
+                            Box(Modifier.fillMaxSize().background(Navy).pointerInput(Unit) { detectTapGestures {} }) {
+                                CategoriesScreen(
+                                    options = sortByPopularity(categories.map { it.displayName to it.id }) { it.second },
+                                    selected = nextCategoryIds,
+                                    unlocked = allCategoryIds.filterTo(mutableSetOf()) {
+                                        duelCategoryUnlocked(it, premiumUnlocked || debugUnlockCategories, duelTrialGranted)
+                                    },
+                                    trialState = trialState,
+                                    premiumUnlocked = premiumUnlocked || debugUnlockCategories,
+                                    onBack = { if (!duelBusy) duelCategoryPicker = false },
+                                    onOpenPremium = { if (!duelBusy) navigateTo(Route.Premium) },
+                                    onSelected = { selection ->
+                                        val categoryId = selection.single()
+                                        val available = duelPrompts.filter { it.categoryId == categoryId &&
+                                            it.id.isNotBlank() && it.categoryName.isNotBlank() && it.secretWord.isNotBlank()
+                                        }
+                                        if (available.isEmpty() || available.map { it.id }.toSet().size != available.size) {
+                                            duelNoPrompts = true
+                                        } else {
+                                            updateDuelSession(match, onSuccess = { duelCategoryPicker = false }) {
+                                                ClassicDuelGame.selectNextCategory(it, categoryId)
+                                            }
+                                        }
+                                    },
+                                    singleSelection = true,
+                                    selectionEnabled = !duelBusy,
+                                )
+                            }
+                        }
+                        }
+                    }
                     is Route.Reveal -> RevealScreen(current.session, players) { next -> navigateTo(next) }
                     is Route.GameStart -> GameStartScreen(
                         session = current.session,
@@ -733,6 +1121,58 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                         },
                     )
                 }
+            }
+            when (currentDuelDialog(duelStorageError, duelNoPrompts, duelExitDialog, route == Route.Duel)) {
+                DuelDialog.STORAGE_ERROR -> {
+                    fun dismissDuelStorageError() {
+                        if (duelBusy) return
+                        duelStorageError = false
+                        duelExitDialog = false
+                        if (route == Route.Duel) {
+                            route = Route.Home
+                            routeBackStack = emptyList()
+                        }
+                    }
+                    Dialog(onDismissRequest = ::dismissDuelStorageError) {
+                        Column(
+                            Modifier.fillMaxWidth().background(Navy, RoundedCornerShape(24.dp)).padding(24.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(stringResource(Res.string.duel_storage_error), color = Color.White)
+                            FrostButton(stringResource(Res.string.duel_storage_retry), ::loadDuelSession, Modifier.fillMaxWidth(), enabled = !duelBusy)
+                            FrostButton(stringResource(Res.string.duel_storage_discard), ::deleteDuelSession, Modifier.fillMaxWidth(), enabled = !duelBusy)
+                            FrostButton(stringResource(Res.string.close), ::dismissDuelStorageError, Modifier.fillMaxWidth(), enabled = !duelBusy)
+                        }
+                    }
+                }
+                DuelDialog.NO_PROMPTS -> {
+                    Dialog(onDismissRequest = { duelNoPrompts = false }) {
+                        Column(
+                            Modifier.fillMaxWidth().background(Navy, RoundedCornerShape(24.dp)).padding(24.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(stringResource(Res.string.duel_no_prompts), color = Color.White)
+                            FrostButton(stringResource(Res.string.close), { duelNoPrompts = false }, Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+                DuelDialog.EXIT -> {
+                    Dialog(onDismissRequest = { if (!duelBusy) duelExitDialog = false }) {
+                        Column(
+                            Modifier.fillMaxWidth().background(Navy, RoundedCornerShape(24.dp)).padding(24.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(stringResource(Res.string.duel_leave_title), color = Color.White, fontSize = 21.sp)
+                            Text(stringResource(Res.string.duel_leave_description), color = Frost)
+                            FrostButton(stringResource(Res.string.duel_continue), { duelExitDialog = false }, Modifier.fillMaxWidth(), enabled = !duelBusy)
+                            FrostButton(stringResource(Res.string.duel_abandon), ::deleteDuelSession, Modifier.fillMaxWidth(), enabled = !duelBusy)
+                        }
+                    }
+                }
+                null -> Unit
             }
         }
         if (appInForeground && updatePhase != "shown" && route == Route.Home && reviewLaunchChecked && showBlackFriday && !skipBlackFridayForReview) {
@@ -831,6 +1271,19 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                     }
                 },
                 onDismiss = { updatePhase = "done" },
+            )
+        }
+        if (showDuelPromo && route == Route.Home) {
+            DuelPromoDialog(
+                onTry = {
+                    analytics.log(AnalyticsEvent.DUEL_PROMO_TRY_CLICKED)
+                    duelSelected = true
+                    showDuelPromo = false
+                },
+                onDismiss = {
+                    analytics.log(AnalyticsEvent.DUEL_PROMO_DISMISSED)
+                    showDuelPromo = false
+                },
             )
         }
         if (route == Route.Categories && showFreeLimitDialog) {
@@ -1164,11 +1617,40 @@ private fun Shell(
     }
 }
 
+@Composable
+private fun HomeModeContent(
+    duelSelected: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable (Boolean) -> Unit,
+) {
+    val layoutDirection = LocalLayoutDirection.current
+    AnimatedContent(
+        targetState = duelSelected,
+        modifier = modifier.clipToBounds(),
+        transitionSpec = {
+            val direction = homeModeSlideDirection(targetState, layoutDirection)
+            (slideInHorizontally(tween(300)) { direction * it } + fadeIn(tween(300)))
+                .togetherWith(slideOutHorizontally(tween(300)) { -direction * it } + fadeOut(tween(300)))
+        },
+        label = "home-mode",
+    ) { mode -> content(mode) }
+}
+
 @Composable private fun HomeScreen(
     players: List<Player>,
     impostorCount: Int,
     hintsEnabled: Boolean,
     error: SetupValidation.Reason?,
+    duelSelected: Boolean,
+    duelTargetScore: Int,
+    onDuelTargetDecrease: () -> Unit,
+    onDuelTargetIncrease: () -> Unit,
+    onDuelSelected: (Boolean) -> Unit,
+    duelFirstName: String,
+    duelSecondName: String,
+    onDuelFirstName: (String) -> Unit,
+    onDuelSecondName: (String) -> Unit,
+    duelError: String?,
     animateIntro: Boolean,
     selectedCategorySummary: String?,
     holidaySequencePhase: HomeHolidaySequencePhase,
@@ -1211,7 +1693,23 @@ private fun Shell(
         }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val swipeThreshold = with(LocalDensity.current) { 64.dp.toPx() }
+    val swipeLayoutDirection = LocalLayoutDirection.current
+    val currentDuelSelected by rememberUpdatedState(duelSelected)
+    val currentOnDuelSelected by rememberUpdatedState(onDuelSelected)
+    BoxWithConstraints(
+        Modifier.fillMaxSize().pointerInput(swipeThreshold, swipeLayoutDirection) {
+            var drag = 0f
+            detectHorizontalDragGestures(
+                onDragStart = { drag = 0f },
+                onHorizontalDrag = { _, amount -> drag += amount },
+                onDragEnd = {
+                    val next = homeModeAfterSwipe(currentDuelSelected, drag, swipeThreshold, swipeLayoutDirection)
+                    if (next != currentDuelSelected) currentOnDuelSelected(next)
+                },
+            )
+        },
+    ) {
         val compactLayout = maxHeight < 740.dp
         val verticalPadding = if (compactLayout) 8.dp else 20.dp
         val snowmanLaneHeight = if (compactLayout) 40.dp else 52.dp
@@ -1235,6 +1733,8 @@ private fun Shell(
                     HomeReveal(index = 1, height = 1.dp, animateIntro = animateIntro) {
                         LongPressLogo(onLongPress = onHolidayLongPress, onTripleTap = onShowSexCategoryIntro)
                     }
+                    Spacer(Modifier.height(12.dp))
+                    HomeModeSelector(duelSelected, onDuelSelected)
                     Spacer(Modifier.height(10.dp))
                     val playingNow = remember { playersOnline(currentLocalMoment()) }
                     HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
@@ -1260,22 +1760,39 @@ private fun Shell(
                         .graphicsLayer { translationX = buttonOffset.value * screenWidthPx },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HomeReveal(index = 4, height = 88.dp, animateIntro = animateIntro) {
-                        FrostSettingButton(stringResource(Res.string.home_players), players.size.toString(),
-                            onPlayers, autoPulse = true, pulseDelayMillis = 0L)
+                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                        HomeReveal(index = 4, height = 72.dp, animateIntro = animateIntro) {
+                            if (currentDuel) {
+                                DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
+                            } else {
+                                FrostSettingButton(stringResource(Res.string.home_players), players.size.toString(),
+                                    onPlayers, autoPulse = true, pulseDelayMillis = 0L)
+                            }
+                        }
                     }
-                    HomeReveal(index = 5, height = 88.dp, animateIntro = animateIntro) {
+                    HomeReveal(index = 5, height = 72.dp, animateIntro = animateIntro) {
                         FrostSettingButton(stringResource(Res.string.home_categories), "→", onCategories,
                             autoPulse = true, pulseDelayMillis = 600L,
                             subtitle = selectedCategorySummary?.let {
                                 stringResource(Res.string.home_selected_category, it)
                             })
                     }
-                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
-                        FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
-                    }
-                    HomeReveal(index = 7, height = 88.dp, animateIntro = animateIntro) {
-                        FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (currentDuel) {
+                                FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
+                                if (duelError != null) {
+                                    Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                                }
+                            } else {
+                                HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
+                                    FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
+                                }
+                                HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
+                                    FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                }
+                            }
+                        }
                     }
                     error?.let { reason ->
                         val reasonLabel = when (reason) {
@@ -1291,15 +1808,21 @@ private fun Shell(
                                 color = Color(0xFFFFA5B3), fontSize = 13.sp)
                         }
                     }
-                    HomeReveal(index = 9, height = snowmanLaneHeight, animateIntro = animateIntro) {
-                        SnowmanLane(
-                            height = snowmanLaneHeight,
-                            modifier = Modifier.fullWidthHolidayLane(screenWidth, screenWidth / 2 + 12.dp),
-                        )
-                    }
-                    HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
-                        FrostButton(stringResource(Res.string.play), onStart, Modifier.fillMaxWidth(),
-                            style = FrostButtonStyle.Primary, autoPulse = true, pulseDelayMillis = 1200L)
+                    Box {
+                        HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
+                            FrostButton(stringResource(Res.string.play), onStart, Modifier.fillMaxWidth(),
+                                style = FrostButtonStyle.Primary, autoPulse = true, pulseDelayMillis = 1200L)
+                        }
+                        // Overlay above the button so the lane takes no layout space.
+                        HomeReveal(
+                            index = 9, height = snowmanLaneHeight, animateIntro = animateIntro,
+                            modifier = Modifier.offset(y = -snowmanLaneHeight),
+                        ) {
+                            SnowmanLane(
+                                height = snowmanLaneHeight,
+                                modifier = Modifier.fullWidthHolidayLane(screenWidth, screenWidth / 2 + 12.dp),
+                            )
+                        }
                     }
                     Spacer(Modifier.height(10.dp))
                     HomeReveal(index = 11, height = 56.dp, animateIntro = animateIntro) {
@@ -1366,6 +1889,8 @@ private fun Shell(
                         )
                     }
                 }
+                Spacer(Modifier.height(12.dp))
+                HomeModeSelector(duelSelected, onDuelSelected, Modifier.padding(horizontal = 24.dp))
                 Spacer(Modifier.height(10.dp))
                 val playingNow = remember { playersOnline(currentLocalMoment()) }
                 HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
@@ -1396,21 +1921,31 @@ private fun Shell(
                 }
                 Spacer(Modifier.height(settingsDownshift))
                 Column(
-                    Modifier.fillMaxWidth().padding(horizontal = 24.dp).graphicsLayer {
+                    Modifier.fillMaxWidth().graphicsLayer {
                         translationX = buttonOffset.value * screenWidthPx
                     },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HomeReveal(index = 4, height = 88.dp, animateIntro = animateIntro) {
-                        FrostSettingButton(
-                            stringResource(Res.string.home_players),
-                            players.size.toString(),
-                            onPlayers,
-                            autoPulse = true,
-                            pulseDelayMillis = 0L,
-                        )
+                    // Only the mode-specific controls slide; shared buttons stay in place.
+                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                            HomeReveal(index = 4, height = 72.dp, animateIntro = animateIntro) {
+                                if (currentDuel) {
+                                    DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
+                                } else {
+                                    FrostSettingButton(
+                                        stringResource(Res.string.home_players),
+                                        players.size.toString(),
+                                        onPlayers,
+                                        autoPulse = true,
+                                        pulseDelayMillis = 0L,
+                                    )
+                                }
+                            }
+                        }
                     }
-                    HomeReveal(index = 5, height = 88.dp, animateIntro = animateIntro) {
+                    HomeReveal(index = 5, height = 72.dp, animateIntro = animateIntro,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
                         FrostSettingButton(
                             stringResource(Res.string.home_categories),
                             "→",
@@ -1422,11 +1957,25 @@ private fun Shell(
                             },
                         )
                     }
-                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
-                        FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
-                    }
-                    HomeReveal(index = 7, height = 88.dp, animateIntro = animateIntro) {
-                        FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                        Column(
+                            Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (currentDuel) {
+                                FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
+                                if (duelError != null) {
+                                    Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                                }
+                            } else {
+                                HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
+                                    FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
+                                }
+                                HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
+                                    FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                }
+                            }
+                        }
                     }
                     val validationMessage = error?.let { reason ->
                         val reasonLabel = when (reason) {
@@ -1440,7 +1989,8 @@ private fun Shell(
                         stringResource(Res.string.home_validation_error, reasonLabel)
                     }
                     if (validationMessage != null) {
-                        HomeReveal(index = 8, height = 24.dp, animateIntro = animateIntro) {
+                        HomeReveal(index = 8, height = 24.dp, animateIntro = animateIntro,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
                             Text(
                                 validationMessage,
                                 color = Color(0xFFFFA5B3),
@@ -1456,18 +2006,24 @@ private fun Shell(
                 },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                HomeReveal(index = 9, height = snowmanLaneHeight, animateIntro = animateIntro) {
-                    SnowmanLane(height = snowmanLaneHeight)
-                }
-                HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
-                    FrostButton(
-                        text = stringResource(Res.string.play),
-                        onClick = onStart,
-                        style = FrostButtonStyle.Primary,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
-                        autoPulse = true,
-                        pulseDelayMillis = 1200L,
-                    )
+                Box {
+                    HomeReveal(index = 10, height = 56.dp, animateIntro = animateIntro) {
+                        FrostButton(
+                            text = stringResource(Res.string.play),
+                            onClick = onStart,
+                            style = FrostButtonStyle.Primary,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                            autoPulse = true,
+                            pulseDelayMillis = 1200L,
+                        )
+                    }
+                    // Overlay above the button so the lane takes no layout space.
+                    HomeReveal(
+                        index = 9, height = snowmanLaneHeight, animateIntro = animateIntro,
+                        modifier = Modifier.offset(y = -snowmanLaneHeight),
+                    ) {
+                        SnowmanLane(height = snowmanLaneHeight)
+                    }
                 }
                 Spacer(Modifier.height(18.dp))
                 HomeReveal(index = 11, height = 56.dp, animateIntro = animateIntro) {
@@ -1525,7 +2081,7 @@ private fun Shell(
             )
         }
         if (showRules) {
-            GameRulesOverlay(onDismiss = { showRules = false })
+            GameRulesOverlay(duel = duelSelected, onDismiss = { showRules = false })
         }
         if (holidaySequencePhase == HomeHolidaySequencePhase.REINDEER) {
             HolidayLottie(
@@ -1638,7 +2194,7 @@ private fun SexCategoryIntroDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun GameRulesOverlay(onDismiss: () -> Unit) {
+private fun GameRulesOverlay(duel: Boolean, onDismiss: () -> Unit) {
     Box(
         Modifier.fillMaxSize()
             .background(Ink.copy(alpha = .72f))
@@ -1655,17 +2211,22 @@ private fun GameRulesOverlay(onDismiss: () -> Unit) {
             Modifier.fillMaxWidth()
                 .padding(24.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .background(Brush.verticalGradient(listOf(PanelTop, PanelBottom)))
-                .border(1.dp, glassOpacity(Cyan.copy(alpha = .6f)), RoundedCornerShape(24.dp))
+                .background(Color(0xFF0E2350))
+                .border(1.dp, Cyan.copy(alpha = .6f), RoundedCornerShape(24.dp))
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Text(stringResource(Res.string.rules_title), color = Color.White, fontSize = 24.sp, letterSpacing = 2.sp)
-            Text(stringResource(Res.string.rules_step_1), color = Frost, fontSize = 16.sp)
-            Text(stringResource(Res.string.rules_step_2), color = Frost, fontSize = 16.sp)
-            Text(stringResource(Res.string.rules_step_3), color = Frost, fontSize = 16.sp)
-            Text(stringResource(Res.string.rules_step_4), color = Frost, fontSize = 16.sp)
+            Text(
+                stringResource(if (duel) Res.string.duel_rules_title else Res.string.rules_title),
+                color = Color.White, fontSize = 24.sp, letterSpacing = 2.sp,
+            )
+            listOf(
+                if (duel) Res.string.duel_rules_step_1 else Res.string.rules_step_1,
+                if (duel) Res.string.duel_rules_step_2 else Res.string.rules_step_2,
+                if (duel) Res.string.duel_rules_step_3 else Res.string.rules_step_3,
+                if (duel) Res.string.duel_rules_step_4 else Res.string.rules_step_4,
+            ).forEach { Text(stringResource(it), color = Frost, fontSize = 16.sp) }
             FrostButton(
                 text = stringResource(Res.string.close),
                 onClick = onDismiss,
@@ -1887,6 +2448,13 @@ internal enum class FrostButtonStyle {
     Subtle,
 }
 
+private fun glassPanelBrush(): Brush = Brush.verticalGradient(listOf(PanelTop, PanelBottom))
+
+internal fun Modifier.frostSettingBackground(): Modifier {
+    val shape = RoundedCornerShape(24.dp)
+    return clip(shape).background(glassPanelBrush()).border(1.dp, PanelBorder, shape)
+}
+
 /** Shared interactive control with a left-to-right ice-light sweep on hover transitions and taps. */
 @Composable
 internal fun FrostButton(
@@ -1903,6 +2471,7 @@ internal fun FrostButton(
     letterSpacing: TextUnit = TextUnit.Unspecified,
     backgroundImage: Painter? = null,
     selected: Boolean = false,
+    subtitle: String? = null,
 ) {
     FrostButtonSurface(
         onClick = onClick,
@@ -1916,37 +2485,54 @@ internal fun FrostButton(
         backgroundImage = backgroundImage,
         selected = selected,
     ) {
-        Text(
-            text = text,
-            color = if (enabled) {
-                if (style == FrostButtonStyle.Primary) Ink else Frost
-            } else {
-                (if (style == FrostButtonStyle.Primary) Ink else Frost).copy(alpha = .4f)
-            },
-            fontSize = if (fontSize != TextUnit.Unspecified) fontSize else when {
-                closeButton -> 26.sp
-                style == FrostButtonStyle.Primary -> 22.sp
-                else -> 15.sp
-            },
-            letterSpacing = if (letterSpacing != TextUnit.Unspecified) letterSpacing else when {
-                closeButton -> 0.sp
-                style == FrostButtonStyle.Primary -> 6.sp
-                else -> 2.sp
-            },
-            lineHeight = if (closeButton) 26.sp else TextUnit.Unspecified,
-            style = if (closeButton) {
-                LocalTextStyle.current.copy(
-                    lineHeightStyle = LineHeightStyle(
-                        alignment = LineHeightStyle.Alignment.Center,
-                        trim = LineHeightStyle.Trim.Both,
-                    ),
+        val buttonLabel: @Composable () -> Unit = {
+            Text(
+                text = text,
+                color = if (enabled) {
+                    if (style == FrostButtonStyle.Primary) Ink else Frost
+                } else {
+                    (if (style == FrostButtonStyle.Primary) Ink else Frost).copy(alpha = .4f)
+                },
+                fontSize = if (fontSize != TextUnit.Unspecified) fontSize else when {
+                    closeButton -> 26.sp
+                    style == FrostButtonStyle.Primary -> 22.sp
+                    else -> 15.sp
+                },
+                letterSpacing = if (letterSpacing != TextUnit.Unspecified) letterSpacing else when {
+                    closeButton -> 0.sp
+                    style == FrostButtonStyle.Primary -> 6.sp
+                    else -> 2.sp
+                },
+                lineHeight = if (closeButton) 26.sp else TextUnit.Unspecified,
+                style = if (closeButton) {
+                    LocalTextStyle.current.copy(
+                        lineHeightStyle = LineHeightStyle(
+                            alignment = LineHeightStyle.Alignment.Center,
+                            trim = LineHeightStyle.Trim.Both,
+                        ),
+                    )
+                } else {
+                    LocalTextStyle.current
+                },
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+            )
+        }
+        if (subtitle != null) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                buttonLabel()
+                Text(
+                    subtitle,
+                    color = Frost.copy(alpha = if (enabled) .8f else .4f),
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
-            } else {
-                LocalTextStyle.current
-            },
-            textAlign = TextAlign.Center,
-            maxLines = 3,
-        )
+            }
+        } else {
+            buttonLabel()
+        }
     }
 }
 
@@ -1998,7 +2584,7 @@ private fun FrostButtonSurface(
     val shape = RoundedCornerShape(if (closeButton) 18.dp else if (style == FrostButtonStyle.Subtle) 28.dp else 24.dp)
     val background = when (style) {
         FrostButtonStyle.Primary -> Brush.verticalGradient(listOf(Color(0xFF84D7FF), Color(0xFF3D9BDF)))
-        FrostButtonStyle.Glass -> Brush.verticalGradient(listOf(PanelTop, PanelBottom))
+        FrostButtonStyle.Glass -> glassPanelBrush()
         FrostButtonStyle.Subtle -> Brush.horizontalGradient(
             listOf(glassOpacity(PanelTop.copy(alpha = .55f)), PanelBottom),
         )
@@ -2097,7 +2683,7 @@ internal fun FrostSettingButton(
 ) {
     FrostButtonSurface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp),
         style = FrostButtonStyle.Glass,
         autoPulse = autoPulse,
         pulseDelayMillis = pulseDelayMillis,
@@ -2168,10 +2754,18 @@ private fun FrostImpostorSetting(
     impostorCount: Int,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
+) = FrostCountSetting(stringResource(Res.string.impostors), impostorCount, onDecrease, onIncrease)
+
+@Composable
+private fun FrostCountSetting(
+    label: String,
+    count: Int,
+    onDecrease: () -> Unit,
+    onIncrease: () -> Unit,
 ) {
     val shape = RoundedCornerShape(26.dp)
     Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 88.dp)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(PanelTop, PanelBottom)))
             .border(1.dp, PanelBorder, shape)
@@ -2179,7 +2773,7 @@ private fun FrostImpostorSetting(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(stringResource(Res.string.impostors), color = Color(0xFFF2FAFF), fontSize = 21.sp)
+        Text(label, modifier = Modifier.weight(1f).padding(end = 8.dp), color = Color(0xFFF2FAFF), fontSize = 21.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             FrostButton(text = "−", onClick = onDecrease, modifier = Modifier.width(54.dp))
             Box(
@@ -2188,7 +2782,7 @@ private fun FrostImpostorSetting(
                     .background(glassOpacity(Color(0xFF65BFF5).copy(alpha = .18f)))
                     .border(1.dp, PanelBorder, RoundedCornerShape(18.dp)),
             ) {
-                Text(impostorCount.toString(), color = Frost, fontSize = 24.sp)
+                Text(count.toString(), color = Frost, fontSize = 24.sp)
             }
             FrostButton(text = "+", onClick = onIncrease, modifier = Modifier.width(54.dp))
         }
@@ -2408,6 +3002,8 @@ private fun CategoriesScreen(
     onBack: () -> Unit,
     onOpenPremium: () -> Unit,
     onSelected: (Set<String>) -> Unit,
+    singleSelection: Boolean = false,
+    selectionEnabled: Boolean = true,
 ) {
     var showWalkingLady by remember { mutableStateOf(false) }
 
@@ -2423,10 +3019,10 @@ private fun CategoriesScreen(
             letterSpacing = 1.sp,
             modifier = Modifier.weight(1f),
         )
-        FrostCloseButton(onClick = onBack)
+        if (!singleSelection) FrostCloseButton(onClick = onBack)
     }
     Spacer(Modifier.height(18.dp))
-    Text(
+    if (!singleSelection) Text(
         if (premiumUnlocked) stringResource(Res.string.premium_unlocks_all_categories)
         else if (trialState.hasFreeCategories)
             stringResource(Res.string.categories_remaining_games, trialState.remainingFreeGames)
@@ -2435,7 +3031,7 @@ private fun CategoriesScreen(
         fontSize = 14.sp,
     )
     Spacer(Modifier.height(18.dp))
-    if (!trialState.hasFreeCategories && !premiumUnlocked) {
+    if (!singleSelection && !trialState.hasFreeCategories && !premiumUnlocked) {
         Column(
             Modifier.fillMaxWidth()
                 .clip(RoundedCornerShape(22.dp))
@@ -2474,14 +3070,14 @@ private fun CategoriesScreen(
                     else -> buttonName
                 },
                 onClick = {
-                    if (isUnlocked || id in selected) {
-                        onSelected(toggleCategorySelection(selected, id))
+                    if (isUnlocked || (!singleSelection && id in selected)) {
+                        onSelected(if (singleSelection) setOf(id) else toggleCategorySelection(selected, id))
                     } else {
                         onOpenPremium()
                     }
                 },
-                onLongPress = if (id == "adult") ({ showWalkingLady = true }) else null,
-                enabled = true,
+                onLongPress = if (!singleSelection && id == "adult") ({ showWalkingLady = true }) else null,
+                enabled = selectionEnabled,
                 modifier = modifier.height(categoryButtonHeight),
                 backgroundImage = when (id) {
                     "christmas" -> painterResource(Res.drawable.christmas_category_background)
@@ -2528,7 +3124,7 @@ private fun CategoriesScreen(
         }
     }
         Spacer(Modifier.height(16.dp))
-        FrostButton(text = stringResource(Res.string.done), onClick = onBack, modifier = Modifier.fillMaxWidth(), style = FrostButtonStyle.Subtle)
+        if (!singleSelection) FrostButton(text = stringResource(Res.string.done), onClick = onBack, modifier = Modifier.fillMaxWidth(), style = FrostButtonStyle.Subtle)
         }
         }
         if (showWalkingLady) {
@@ -2589,11 +3185,7 @@ private fun PremiumSubscriptionScreen(
         analytics.log(AnalyticsEvent.PREMIUM_ENTITLEMENT_CHANGED, mapOf("state" to entitlement.state.name.lowercase()))
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xC9050914)),
-    ) {
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
@@ -3255,7 +3847,7 @@ private fun RevealProgress(current: Int, total: Int) {
 }
 
 @Composable
-private fun FrostGlass(
+internal fun FrostGlass(
     reveal: Float,
 ) {
     androidx.compose.foundation.Canvas(

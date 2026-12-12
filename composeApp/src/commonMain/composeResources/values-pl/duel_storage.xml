@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">Nie można uzyskać dostępu do zapisanego pojedynku. Ostatnia czynność mogła nie zostać zapisana.</string>
+    <string name="duel_storage_retry">SPRÓBUJ PONOWNIE</string>
+    <string name="duel_storage_discard">PORZUĆ ZAPISANY POJEDYNEK</string>
+</resources>

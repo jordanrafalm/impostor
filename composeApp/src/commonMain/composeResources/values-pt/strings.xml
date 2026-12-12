@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ jogadores</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 jogadores</string>
     <string name="app_language_code">pt</string>
     <string name="home_tagline">JOGO DE PARTES</string>
     <string name="home_players">Jogadores</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">Não foi possível abrir a loja. Por favor, tente novamente.</string>
     <string name="sex_category_description">A categoria SEX contém prompts adultos mais explícitos. Você pode habilitá-lo nas configurações de categoria.</string>
     <string name="ok">Está bem.</string>
-    <string name="rules_title">COMO JOGAR</string>
-    <string name="rules_step_1">1. Configurar os jogadores e a categoria, em seguida, iniciar o jogo.</string>
-    <string name="rules_step_2">2. Cada jogador detém a tela para ver seu papel e prompt.</string>
-    <string name="rules_step_3">3. Os agentes conhecem o alerta. O impostor tenta adivinhar sem se entregar.</string>
-    <string name="rules_step_4">4. Após a rodada, discutir e apontar quem você acha que é o impostor.</string>
+    <string name="rules_title">COMO JOGAR O MODO CLÁSSICO</string>
+    <string name="rules_step_1">1. Defina jogadores, categoria e número de impostores e toque em Jogar.</string>
+    <string name="rules_step_2">2. Passem o telemóvel. Cada jogador mantém o ecrã premido para ver o seu papel em segredo.</string>
+    <string name="rules_step_3">3. Os inocentes veem a palavra secreta. O impostor não a conhece e tem de fingir que sim.</string>
+    <string name="rules_step_4">4. Discutam juntos e apontem quem acham que é o impostor.</string>
     <string name="close">FECHAR</string>
     <string name="comet_animation">Animação do cometa</string>
     <string name="walking_lady_animation">Animação de senhora andando</string>

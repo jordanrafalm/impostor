@@ -1,4 +1,8 @@
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ players</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 players</string>
     <string name="app_language_code">en</string>
     <string name="home_tagline">PARTY GAME</string>
     <string name="home_players">Players</string>
@@ -21,11 +25,11 @@
     <string name="review_open_failed">Couldn’t open the store. Please try again.</string>
     <string name="sex_category_description">The SEX category contains more explicit adult prompts. You can enable it in category settings.</string>
     <string name="ok">OK</string>
-    <string name="rules_title">HOW TO PLAY</string>
-    <string name="rules_step_1">1. Set up the players and category, then start the game.</string>
-    <string name="rules_step_2">2. Each player holds the screen to see their role and prompt.</string>
-    <string name="rules_step_3">3. Agents know the prompt. The impostor tries to guess it without giving themselves away.</string>
-    <string name="rules_step_4">4. After the round, discuss and point out who you think is the impostor.</string>
+    <string name="rules_title">HOW TO PLAY CLASSIC</string>
+    <string name="rules_step_1">1. Set the players, category and number of impostors, then press Play.</string>
+    <string name="rules_step_2">2. Pass the phone around. Each player holds the screen to see their role in secret.</string>
+    <string name="rules_step_3">3. Innocents see the secret word. The impostor does not and must pretend to know it.</string>
+    <string name="rules_step_4">4. Discuss together, then point at who you think the impostor is.</string>
     <string name="close">CLOSE</string>
     <string name="comet_animation">Comet animation</string>
     <string name="walking_lady_animation">Walking lady animation</string>

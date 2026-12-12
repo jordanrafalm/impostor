@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">NUOVA MODALITÀ DI GIOCO</string>
+    <string name="duel_promo_subtitle">Un duello per due giocatori</string>
+    <string name="duel_promo_f1_title">2 giocatori</string>
+    <string name="duel_promo_f1_text">Faccia a faccia su un solo telefono</string>
+    <string name="duel_promo_f2_title">Bluff e deduzione</string>
+    <string name="duel_promo_f2_text">Convinci l\'avversario di conoscere la parola</string>
+    <string name="duel_promo_f3_title">Si gioca a %1$d punti</string>
+    <string name="duel_promo_f3_text">Un duello pieno di emozioni e colpi di scena</string>
+    <string name="duel_promo_try">PROVA DUEL</string>
+    <string name="duel_promo_later">PIÙ TARDI</string>
+</resources>

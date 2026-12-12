@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ jucători</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 jucători</string>
     <string name="app_language_code">ro</string>
     <string name="home_tagline">Joc de petreceri</string>
     <string name="home_players">Jucători</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">N-am putut deschide magazinul. Vă rugăm să încercați din nou.</string>
     <string name="sex_category_description">Categoria SEX conţine solicitări mai explicite pentru adulţi. Puteți să-l activați în setările de categorie.</string>
     <string name="ok">Bine.</string>
-    <string name="rules_title">CUM SĂ Jucaţi</string>
-    <string name="rules_step_1">1. Configurați jucătorii și categoria, apoi începe jocul.</string>
-    <string name="rules_step_2">2. Fiecare jucător deține ecranul pentru a vedea rolul lor și prompt.</string>
-    <string name="rules_step_3">3. Agentii stiu prompt. Impostorul încearcă să ghicească fără să se dea de gol.</string>
-    <string name="rules_step_4">4. După rundă, discutaţi şi arătaţi cine credeţi că este impostorul.</string>
+    <string name="rules_title">CUM SE JOACĂ ÎN MODUL CLASSIC</string>
+    <string name="rules_step_1">1. Alegeți jucătorii, categoria și numărul de impostori, apoi apăsați Joacă.</string>
+    <string name="rules_step_2">2. Dați telefonul mai departe. Fiecare ține apăsat ecranul ca să-și vadă rolul în secret.</string>
+    <string name="rules_step_3">3. Nevinovații văd cuvântul secret. Impostorul nu îl știe și trebuie să se prefacă că îl știe.</string>
+    <string name="rules_step_4">4. Discutați împreună, apoi arătați cine credeți că este impostorul.</string>
     <string name="close">Close</string>
     <string name="comet_animation">Animație cometă</string>
     <string name="walking_lady_animation">Animație doamnă mers pe jos</string>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">Не вдалося отримати доступ до збереженого поєдинку. Останню дію могло не бути збережено.</string>
+    <string name="duel_storage_retry">ПОВТОРИТИ</string>
+    <string name="duel_storage_discard">ПОКИНУТИ ЗБЕРЕЖЕНИЙ ПОЄДИНОК</string>
+</resources>

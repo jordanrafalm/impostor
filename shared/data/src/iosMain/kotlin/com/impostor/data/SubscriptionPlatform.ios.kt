@@ -166,7 +166,7 @@ private class UserDefaultsEntitlementStore : EntitlementStore {
 	}
 }
 
-private class UserDefaultsTrialStore : TrialStore {
+private class UserDefaultsTrialStore : DurableTrialStore {
 	private val defaults = NSUserDefaults.standardUserDefaults
 
 	override fun read(): CachedTrialState = defaults.stringForKey(KEY_STATE)?.let(::decodeTrialState)
@@ -183,6 +183,11 @@ private class UserDefaultsTrialStore : TrialStore {
 		} else {
 			defaults.setObject(state.lastStartedSessionId, forKey = KEY_LAST_SESSION_ID)
 		}
+	}
+
+	override fun writeDurably(state: CachedTrialState): Boolean {
+		write(state)
+		return defaults.synchronize()
 	}
 
 	private companion object {

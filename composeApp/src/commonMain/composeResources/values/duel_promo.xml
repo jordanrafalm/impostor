@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">NEW GAME MODE</string>
+    <string name="duel_promo_subtitle">A duel for two players</string>
+    <string name="duel_promo_f1_title">2 players</string>
+    <string name="duel_promo_f1_text">Face to face on one phone</string>
+    <string name="duel_promo_f2_title">Bluff and deduction</string>
+    <string name="duel_promo_f2_text">Convince your opponent you know the word</string>
+    <string name="duel_promo_f3_title">Play to %1$d points</string>
+    <string name="duel_promo_f3_text">A duel full of emotion and twists</string>
+    <string name="duel_promo_try">TRY DUEL</string>
+    <string name="duel_promo_later">LATER</string>
+</resources>

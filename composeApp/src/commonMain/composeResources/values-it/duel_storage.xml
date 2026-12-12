@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">Impossibile accedere al duello salvato. L’ultima azione potrebbe non essere stata salvata.</string>
+    <string name="duel_storage_retry">RIPROVA</string>
+    <string name="duel_storage_discard">ABBANDONA DUELLO SALVATO</string>
+</resources>

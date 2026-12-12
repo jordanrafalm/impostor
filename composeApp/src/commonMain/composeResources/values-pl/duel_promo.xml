@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">NOWY TRYB GRY</string>
+    <string name="duel_promo_subtitle">Pojedynek dla dwóch graczy</string>
+    <string name="duel_promo_f1_title">2 graczy</string>
+    <string name="duel_promo_f1_text">Gra twarzą w twarz na jednym telefonie</string>
+    <string name="duel_promo_f2_title">Blef i dedukcja</string>
+    <string name="duel_promo_f2_text">Przekonaj przeciwnika, że znasz hasło</string>
+    <string name="duel_promo_f3_title">Gra do %1$d punktów</string>
+    <string name="duel_promo_f3_text">Pojedynek pełen emocji i zwrotów akcji</string>
+    <string name="duel_promo_try">WYPRÓBUJ DUEL</string>
+    <string name="duel_promo_later">PÓŹNIEJ</string>
+</resources>

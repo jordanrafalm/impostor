@@ -1,4 +1,8 @@
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ graczy</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 graczy</string>
     <string name="app_language_code">pl</string>
     <string name="home_tagline">GRA IMPREZOWA</string>
     <string name="home_players">Gracze</string>
@@ -21,11 +25,11 @@
     <string name="review_open_failed">Nie udało się otworzyć sklepu. Spróbuj ponownie.</string>
     <string name="sex_category_description">Kategoria SEX zawiera bardziej bezpośrednie hasła dla dorosłych. Możesz ją włączyć w ustawieniach kategorii.</string>
     <string name="ok">OK</string>
-    <string name="rules_title">JAK GRAĆ</string>
-    <string name="rules_step_1">1. Ustaw graczy i kategorię, a potem rozpocznij grę.</string>
-    <string name="rules_step_2">2. Każda osoba przytrzymuje ekran, aby poznać swoją rolę i hasło.</string>
-    <string name="rules_step_3">3. Cywile znają hasło. Impostor próbuje je odgadnąć, nie zdradzając się.</string>
-    <string name="rules_step_4">4. Po rundzie rozmawiajcie i wskażcie osobę, która jest Impostorem.</string>
+    <string name="rules_title">JAK GRAĆ W TRYB CLASSIC?</string>
+    <string name="rules_step_1">1. Ustaw graczy, kategorię i liczbę impostorów, a potem naciśnij Graj.</string>
+    <string name="rules_step_2">2. Podawajcie sobie telefon. Każdy przytrzymuje ekran, aby w tajemnicy zobaczyć swoją rolę.</string>
+    <string name="rules_step_3">3. Cywile widzą tajne hasło. Impostor go nie zna i musi udawać, że je zna.</string>
+    <string name="rules_step_4">4. Porozmawiajcie, a potem wskażcie, kto waszym zdaniem jest impostorem.</string>
     <string name="close">ZAMKNIJ</string>
     <string name="comet_animation">Animacja komety</string>
     <string name="walking_lady_animation">Animacja idącej kobiety</string>

@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ giocatori</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 giocatori</string>
     <string name="app_language_code">it</string>
     <string name="home_tagline">GIOCO DI PARTE</string>
     <string name="home_players">Giocatori</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">Non poteva aprire il negozio. Per favore riprovate.</string>
     <string name="sex_category_description">La categoria SEX contiene suggerimenti per adulti più espliciti. È possibile abilitarlo nelle impostazioni di categoria.</string>
     <string name="ok">Ok.</string>
-    <string name="rules_title">COME POSIZIONE</string>
-    <string name="rules_step_1">1. Impostare i giocatori e la categoria, quindi avviare il gioco.</string>
-    <string name="rules_step_2">2. Ogni giocatore tiene lo schermo per vedere il loro ruolo e il prompt.</string>
-    <string name="rules_step_3">3. Gli agenti conoscono il prompt. L'impostore cerca di indovinarlo senza darsi via.</string>
-    <string name="rules_step_4">4. Dopo il giro, discutere e sottolineare chi pensi sia l'impostore.</string>
+    <string name="rules_title">COME GIOCARE ALLA MODALITÀ CLASSICA</string>
+    <string name="rules_step_1">1. Scegli giocatori, categoria e numero di impostori, poi premi Gioca.</string>
+    <string name="rules_step_2">2. Passatevi il telefono. Ognuno tiene premuto lo schermo per vedere il proprio ruolo in segreto.</string>
+    <string name="rules_step_3">3. Gli innocenti vedono la parola segreta. L\'impostore non la conosce e deve fingere di conoscerla.</string>
+    <string name="rules_step_4">4. Discutete insieme, poi indicate chi pensate sia l\'impostore.</string>
     <string name="close">OCCUPAZIONE</string>
     <string name="comet_animation">Animazione Comet</string>
     <string name="walking_lady_animation">Animazione da donna a piedi</string>

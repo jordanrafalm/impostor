@@ -44,6 +44,9 @@ enum class AnalyticsEvent {
     REVIEW_PROMPT_SHOWN,
     REVIEW_PROMPT_RATE_CLICKED,
     REVIEW_PROMPT_DISMISSED,
+    DUEL_PROMO_SHOWN,
+    DUEL_PROMO_TRY_CLICKED,
+    DUEL_PROMO_DISMISSED,
 }
 
 interface AnalyticsService {

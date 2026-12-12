@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">MOD DE JOC NOU</string>
+    <string name="duel_promo_subtitle">Un duel pentru doi jucători</string>
+    <string name="duel_promo_f1_title">2 jucători</string>
+    <string name="duel_promo_f1_text">Față în față pe un singur telefon</string>
+    <string name="duel_promo_f2_title">Bluff și deducție</string>
+    <string name="duel_promo_f2_text">Convinge-ți adversarul că știi cuvântul</string>
+    <string name="duel_promo_f3_title">Se joacă până la %1$d puncte</string>
+    <string name="duel_promo_f3_text">Un duel plin de emoții și răsturnări</string>
+    <string name="duel_promo_try">ÎNCEARCĂ DUEL</string>
+    <string name="duel_promo_later">MAI TÂRZIU</string>
+</resources>

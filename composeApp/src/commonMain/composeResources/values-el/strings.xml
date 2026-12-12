@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="duel_mode_classic">CLASSIC</string>
+    <string name="duel_mode_classic_players">3+ παίκτες</string>
+    <string name="duel_mode_duel">DUEL</string>
+    <string name="duel_mode_duel_players">2 παίκτες</string>
     <string name="app_language_code">el</string>
     <string name="home_tagline">ΠΑΙΧΝΙΔΙΑ ΠΑΙΧΝΙΔΙΑ</string>
     <string name="home_players">Παίκτες</string>
@@ -22,11 +26,11 @@
     <string name="review_open_failed">Δεν μπορούσε να ανοίξει το κατάστημα. Παρακαλώ προσπαθήστε ξανά.</string>
     <string name="sex_category_description">Η κατηγορία SEX περιέχει πιο σαφείς εντολές ενηλίκων. Μπορείτε να το ενεργοποιήσετε στις ρυθμίσεις κατηγορίας.</string>
     <string name="ok">Εντάξει.</string>
-    <string name="rules_title">ΠΩΣ ΝΑ ΠΑΙΞΕΤΕ</string>
-    <string name="rules_step_1">1. Ρυθμίστε τους παίκτες και την κατηγορία, στη συνέχεια, να ξεκινήσει το παιχνίδι.</string>
-    <string name="rules_step_2">2. Κάθε παίκτης κατέχει την οθόνη για να δει το ρόλο και την άμεση.</string>
-    <string name="rules_step_3">3. Πράκτορες γνωρίζουν την άμεση. Ο απατεώνας προσπαθεί να το μαντέψει χωρίς να παραδοθεί.</string>
-    <string name="rules_step_4">4. Μετά το γύρο, συζητήστε και επισημάνετε ποιος νομίζετε ότι είναι ο απατεώνας.</string>
+    <string name="rules_title">ΠΩΣ ΠΑΙΖΕΤΑΙ ΤΟ CLASSIC</string>
+    <string name="rules_step_1">1. Ορίστε παίκτες, κατηγορία και αριθμό απατεώνων και πατήστε Παίξε.</string>
+    <string name="rules_step_2">2. Περάστε το τηλέφωνο. Ο καθένας κρατά πατημένη την οθόνη για να δει κρυφά τον ρόλο του.</string>
+    <string name="rules_step_3">3. Οι αθώοι βλέπουν τη μυστική λέξη. Ο απατεώνας δεν την ξέρει και πρέπει να προσποιηθεί ότι την ξέρει.</string>
+    <string name="rules_step_4">4. Συζητήστε μαζί και δείξτε ποιος νομίζετε ότι είναι ο απατεώνας.</string>
     <string name="close">ΚΛΕΙΣΤΟ</string>
     <string name="comet_animation">Κίνηση κομήτη</string>
     <string name="walking_lady_animation">Περπατώντας κυρία animation</string>

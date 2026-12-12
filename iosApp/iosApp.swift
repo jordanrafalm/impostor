@@ -2,6 +2,8 @@ import SwiftUI
 import ComposeApp
 import FirebaseCore
 import Foundation
+import CryptoKit
+import Security
 import StoreKit
 import UIKit
 
@@ -12,6 +14,7 @@ struct iosApp: App {
             FirebaseApp.configure()
         }
         StoreKitBridge.install()
+        DuelSnapshotBridge.install()
         AppUpdateLookup.install()
     }
 
@@ -21,6 +24,139 @@ struct iosApp: App {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .ignoresSafeArea(.all)
         }
+    }
+}
+
+// A synchronous, in-process bridge. Neither request nor response is logged.
+private final class DuelSnapshotBridge {
+    private static let requestName = Notification.Name("com.impostor.duel.snapshot.request")
+    private static let responseName = Notification.Name("com.impostor.duel.snapshot.response")
+    private static let service = "com.impostor.duel.snapshot"
+    private static let keyAccount = "key.v1"
+    private static let snapshotAccount = "snapshot.v1"
+    private static let header = Data([0x44, 0x55, 0x45, 0x4c, 1])
+    private static var shared: DuelSnapshotBridge?
+    private let lock = NSLock()
+    private var observer: NSObjectProtocol?
+
+    static func install() {
+        shared = DuelSnapshotBridge()
+    }
+
+    private init() {
+        observer = NotificationCenter.default.addObserver(
+            forName: Self.requestName, object: nil, queue: nil
+        ) { [weak self] notification in
+            self?.handle(notification)
+        }
+    }
+
+    private func handle(_ notification: Notification) {
+        guard let values = notification.userInfo,
+              let requestId = values["requestId"] as? String,
+              let action = values["action"] as? String else { return }
+        lock.lock()
+        let response: [String: Any]
+        switch action {
+        case "read":
+            response = read()
+        case "write":
+            if let snapshot = values["snapshot"] as? String {
+                response = ["status": write(snapshot) ? "success" : "failure"]
+            } else {
+                response = ["status": "failure"]
+            }
+        case "delete":
+            response = ["status": delete() ? "success" : "failure"]
+        default:
+            response = ["status": "failure"]
+        }
+        lock.unlock()
+        var payload = response
+        payload["requestId"] = requestId
+        NotificationCenter.default.post(name: Self.responseName, object: nil, userInfo: payload)
+    }
+
+    private func query(_ account: String) -> [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: Self.service,
+            kSecAttrAccount as String: account,
+            kSecAttrSynchronizable as String: false,
+        ]
+    }
+
+    private func load(_ account: String) -> (OSStatus, Data?) {
+        var attributes = query(account)
+        attributes[kSecReturnData as String] = true
+        attributes[kSecMatchLimit as String] = kSecMatchLimitOne
+        var item: CFTypeRef?
+        let status = SecItemCopyMatching(attributes as CFDictionary, &item)
+        return (status, item as? Data)
+    }
+
+    private func save(_ data: Data, account: String) -> OSStatus {
+        let status = SecItemUpdate(query(account) as CFDictionary, [kSecValueData as String: data] as CFDictionary)
+        guard status == errSecItemNotFound else { return status }
+        var attributes = query(account)
+        attributes[kSecValueData as String] = data
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+        return SecItemAdd(attributes as CFDictionary, nil)
+    }
+
+    private func read() -> [String: Any] {
+        let (status, stored) = load(Self.snapshotAccount)
+        if status == errSecItemNotFound { return ["status": "empty"] }
+        if status == errSecDecode { return ["status": "invalid"] }
+        guard status == errSecSuccess else { return ["status": "unavailable"] }
+        guard let stored, stored.count >= Self.header.count + 12 + 16,
+              stored.prefix(Self.header.count) == Self.header else { return ["status": "invalid"] }
+        let (keyStatus, keyData) = load(Self.keyAccount)
+        if keyStatus == errSecItemNotFound || keyStatus == errSecDecode { return ["status": "invalid"] }
+        guard keyStatus == errSecSuccess else { return ["status": "unavailable"] }
+        guard let keyData, keyData.count == 32 else { return ["status": "invalid"] }
+        do {
+            let box = try AES.GCM.SealedBox(combined: stored.dropFirst(Self.header.count))
+            let plain = try AES.GCM.open(box, using: SymmetricKey(data: keyData), authenticating: Self.header)
+            guard let snapshot = String(data: plain, encoding: .utf8) else { return ["status": "invalid"] }
+            return ["status": "available", "snapshot": snapshot]
+        } catch {
+            return ["status": "invalid"]
+        }
+    }
+
+    private func write(_ snapshot: String) -> Bool {
+        let (keyStatus, existingKey) = load(Self.keyAccount)
+        var keyData: Data
+        if keyStatus == errSecSuccess, let existingKey, existingKey.count == 32 {
+            keyData = existingKey
+        } else if keyStatus == errSecItemNotFound {
+            // Do not create a replacement key for an orphaned snapshot.
+            guard load(Self.snapshotAccount).0 == errSecItemNotFound else { return false }
+            keyData = Data(count: 32)
+            let randomStatus = keyData.withUnsafeMutableBytes { bytes in
+                SecRandomCopyBytes(kSecRandomDefault, bytes.count, bytes.baseAddress!)
+            }
+            guard randomStatus == errSecSuccess, save(keyData, account: Self.keyAccount) == errSecSuccess else {
+                return false
+            }
+        } else {
+            return false
+        }
+        do {
+            let sealed = try AES.GCM.seal(Data(snapshot.utf8), using: SymmetricKey(data: keyData), authenticating: Self.header)
+            guard let combined = sealed.combined else { return false }
+            return save(Self.header + combined, account: Self.snapshotAccount) == errSecSuccess
+        } catch {
+            return false
+        }
+    }
+
+    private func delete() -> Bool {
+        let snapshotStatus = SecItemDelete(query(Self.snapshotAccount) as CFDictionary)
+        guard snapshotStatus == errSecSuccess || snapshotStatus == errSecItemNotFound else { return false }
+        let keyStatus = SecItemDelete(query(Self.keyAccount) as CFDictionary)
+        return keyStatus == errSecSuccess || keyStatus == errSecItemNotFound
     }
 }
 

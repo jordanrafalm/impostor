@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">Nu se poate accesa duelul salvat. Este posibil ca ultima acțiune să nu fi fost salvată.</string>
+    <string name="duel_storage_retry">REÎNCEARCĂ</string>
+    <string name="duel_storage_discard">ABANDONEAZĂ DUELUL SALVAT</string>
+</resources>

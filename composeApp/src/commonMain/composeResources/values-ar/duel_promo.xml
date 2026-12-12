@@ -1,0 +1,12 @@
+<resources>
+    <string name="duel_promo_badge">وضع لعب جديد</string>
+    <string name="duel_promo_subtitle">مبارزة للاعبين اثنين</string>
+    <string name="duel_promo_f1_title">لاعبان</string>
+    <string name="duel_promo_f1_text">وجهًا لوجه على هاتف واحد</string>
+    <string name="duel_promo_f2_title">خداع واستنتاج</string>
+    <string name="duel_promo_f2_text">أقنع خصمك بأنك تعرف الكلمة</string>
+    <string name="duel_promo_f3_title">العب حتى %1$d نقطة</string>
+    <string name="duel_promo_f3_text">مبارزة مليئة بالإثارة والمفاجآت</string>
+    <string name="duel_promo_try">جرّب DUEL</string>
+    <string name="duel_promo_later">لاحقًا</string>
+</resources>

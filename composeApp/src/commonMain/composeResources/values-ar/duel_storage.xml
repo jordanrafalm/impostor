@@ -1,0 +1,5 @@
+<resources>
+    <string name="duel_storage_error">تعذر الوصول إلى المبارزة المحفوظة. ربما لم يُحفظ الإجراء الأخير.</string>
+    <string name="duel_storage_retry">إعادة المحاولة</string>
+    <string name="duel_storage_discard">التخلي عن المبارزة المحفوظة</string>
+</resources>
