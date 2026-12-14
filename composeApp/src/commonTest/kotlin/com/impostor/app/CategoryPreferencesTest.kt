@@ -6,6 +6,7 @@ import com.impostor.domain.Entitlement
 import com.impostor.domain.EntitlementSource
 import com.impostor.domain.SubscriptionState
 import com.impostor.domain.TrialState
+import com.impostor.data.AppLocale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -24,16 +25,39 @@ class CategoryPreferencesTest {
         }
 
         reportGameStartedCategories(emptySet(), analytics)
-        reportGameStartedCategories(setOf("", " ", "animals", "adult"), analytics)
+        reportGameStartedCategories(
+            setOf("", " ", "animals", "adult", "actors-pl", "influencers-pl", "actors-us", "influencers-eg"),
+            analytics,
+        )
 
         assertEquals(
             setOf(
                 AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "animals"),
                 AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "adult"),
+                AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "actors-us"),
+                AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "influencers-eg"),
+                AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "polish_actors"),
+                AnalyticsEvent.GAME_STARTED_CATEGORY to mapOf("category_id" to "polish_influencers"),
             ),
             events.toSet(),
         )
-        assertEquals(2, events.size)
+        assertEquals(6, events.size)
+    }
+
+    @Test
+    fun `market migration persists the normalized selection instead of an empty intersection`() {
+        var persisted: Set<String>? = null
+
+        val selected = normalizeAndPersistSelectedCategoryIds(
+            selectedCategoryIds = setOf("actors-us"),
+            categoryIdsInCatalogOrder = listOf("animals", "actors-gr", "influencers-gr"),
+            locale = AppLocale.GREEK,
+            persist = { persisted = it },
+        )
+
+        assertEquals(setOf("actors-gr"), selected)
+        assertEquals(selected, persisted)
+        assertTrue(persisted!!.isNotEmpty())
     }
 
     @Test
@@ -90,6 +114,60 @@ class CategoryPreferencesTest {
     @Test
     fun `should migrate a legacy single category preference`() {
         assertEquals(setOf("places"), decodeSelectedCategoryIds(encodedIds = null, legacyId = "places"))
+    }
+
+    @Test
+    fun `should migrate legacy celebrity selections to the country derived from app language`() {
+        assertEquals(
+            setOf("actors-us"),
+            normalizeSelectedCategoryIds(
+                selectedCategoryIds = setOf("polish_actors"),
+                categoryIdsInCatalogOrder = listOf("animals", "actors-us", "influencers-us"),
+                locale = AppLocale.ENGLISH,
+            ),
+        )
+        assertEquals(
+            setOf("influencers-pt"),
+            normalizeSelectedCategoryIds(
+                selectedCategoryIds = setOf("polish_influencers"),
+                categoryIdsInCatalogOrder = listOf("animals", "actors-pt", "influencers-pt"),
+                locale = AppLocale.PORTUGUESE,
+            ),
+        )
+        assertEquals(
+            setOf("actors-us"),
+            normalizeSelectedCategoryIds(
+                selectedCategoryIds = setOf("actors-br"),
+                categoryIdsInCatalogOrder = listOf("animals", "actors-us", "influencers-us"),
+                locale = AppLocale.ENGLISH,
+            ),
+        )
+    }
+
+    @Test
+    fun `new languages migrate celebrity selection to their local market`() {
+        listOf(
+            AppLocale.FRENCH to "fr",
+            AppLocale.GERMAN to "de",
+            AppLocale.TURKISH to "tr",
+        ).forEach { (locale, market) ->
+            assertEquals(
+                setOf("actors-$market"),
+                normalizeSelectedCategoryIds(
+                    setOf("polish_actors"),
+                    listOf("animals", "actors-$market", "influencers-$market"),
+                    locale,
+                ),
+            )
+            assertEquals(
+                setOf("influencers-$market"),
+                normalizeSelectedCategoryIds(
+                    setOf("influencers-us"),
+                    listOf("animals", "actors-$market", "influencers-$market"),
+                    locale,
+                ),
+            )
+        }
     }
 
     @Test

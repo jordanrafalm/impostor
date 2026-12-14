@@ -1,0 +1,4988 @@
+{
+  "schemaVersion": 1,
+  "activeCategoryIds": [
+    "animals",
+    "places",
+    "food",
+    "sports",
+    "professions",
+    "nature",
+    "music",
+    "technology",
+    "everyday",
+    "adult",
+    "flirt",
+    "sex",
+    "polish_influencers",
+    "polish_actors",
+    "international_stars",
+    "christmas"
+  ],
+  "categories": [
+    {
+      "id": "animals",
+      "name": "Hayvanlar",
+      "iconKey": "paw",
+      "prompts": [
+        {
+          "text": "Penguen",
+          "hint": "Antarktika"
+        },
+        {
+          "text": "Fok",
+          "hint": "Yüzgeç"
+        },
+        {
+          "text": "Ren geyiği",
+          "hint": "Kızak"
+        },
+        {
+          "text": "Kutup tilkisi",
+          "hint": "Tundra"
+        },
+        {
+          "text": "Kar baykuşu",
+          "hint": "Gece avcısı"
+        },
+        {
+          "text": "Kutup ayısı",
+          "hint": "Kuzey Kutbu"
+        },
+        {
+          "text": "Kurt",
+          "hint": "Sürü"
+        },
+        {
+          "text": "Vaşak",
+          "hint": "Kulak püskülü"
+        },
+        {
+          "text": "Tilki",
+          "hint": "İn"
+        },
+        {
+          "text": "Porsuk",
+          "hint": "Yer altı yuvası"
+        },
+        {
+          "text": "Kirpi",
+          "hint": "Diken"
+        },
+        {
+          "text": "Sincap",
+          "hint": "Meşe palamudu"
+        },
+        {
+          "text": "Yaban tavşanı",
+          "hint": "Uzun kulaklar"
+        },
+        {
+          "text": "Köstebek",
+          "hint": "Yer altı"
+        },
+        {
+          "text": "Yarasa",
+          "hint": "Yankı"
+        },
+        {
+          "text": "Su samuru",
+          "hint": "Nehir"
+        },
+        {
+          "text": "Kunduz",
+          "hint": "Baraj"
+        },
+        {
+          "text": "Sığın",
+          "hint": "Boynuzlar"
+        },
+        {
+          "text": "Geyik",
+          "hint": "Orman"
+        },
+        {
+          "text": "Karaca",
+          "hint": "Dişi geyik"
+        },
+        {
+          "text": "Yaban domuzu",
+          "hint": "Dişler"
+        },
+        {
+          "text": "Avrupa bizonu",
+          "hint": "Ova"
+        },
+        {
+          "text": "At",
+          "hint": "Yele"
+        },
+        {
+          "text": "Eşek",
+          "hint": "Anırma"
+        },
+        {
+          "text": "İnek",
+          "hint": "Süt"
+        },
+        {
+          "text": "Koyun",
+          "hint": "Yün"
+        },
+        {
+          "text": "Keçi",
+          "hint": "Boynuzlar"
+        },
+        {
+          "text": "Domuz",
+          "hint": "Burun"
+        },
+        {
+          "text": "Köpek",
+          "hint": "Havlama"
+        },
+        {
+          "text": "Kedi",
+          "hint": "Mırlama"
+        },
+        {
+          "text": "Hamster",
+          "hint": "Çark"
+        },
+        {
+          "text": "Tavşan",
+          "hint": "Havuç"
+        },
+        {
+          "text": "Papağan",
+          "hint": "Taklit"
+        },
+        {
+          "text": "Kanarya",
+          "hint": "Ötüş"
+        },
+        {
+          "text": "Güvercin",
+          "hint": "Kent meydanı"
+        },
+        {
+          "text": "Leylek",
+          "hint": "Yuva"
+        },
+        {
+          "text": "Kartal",
+          "hint": "Pençeler"
+        },
+        {
+          "text": "Şahin",
+          "hint": "Keskin görüş"
+        },
+        {
+          "text": "Doğan",
+          "hint": "Dalış"
+        },
+        {
+          "text": "Kuzgun",
+          "hint": "Siyah tüyler"
+        },
+        {
+          "text": "Karga",
+          "hint": "Ötüş"
+        },
+        {
+          "text": "Saksağan",
+          "hint": "Parlak nesneler"
+        },
+        {
+          "text": "Ağaçkakan",
+          "hint": "Ağaç gövdesi"
+        },
+        {
+          "text": "Flamingo",
+          "hint": "Pembe tüyler"
+        },
+        {
+          "text": "Tavus kuşu",
+          "hint": "Yelpaze kuyruk"
+        },
+        {
+          "text": "Deve kuşu",
+          "hint": "Uzun bacaklar"
+        },
+        {
+          "text": "Ördek",
+          "hint": "Vaklama"
+        },
+        {
+          "text": "Kaz",
+          "hint": "Sürü"
+        },
+        {
+          "text": "Kuğu",
+          "hint": "Zarif boyun"
+        },
+        {
+          "text": "Tavuk",
+          "hint": "Yumurta"
+        },
+        {
+          "text": "Kurbağa",
+          "hint": "Nilüfer yaprağı"
+        },
+        {
+          "text": "Kara kurbağası",
+          "hint": "Pürtüklü deri"
+        },
+        {
+          "text": "Semender",
+          "hint": "İki yaşamlı"
+        },
+        {
+          "text": "Kertenkele",
+          "hint": "Pullu deri"
+        },
+        {
+          "text": "Bukalemun",
+          "hint": "Renk değişimi"
+        },
+        {
+          "text": "Kaplumbağa",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Timsah",
+          "hint": "Nehir kıyısı"
+        },
+        {
+          "text": "Aligatör",
+          "hint": "Bataklık"
+        },
+        {
+          "text": "Yılan",
+          "hint": "Deri değiştirme"
+        },
+        {
+          "text": "İguana",
+          "hint": "Gerdan"
+        },
+        {
+          "text": "Köpek balığı",
+          "hint": "Yüzgeçler"
+        },
+        {
+          "text": "Yunus",
+          "hint": "Yankıyla yön bulma"
+        },
+        {
+          "text": "Balina",
+          "hint": "Solunum deliği"
+        },
+        {
+          "text": "Orka",
+          "hint": "Sürü"
+        },
+        {
+          "text": "Ahtapot",
+          "hint": "Sekiz kol"
+        },
+        {
+          "text": "Denizanası",
+          "hint": "Yakıcı dokunaçlar"
+        },
+        {
+          "text": "Denizatı",
+          "hint": "Kıvrık kuyruk"
+        },
+        {
+          "text": "Yengeç",
+          "hint": "Kıskaçlar"
+        },
+        {
+          "text": "Istakoz",
+          "hint": "Kırmızı kabuk"
+        },
+        {
+          "text": "Karides",
+          "hint": "Deniz ürünü"
+        },
+        {
+          "text": "Alabalık",
+          "hint": "Tatlı su"
+        },
+        {
+          "text": "Somon",
+          "hint": "Akıntıya karşı"
+        },
+        {
+          "text": "Sazan",
+          "hint": "Gölet"
+        },
+        {
+          "text": "Turna balığı",
+          "hint": "Pusu avcısı"
+        },
+        {
+          "text": "Yayın balığı",
+          "hint": "Bıyıklar"
+        },
+        {
+          "text": "Ton balığı",
+          "hint": "Konserve"
+        },
+        {
+          "text": "Uskumru",
+          "hint": "Çizgiler"
+        },
+        {
+          "text": "Sardalya",
+          "hint": "Teneke"
+        },
+        {
+          "text": "Berlam balığı",
+          "hint": "Beyaz et"
+        },
+        {
+          "text": "Kelebek",
+          "hint": "Tırtıl"
+        },
+        {
+          "text": "Arı",
+          "hint": "Bal"
+        },
+        {
+          "text": "Bombus arısı",
+          "hint": "Vızıltı"
+        },
+        {
+          "text": "Yaban arısı",
+          "hint": "İğne"
+        },
+        {
+          "text": "Karınca",
+          "hint": "Koloni"
+        },
+        {
+          "text": "Uğur böceği",
+          "hint": "Benekler"
+        },
+        {
+          "text": "Yusufçuk",
+          "hint": "Kanatlar"
+        },
+        {
+          "text": "Çekirge",
+          "hint": "Zıplama"
+        },
+        {
+          "text": "Cırcır böceği",
+          "hint": "Cıvıltı"
+        },
+        {
+          "text": "Böcek",
+          "hint": "Sert kabuk"
+        },
+        {
+          "text": "Örümcek",
+          "hint": "Ağ"
+        },
+        {
+          "text": "Akrep",
+          "hint": "İğne"
+        },
+        {
+          "text": "Salyangoz",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Solucan",
+          "hint": "Toprak"
+        },
+        {
+          "text": "Çıyan",
+          "hint": "Çok bacak"
+        },
+        {
+          "text": "Peygamberdevesi",
+          "hint": "Katlanmış ön bacaklar"
+        },
+        {
+          "text": "Hamam böceği",
+          "hint": "Gececil"
+        },
+        {
+          "text": "Sivrisinek",
+          "hint": "Isırık"
+        },
+        {
+          "text": "Sinek",
+          "hint": "Vızıltı"
+        },
+        {
+          "text": "Kene",
+          "hint": "Parazit"
+        },
+        {
+          "text": "Mors",
+          "hint": "Uzun dişler"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Yerler",
+      "iconKey": "map",
+      "prompts": [
+        {
+          "text": "Havalimanı",
+          "hint": "Kalkışlar"
+        },
+        {
+          "text": "Kütüphane",
+          "hint": "Kitap rafları"
+        },
+        {
+          "text": "Müze",
+          "hint": "Sergiler"
+        },
+        {
+          "text": "Plaj",
+          "hint": "Kum"
+        },
+        {
+          "text": "Kayak pisti",
+          "hint": "Yokuş aşağı"
+        },
+        {
+          "text": "Park",
+          "hint": "Piknik"
+        },
+        {
+          "text": "Orman",
+          "hint": "Ağaçlar"
+        },
+        {
+          "text": "Dağlar",
+          "hint": "Zirveler"
+        },
+        {
+          "text": "Göl",
+          "hint": "Kıyı"
+        },
+        {
+          "text": "Nehir",
+          "hint": "Akıntı"
+        },
+        {
+          "text": "Ada",
+          "hint": "Sularla çevrili"
+        },
+        {
+          "text": "Çöl",
+          "hint": "Kum tepeleri"
+        },
+        {
+          "text": "Mağara",
+          "hint": "Sarkıtlar"
+        },
+        {
+          "text": "Şelale",
+          "hint": "Çağlayan"
+        },
+        {
+          "text": "Yanardağ",
+          "hint": "Lav"
+        },
+        {
+          "text": "Deniz feneri",
+          "hint": "Işık"
+        },
+        {
+          "text": "Liman",
+          "hint": "Gemiler"
+        },
+        {
+          "text": "Tren istasyonu",
+          "hint": "Peron"
+        },
+        {
+          "text": "Otobüs durağı",
+          "hint": "Saat çizelgesi"
+        },
+        {
+          "text": "Metro",
+          "hint": "Yer altı"
+        },
+        {
+          "text": "Stadyum",
+          "hint": "Tribünler"
+        },
+        {
+          "text": "Spor salonu",
+          "hint": "Saha"
+        },
+        {
+          "text": "Yüzme havuzu",
+          "hint": "Kulvarlar"
+        },
+        {
+          "text": "Fitness salonu",
+          "hint": "Ağırlıklar"
+        },
+        {
+          "text": "Tenis kortu",
+          "hint": "File"
+        },
+        {
+          "text": "Golf sahası",
+          "hint": "Delikler"
+        },
+        {
+          "text": "Tiyatro",
+          "hint": "Sahne"
+        },
+        {
+          "text": "Sinema",
+          "hint": "Perde"
+        },
+        {
+          "text": "Opera binası",
+          "hint": "Arya"
+        },
+        {
+          "text": "Sanat galerisi",
+          "hint": "Tablolar"
+        },
+        {
+          "text": "Kilise",
+          "hint": "Çan kulesi"
+        },
+        {
+          "text": "Kale",
+          "hint": "Hendek"
+        },
+        {
+          "text": "Saray",
+          "hint": "Hükümdar"
+        },
+        {
+          "text": "Kent meydanı",
+          "hint": "Pazar tezgâhları"
+        },
+        {
+          "text": "Belediye binası",
+          "hint": "Başkan"
+        },
+        {
+          "text": "Köprü",
+          "hint": "Geçiş"
+        },
+        {
+          "text": "Tünel",
+          "hint": "Yer altı"
+        },
+        {
+          "text": "Kule",
+          "hint": "Yükseklik"
+        },
+        {
+          "text": "Anıt",
+          "hint": "Hatıra"
+        },
+        {
+          "text": "Mezarlık",
+          "hint": "Mezar taşları"
+        },
+        {
+          "text": "Hastane",
+          "hint": "Hastalar"
+        },
+        {
+          "text": "Eczane",
+          "hint": "Reçeteler"
+        },
+        {
+          "text": "Okul",
+          "hint": "Sınıf"
+        },
+        {
+          "text": "Üniversite",
+          "hint": "Kampüs"
+        },
+        {
+          "text": "Anaokulu",
+          "hint": "Küçük çocuklar"
+        },
+        {
+          "text": "Polis karakolu",
+          "hint": "Rozet"
+        },
+        {
+          "text": "İtfaiye istasyonu",
+          "hint": "İtfaiye aracı"
+        },
+        {
+          "text": "Postane",
+          "hint": "Mektuplar"
+        },
+        {
+          "text": "Banka",
+          "hint": "Kasa"
+        },
+        {
+          "text": "Devlet dairesi",
+          "hint": "Evrak işleri"
+        },
+        {
+          "text": "Dükkân",
+          "hint": "Kasa"
+        },
+        {
+          "text": "Süpermarket",
+          "hint": "Market alışverişi"
+        },
+        {
+          "text": "Pazar",
+          "hint": "Tezgâhlar"
+        },
+        {
+          "text": "Fırın",
+          "hint": "Ekmek"
+        },
+        {
+          "text": "Kafe",
+          "hint": "Espresso"
+        },
+        {
+          "text": "Restoran",
+          "hint": "Menü"
+        },
+        {
+          "text": "Bar",
+          "hint": "Kokteyller"
+        },
+        {
+          "text": "Otel",
+          "hint": "Resepsiyon"
+        },
+        {
+          "text": "Dağ evi",
+          "hint": "Yürüyüşçüler"
+        },
+        {
+          "text": "Kamp alanı",
+          "hint": "Çadırlar"
+        },
+        {
+          "text": "Çiftlik",
+          "hint": "Mahsul"
+        },
+        {
+          "text": "Meyve bahçesi",
+          "hint": "Meyve ağaçları"
+        },
+        {
+          "text": "Bağ",
+          "hint": "Üzüm"
+        },
+        {
+          "text": "Botanik bahçesi",
+          "hint": "Sera"
+        },
+        {
+          "text": "Hayvanat bahçesi",
+          "hint": "Hayvan bölmeleri"
+        },
+        {
+          "text": "Akvaryum",
+          "hint": "Tanklar"
+        },
+        {
+          "text": "Doğa koruma alanı",
+          "hint": "Yaban hayatı"
+        },
+        {
+          "text": "Lunapark",
+          "hint": "Hız treni"
+        },
+        {
+          "text": "Panayır alanı",
+          "hint": "Dönme dolap"
+        },
+        {
+          "text": "Su parkı",
+          "hint": "Kaydıraklar"
+        },
+        {
+          "text": "Ofis",
+          "hint": "Çalışma masaları"
+        },
+        {
+          "text": "Fabrika",
+          "hint": "Üretim hattı"
+        },
+        {
+          "text": "Depo",
+          "hint": "Paletler"
+        },
+        {
+          "text": "Şantiye",
+          "hint": "Baretler"
+        },
+        {
+          "text": "Maden",
+          "hint": "Yer altı"
+        },
+        {
+          "text": "Benzin istasyonu",
+          "hint": "Yakıt"
+        },
+        {
+          "text": "Oto yıkama",
+          "hint": "Köpük"
+        },
+        {
+          "text": "Atölye",
+          "hint": "Aletler"
+        },
+        {
+          "text": "Garaj",
+          "hint": "Araba"
+        },
+        {
+          "text": "Otopark",
+          "hint": "Park yerleri"
+        },
+        {
+          "text": "Ev",
+          "hint": "Yuva"
+        },
+        {
+          "text": "Daire",
+          "hint": "Komşular"
+        },
+        {
+          "text": "Mutfak",
+          "hint": "Yemek yapmak"
+        },
+        {
+          "text": "Banyo",
+          "hint": "Küvet"
+        },
+        {
+          "text": "Yatak odası",
+          "hint": "Uyku"
+        },
+        {
+          "text": "Balkon",
+          "hint": "Korkuluk"
+        },
+        {
+          "text": "Bahçe",
+          "hint": "Çiçekler"
+        },
+        {
+          "text": "Bodrum",
+          "hint": "Toprak altı"
+        },
+        {
+          "text": "Çatı katı",
+          "hint": "Çatı kirişleri"
+        },
+        {
+          "text": "Çamaşır odası",
+          "hint": "Çamaşır makinesi"
+        },
+        {
+          "text": "Uzay",
+          "hint": "Yıldızlar"
+        },
+        {
+          "text": "Uzay istasyonu",
+          "hint": "Yörünge"
+        },
+        {
+          "text": "Ay",
+          "hint": "Kraterler"
+        },
+        {
+          "text": "Mars",
+          "hint": "Kızıl gezegen"
+        },
+        {
+          "text": "Okyanus tabanı",
+          "hint": "Derin deniz"
+        },
+        {
+          "text": "Mercan resifi",
+          "hint": "Deniz canlıları"
+        },
+        {
+          "text": "Kuzey Kutbu",
+          "hint": "Arktik"
+        },
+        {
+          "text": "Güney Kutbu",
+          "hint": "Antarktika"
+        },
+        {
+          "text": "Tropik orman",
+          "hint": "Yağmur"
+        },
+        {
+          "text": "Savan",
+          "hint": "Otlak"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Gıda",
+      "iconKey": "bowl",
+      "prompts": [
+        {
+          "text": "Pizza",
+          "hint": "Mozzarella"
+        },
+        {
+          "text": "Suşi",
+          "hint": "Pirinç"
+        },
+        {
+          "text": "Tavuk çorbası",
+          "hint": "Et suyu"
+        },
+        {
+          "text": "Pankek",
+          "hint": "Şurup"
+        },
+        {
+          "text": "Pierogi",
+          "hint": "İç harç"
+        },
+        {
+          "text": "Bigos",
+          "hint": "Lahana turşusu"
+        },
+        {
+          "text": "Ekşi çavdar çorbası",
+          "hint": "Çavdar mayası"
+        },
+        {
+          "text": "Borş çorbası",
+          "hint": "Pancar"
+        },
+        {
+          "text": "Patates mücveri",
+          "hint": "Rendelenmiş patates"
+        },
+        {
+          "text": "Patates köftesi",
+          "hint": "Patates püresi"
+        },
+        {
+          "text": "Pane domuz pirzolası",
+          "hint": "Ekmek kırıntısı"
+        },
+        {
+          "text": "Gulaş",
+          "hint": "Kırmızı biber"
+        },
+        {
+          "text": "Lahana sarması",
+          "hint": "İç harç"
+        },
+        {
+          "text": "Polonya usulü kuru fasulye",
+          "hint": "Sosis"
+        },
+        {
+          "text": "Elmalı kızartma",
+          "hint": "Hamur"
+        },
+        {
+          "text": "Silezya köftesi",
+          "hint": "Patates"
+        },
+        {
+          "text": "Polonya usulü salatalık salatası",
+          "hint": "Dereotu"
+        },
+        {
+          "text": "Polonya usulü sebze salatası",
+          "hint": "Mayonez"
+        },
+        {
+          "text": "Steak tartar",
+          "hint": "Çiğ sığır eti"
+        },
+        {
+          "text": "Donut",
+          "hint": "Reçel"
+        },
+        {
+          "text": "Cheesecake",
+          "hint": "Krem peynir"
+        },
+        {
+          "text": "Elmalı turta",
+          "hint": "Tarçın"
+        },
+        {
+          "text": "Haşhaşlı rulo",
+          "hint": "Haşhaş tohumu"
+        },
+        {
+          "text": "Babka keki",
+          "hint": "Paskalya"
+        },
+        {
+          "text": "Brownie",
+          "hint": "Çikolata"
+        },
+        {
+          "text": "Tiramisu",
+          "hint": "Kahve"
+        },
+        {
+          "text": "Dondurma",
+          "hint": "Külah"
+        },
+        {
+          "text": "Sorbe",
+          "hint": "Meyve"
+        },
+        {
+          "text": "Puding",
+          "hint": "Sütlü tatlı"
+        },
+        {
+          "text": "Jöle",
+          "hint": "Jelatin"
+        },
+        {
+          "text": "Hamburger",
+          "hint": "Ekmek"
+        },
+        {
+          "text": "Sosisli sandviç",
+          "hint": "Hardal"
+        },
+        {
+          "text": "Patates kızartması",
+          "hint": "Ketçap"
+        },
+        {
+          "text": "Tost",
+          "hint": "Tost makinesi"
+        },
+        {
+          "text": "Sandviç",
+          "hint": "İç malzeme"
+        },
+        {
+          "text": "Dürüm",
+          "hint": "Tortilla"
+        },
+        {
+          "text": "Tako",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Burrito",
+          "hint": "Fasulye"
+        },
+        {
+          "text": "Quesadilla",
+          "hint": "Erimiş peynir"
+        },
+        {
+          "text": "Nachos",
+          "hint": "Salsa sosu"
+        },
+        {
+          "text": "Köri",
+          "hint": "Baharatlar"
+        },
+        {
+          "text": "Ramen",
+          "hint": "Erişte"
+        },
+        {
+          "text": "Pad thai",
+          "hint": "Yer fıstığı"
+        },
+        {
+          "text": "Pho",
+          "hint": "Et suyu"
+        },
+        {
+          "text": "Kimçi",
+          "hint": "Fermente lahana"
+        },
+        {
+          "text": "Falafel",
+          "hint": "Nohut"
+        },
+        {
+          "text": "Humus",
+          "hint": "Tahin"
+        },
+        {
+          "text": "Kebap",
+          "hint": "Şiş"
+        },
+        {
+          "text": "Musakka",
+          "hint": "Patlıcan"
+        },
+        {
+          "text": "Paella",
+          "hint": "Safran"
+        },
+        {
+          "text": "Risotto",
+          "hint": "Arborio pirinci"
+        },
+        {
+          "text": "Lazanya",
+          "hint": "Katmanlar"
+        },
+        {
+          "text": "Spagetti",
+          "hint": "Domates sosu"
+        },
+        {
+          "text": "Ravioli",
+          "hint": "İç harç"
+        },
+        {
+          "text": "Gnocchi",
+          "hint": "Patates"
+        },
+        {
+          "text": "Bruschetta",
+          "hint": "Domates"
+        },
+        {
+          "text": "Focaccia",
+          "hint": "Zeytinyağı"
+        },
+        {
+          "text": "Baget ekmek",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Kruvasan",
+          "hint": "Katmanlar"
+        },
+        {
+          "text": "Bagel",
+          "hint": "Delik"
+        },
+        {
+          "text": "Elma",
+          "hint": "Meyve bahçesi"
+        },
+        {
+          "text": "Armut",
+          "hint": "Meyve suyu"
+        },
+        {
+          "text": "Muz",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Portakal",
+          "hint": "Narenciye"
+        },
+        {
+          "text": "Mandalina",
+          "hint": "Dilimler"
+        },
+        {
+          "text": "Limon",
+          "hint": "Ekşi"
+        },
+        {
+          "text": "Çilek",
+          "hint": "Çekirdekler"
+        },
+        {
+          "text": "Ahududu",
+          "hint": "Orman meyvesi"
+        },
+        {
+          "text": "Yaban mersini",
+          "hint": "Muffin"
+        },
+        {
+          "text": "Karpuz",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Domates",
+          "hint": "Salata"
+        },
+        {
+          "text": "Salatalık",
+          "hint": "Turşu"
+        },
+        {
+          "text": "Havuç",
+          "hint": "Turuncu"
+        },
+        {
+          "text": "Patates",
+          "hint": "Kızartma"
+        },
+        {
+          "text": "Soğan",
+          "hint": "Katmanlar"
+        },
+        {
+          "text": "Sarımsak",
+          "hint": "Dişler"
+        },
+        {
+          "text": "Dolmalık biber",
+          "hint": "Çekirdekler"
+        },
+        {
+          "text": "Brokoli",
+          "hint": "Çiçekler"
+        },
+        {
+          "text": "Karnabahar",
+          "hint": "Baş"
+        },
+        {
+          "text": "Balkabağı",
+          "hint": "Sonbahar"
+        },
+        {
+          "text": "Çikolata",
+          "hint": "Kakao"
+        },
+        {
+          "text": "Bal",
+          "hint": "Arılar"
+        },
+        {
+          "text": "Reçel",
+          "hint": "Meyve"
+        },
+        {
+          "text": "Fıstık ezmesi",
+          "hint": "Sürmelik"
+        },
+        {
+          "text": "Peynir",
+          "hint": "Süt ürünü"
+        },
+        {
+          "text": "Yoğurt",
+          "hint": "Mayalar"
+        },
+        {
+          "text": "Lor peyniri",
+          "hint": "Pıhtı"
+        },
+        {
+          "text": "Yumurta",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Pastırma",
+          "hint": "Dilimler"
+        },
+        {
+          "text": "Sosis",
+          "hint": "Kılıf"
+        },
+        {
+          "text": "Ekmek",
+          "hint": "Somun"
+        },
+        {
+          "text": "Küçük ekmek",
+          "hint": "Fırın"
+        },
+        {
+          "text": "Pirinç",
+          "hint": "Taneler"
+        },
+        {
+          "text": "Makarna",
+          "hint": "Erişte"
+        },
+        {
+          "text": "Tahıl yarması",
+          "hint": "Lapa"
+        },
+        {
+          "text": "Yulaf lapası",
+          "hint": "Kahvaltı"
+        },
+        {
+          "text": "Kahvaltılık gevrek",
+          "hint": "Süt"
+        },
+        {
+          "text": "Kuruyemiş",
+          "hint": "Kabuk"
+        },
+        {
+          "text": "Patlamış mısır",
+          "hint": "Mısır tanesi"
+        },
+        {
+          "text": "Patates cipsi",
+          "hint": "Çıtırlık"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Spor",
+      "iconKey": "trophy",
+      "prompts": [
+        {
+          "text": "Futbol",
+          "hint": "Gol"
+        },
+        {
+          "text": "Basketbol",
+          "hint": "Pota"
+        },
+        {
+          "text": "Voleybol",
+          "hint": "File"
+        },
+        {
+          "text": "Hentbol",
+          "hint": "Kaleci"
+        },
+        {
+          "text": "Tenis",
+          "hint": "Raket"
+        },
+        {
+          "text": "Masa tenisi",
+          "hint": "Raket"
+        },
+        {
+          "text": "Badminton",
+          "hint": "Tüytop"
+        },
+        {
+          "text": "Squash",
+          "hint": "Kort"
+        },
+        {
+          "text": "Golf",
+          "hint": "Vuruş alanı"
+        },
+        {
+          "text": "Beyzbol",
+          "hint": "Elmas saha"
+        },
+        {
+          "text": "Buz hokeyi",
+          "hint": "Pak"
+        },
+        {
+          "text": "Çim hokeyi",
+          "hint": "Sopa"
+        },
+        {
+          "text": "Ragbi",
+          "hint": "Sıkı diziliş"
+        },
+        {
+          "text": "Amerikan futbolu",
+          "hint": "Sayı bölgesi"
+        },
+        {
+          "text": "Kriket",
+          "hint": "Kale çubukları"
+        },
+        {
+          "text": "Boks",
+          "hint": "Eldivenler"
+        },
+        {
+          "text": "Kick boks",
+          "hint": "Tekmeler"
+        },
+        {
+          "text": "Karate",
+          "hint": "Dojo"
+        },
+        {
+          "text": "Judo",
+          "hint": "Fırlatma"
+        },
+        {
+          "text": "Tekvando",
+          "hint": "Tekmeler"
+        },
+        {
+          "text": "Güreş",
+          "hint": "Minder"
+        },
+        {
+          "text": "Eskrim",
+          "hint": "Flöre"
+        },
+        {
+          "text": "Okçuluk",
+          "hint": "Yay"
+        },
+        {
+          "text": "Atıcılık",
+          "hint": "Hedef"
+        },
+        {
+          "text": "Halter",
+          "hint": "Ağırlık barı"
+        },
+        {
+          "text": "Güç kaldırma",
+          "hint": "Yerden kaldırış"
+        },
+        {
+          "text": "Jimnastik",
+          "hint": "Denge aleti"
+        },
+        {
+          "text": "Akrobasi",
+          "hint": "Takla"
+        },
+        {
+          "text": "Kalistenik",
+          "hint": "Vücut ağırlığı"
+        },
+        {
+          "text": "CrossFit",
+          "hint": "Antrenman"
+        },
+        {
+          "text": "Koşu",
+          "hint": "Dayanıklılık"
+        },
+        {
+          "text": "Kısa mesafe koşusu",
+          "hint": "Çıkış takozu"
+        },
+        {
+          "text": "Maraton",
+          "hint": "42 kilometre"
+        },
+        {
+          "text": "Yarı maraton",
+          "hint": "21 kilometre"
+        },
+        {
+          "text": "Yürüyüş yarışı",
+          "hint": "Olimpiyat"
+        },
+        {
+          "text": "Yüksek atlama",
+          "hint": "Çıta"
+        },
+        {
+          "text": "Uzun atlama",
+          "hint": "Kum havuzu"
+        },
+        {
+          "text": "Cirit atma",
+          "hint": "Mızrak"
+        },
+        {
+          "text": "Disk atma",
+          "hint": "Halka"
+        },
+        {
+          "text": "Gülle atma",
+          "hint": "Ağır top"
+        },
+        {
+          "text": "Yüzme",
+          "hint": "Kulvarlar"
+        },
+        {
+          "text": "Suya atlama",
+          "hint": "Tramplen"
+        },
+        {
+          "text": "Su topu",
+          "hint": "Havuz"
+        },
+        {
+          "text": "Sörf",
+          "hint": "Dalgalar"
+        },
+        {
+          "text": "Kürek",
+          "hint": "Kürekler"
+        },
+        {
+          "text": "Kano",
+          "hint": "Kürek çekme"
+        },
+        {
+          "text": "Yelken",
+          "hint": "Yelken bezi"
+        },
+        {
+          "text": "Tüplü dalış",
+          "hint": "Dalış takımı"
+        },
+        {
+          "text": "Rafting",
+          "hint": "Çağlayanlar"
+        },
+        {
+          "text": "Balık tutma",
+          "hint": "Olta"
+        },
+        {
+          "text": "Kayak",
+          "hint": "Pistler"
+        },
+        {
+          "text": "Snowboard",
+          "hint": "Yarım boru"
+        },
+        {
+          "text": "Biatlon",
+          "hint": "Tüfek"
+        },
+        {
+          "text": "Artistik buz pateni",
+          "hint": "Buz pisti"
+        },
+        {
+          "text": "Sürat pateni",
+          "hint": "Pist"
+        },
+        {
+          "text": "Kızak yarışı",
+          "hint": "Kar"
+        },
+        {
+          "text": "Bob kızağı",
+          "hint": "Takım kızağı"
+        },
+        {
+          "text": "Curling",
+          "hint": "Taşlar"
+        },
+        {
+          "text": "Kayakla atlama",
+          "hint": "Rampa"
+        },
+        {
+          "text": "Alp disiplini",
+          "hint": "Slalom"
+        },
+        {
+          "text": "Yol bisikleti",
+          "hint": "Ana grup"
+        },
+        {
+          "text": "Dağ bisikleti",
+          "hint": "Patikalar"
+        },
+        {
+          "text": "BMX",
+          "hint": "Bisiklet"
+        },
+        {
+          "text": "Otomobil yarışı",
+          "hint": "Damalı bayrak"
+        },
+        {
+          "text": "Karting",
+          "hint": "Küçük pist"
+        },
+        {
+          "text": "Motokros",
+          "hint": "Toprak pist"
+        },
+        {
+          "text": "Ralli",
+          "hint": "Yarış arabası"
+        },
+        {
+          "text": "Binicilik",
+          "hint": "Eyer"
+        },
+        {
+          "text": "Polo",
+          "hint": "Tokmak"
+        },
+        {
+          "text": "Kaykay",
+          "hint": "Tahta"
+        },
+        {
+          "text": "Dans",
+          "hint": "Koreografi"
+        },
+        {
+          "text": "Bale",
+          "hint": "Puant ayakkabısı"
+        },
+        {
+          "text": "Break dans",
+          "hint": "Sokak dansı"
+        },
+        {
+          "text": "Amigoluk",
+          "hint": "Ponponlar"
+        },
+        {
+          "text": "Yoga",
+          "hint": "Minder"
+        },
+        {
+          "text": "Pilates",
+          "hint": "Merkez bölge"
+        },
+        {
+          "text": "Aerobik",
+          "hint": "Müzik"
+        },
+        {
+          "text": "Fitness",
+          "hint": "Egzersiz"
+        },
+        {
+          "text": "Tırmanış",
+          "hint": "Kaya"
+        },
+        {
+          "text": "Parkur",
+          "hint": "Engeller"
+        },
+        {
+          "text": "Bilardo",
+          "hint": "Istaka"
+        },
+        {
+          "text": "Bowling",
+          "hint": "Labutlar"
+        },
+        {
+          "text": "Dart",
+          "hint": "Hedef tahtası"
+        },
+        {
+          "text": "Langırt",
+          "hint": "Masa oyunu"
+        },
+        {
+          "text": "Paintball",
+          "hint": "Boya lekesi"
+        },
+        {
+          "text": "Lazer oyunu",
+          "hint": "Sensör"
+        },
+        {
+          "text": "Frizbi",
+          "hint": "Uçan disk"
+        },
+        {
+          "text": "Boççe",
+          "hint": "Hedef top"
+        },
+        {
+          "text": "Hula hoop",
+          "hint": "Bel"
+        },
+        {
+          "text": "Bayrak yarışı",
+          "hint": "Bayrak çubuğu"
+        },
+        {
+          "text": "Yarış",
+          "hint": "Bitiş çizgisi"
+        },
+        {
+          "text": "Maç",
+          "hint": "Skor tabelası"
+        },
+        {
+          "text": "Turnuva",
+          "hint": "Eşleşme tablosu"
+        },
+        {
+          "text": "Antrenman",
+          "hint": "Alıştırma"
+        },
+        {
+          "text": "Madalya",
+          "hint": "Kürsü"
+        },
+        {
+          "text": "Kupa",
+          "hint": "Ödül"
+        },
+        {
+          "text": "Hakem",
+          "hint": "Düdük"
+        },
+        {
+          "text": "Takım",
+          "hint": "Oyuncular"
+        },
+        {
+          "text": "Stadyum",
+          "hint": "Tribünler"
+        },
+        {
+          "text": "Triatlon",
+          "hint": "Üç dal"
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "name": "Meslekler",
+      "iconKey": "briefcase",
+      "prompts": [
+        {
+          "text": "Doktor",
+          "hint": "Klinik"
+        },
+        {
+          "text": "Hemşire",
+          "hint": "Hasta bakımı"
+        },
+        {
+          "text": "Paramedik",
+          "hint": "Ambulans"
+        },
+        {
+          "text": "Diş hekimi",
+          "hint": "Dişler"
+        },
+        {
+          "text": "Veteriner",
+          "hint": "Hayvanlar"
+        },
+        {
+          "text": "Eczacı",
+          "hint": "Reçeteler"
+        },
+        {
+          "text": "Psikolog",
+          "hint": "Zihin"
+        },
+        {
+          "text": "Fizyoterapist",
+          "hint": "Rehabilitasyon"
+        },
+        {
+          "text": "Cerrah",
+          "hint": "Ameliyathane"
+        },
+        {
+          "text": "Ebe",
+          "hint": "Doğum"
+        },
+        {
+          "text": "Öğretmen",
+          "hint": "Sınıf"
+        },
+        {
+          "text": "Sınıf öğretmeni",
+          "hint": "Yoklama"
+        },
+        {
+          "text": "Profesör",
+          "hint": "Üniversite"
+        },
+        {
+          "text": "Kütüphaneci",
+          "hint": "Kitaplar"
+        },
+        {
+          "text": "Antrenör",
+          "hint": "Takım"
+        },
+        {
+          "text": "Sürüş eğitmeni",
+          "hint": "Sürücü adayı"
+        },
+        {
+          "text": "Çevirmen",
+          "hint": "Diller"
+        },
+        {
+          "text": "Yazar",
+          "hint": "El yazması"
+        },
+        {
+          "text": "Gazeteci",
+          "hint": "Haberler"
+        },
+        {
+          "text": "Editör",
+          "hint": "Kırmızı kalem"
+        },
+        {
+          "text": "Yazılım geliştirici",
+          "hint": "Kod"
+        },
+        {
+          "text": "Kullanıcı deneyimi tasarımcısı",
+          "hint": "Kullanılabilirlik"
+        },
+        {
+          "text": "Yazılım test uzmanı",
+          "hint": "Hatalar"
+        },
+        {
+          "text": "Ağ yöneticisi",
+          "hint": "Sunucu"
+        },
+        {
+          "text": "Veri analisti",
+          "hint": "Grafikler"
+        },
+        {
+          "text": "Fotoğrafçı",
+          "hint": "Objektif"
+        },
+        {
+          "text": "Kameraman",
+          "hint": "Çekim"
+        },
+        {
+          "text": "Oyuncu",
+          "hint": "Roller"
+        },
+        {
+          "text": "Yönetmen",
+          "hint": "Motor!"
+        },
+        {
+          "text": "Müzisyen",
+          "hint": "Enstrüman"
+        },
+        {
+          "text": "Mimar",
+          "hint": "Proje çizimi"
+        },
+        {
+          "text": "Mühendis",
+          "hint": "Tasarım"
+        },
+        {
+          "text": "Harita mühendisi",
+          "hint": "Teodolit"
+        },
+        {
+          "text": "Elektrikçi",
+          "hint": "Kablolar"
+        },
+        {
+          "text": "Tesisatçı",
+          "hint": "Borular"
+        },
+        {
+          "text": "Duvar ustası",
+          "hint": "Tuğlalar"
+        },
+        {
+          "text": "Marangoz",
+          "hint": "Ahşap"
+        },
+        {
+          "text": "Kaynakçı",
+          "hint": "Kıvılcımlar"
+        },
+        {
+          "text": "Tamirci",
+          "hint": "Motor"
+        },
+        {
+          "text": "Çatı ustası",
+          "hint": "Kiremit"
+        },
+        {
+          "text": "Aşçı",
+          "hint": "Mutfak"
+        },
+        {
+          "text": "Garson",
+          "hint": "Menü"
+        },
+        {
+          "text": "Barista",
+          "hint": "Espresso"
+        },
+        {
+          "text": "Fırıncı",
+          "hint": "Ekmek"
+        },
+        {
+          "text": "Pastacı",
+          "hint": "Krema"
+        },
+        {
+          "text": "Kasap",
+          "hint": "Et"
+        },
+        {
+          "text": "Şarap uzmanı",
+          "hint": "Şarap"
+        },
+        {
+          "text": "Diyetisyen",
+          "hint": "Beslenme"
+        },
+        {
+          "text": "Çiftçi",
+          "hint": "Mahsul"
+        },
+        {
+          "text": "Bahçıvan",
+          "hint": "Bitkiler"
+        },
+        {
+          "text": "İtfaiyeci",
+          "hint": "Hortum"
+        },
+        {
+          "text": "Polis",
+          "hint": "Devriye"
+        },
+        {
+          "text": "Asker",
+          "hint": "Üniforma"
+        },
+        {
+          "text": "Dağ kurtarma görevlisi",
+          "hint": "Kurtarma ipi"
+        },
+        {
+          "text": "Güvenlik görevlisi",
+          "hint": "Devriye"
+        },
+        {
+          "text": "Dedektif",
+          "hint": "İpuçları"
+        },
+        {
+          "text": "Hâkim",
+          "hint": "Mahkeme salonu"
+        },
+        {
+          "text": "Avukat",
+          "hint": "Dava"
+        },
+        {
+          "text": "Savcı",
+          "hint": "Duruşma"
+        },
+        {
+          "text": "Noter",
+          "hint": "Mühür"
+        },
+        {
+          "text": "Şoför",
+          "hint": "Araç"
+        },
+        {
+          "text": "Pilot",
+          "hint": "Kokpit"
+        },
+        {
+          "text": "Denizci",
+          "hint": "Gemi"
+        },
+        {
+          "text": "Kondüktör",
+          "hint": "Biletler"
+        },
+        {
+          "text": "Kurye",
+          "hint": "Paket"
+        },
+        {
+          "text": "Postacı",
+          "hint": "Mektuplar"
+        },
+        {
+          "text": "Taksi şoförü",
+          "hint": "Taksi"
+        },
+        {
+          "text": "Makinist",
+          "hint": "Lokomotif"
+        },
+        {
+          "text": "Sevkiyat görevlisi",
+          "hint": "Telsiz"
+        },
+        {
+          "text": "Hava trafik kontrolörü",
+          "hint": "Radar"
+        },
+        {
+          "text": "Satış görevlisi",
+          "hint": "Mağaza"
+        },
+        {
+          "text": "Kasiyer",
+          "hint": "Kasa"
+        },
+        {
+          "text": "Muhasebeci",
+          "hint": "Hesap defteri"
+        },
+        {
+          "text": "Bankacı",
+          "hint": "Krediler"
+        },
+        {
+          "text": "Borsacı",
+          "hint": "Hisseler"
+        },
+        {
+          "text": "Mali müşavir",
+          "hint": "Bütçe"
+        },
+        {
+          "text": "Satış temsilcisi",
+          "hint": "Müşteriler"
+        },
+        {
+          "text": "Yönetici",
+          "hint": "Personel"
+        },
+        {
+          "text": "İşe alım uzmanı",
+          "hint": "Özgeçmişler"
+        },
+        {
+          "text": "Girişimci",
+          "hint": "Yeni şirket"
+        },
+        {
+          "text": "Kuaför",
+          "hint": "Makas"
+        },
+        {
+          "text": "Güzellik uzmanı",
+          "hint": "Cilt bakımı"
+        },
+        {
+          "text": "Stilist",
+          "hint": "Gardırop"
+        },
+        {
+          "text": "Terzi",
+          "hint": "Dikiş makinesi"
+        },
+        {
+          "text": "Saatçi",
+          "hint": "Dişliler"
+        },
+        {
+          "text": "Dövmeci",
+          "hint": "Mürekkep"
+        },
+        {
+          "text": "Masaj terapisti",
+          "hint": "Kaslar"
+        },
+        {
+          "text": "Çiçekçi",
+          "hint": "Buket"
+        },
+        {
+          "text": "Evcil hayvan bakıcısı",
+          "hint": "Tasma"
+        },
+        {
+          "text": "Tur rehberi",
+          "hint": "Haritalar"
+        },
+        {
+          "text": "Bilim insanı",
+          "hint": "Laboratuvar"
+        },
+        {
+          "text": "Astronot",
+          "hint": "Uzay yolculuğu"
+        },
+        {
+          "text": "Arkeolog",
+          "hint": "Tarihi eserler"
+        },
+        {
+          "text": "Tarihçi",
+          "hint": "Arşivler"
+        },
+        {
+          "text": "Biyolog",
+          "hint": "Hücreler"
+        },
+        {
+          "text": "Kimyager",
+          "hint": "Tepkimeler"
+        },
+        {
+          "text": "Fizikçi",
+          "hint": "Parçacıklar"
+        },
+        {
+          "text": "Meteorolog",
+          "hint": "Hava tahmini"
+        },
+        {
+          "text": "Oşinograf",
+          "hint": "Dalgalar"
+        },
+        {
+          "text": "Ormancı",
+          "hint": "Orman"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Doğa",
+      "iconKey": "leaf",
+      "prompts": [
+        {
+          "text": "Ağaç",
+          "hint": "Orman"
+        },
+        {
+          "text": "Çam",
+          "hint": "İğne yapraklar"
+        },
+        {
+          "text": "Ladin",
+          "hint": "Kozalak"
+        },
+        {
+          "text": "Oak",
+          "hint": "Acorns"
+        },
+        {
+          "text": "Huş ağacı",
+          "hint": "Beyaz kabuk"
+        },
+        {
+          "text": "Maple",
+          "hint": "Leaves"
+        },
+        {
+          "text": "Beech",
+          "hint": "Beech fındık"
+        },
+        {
+          "text": "Willow",
+          "hint": "Riverside"
+        },
+        {
+          "text": "Fir",
+          "hint": "Evergreen"
+        },
+        {
+          "text": "Larch",
+          "hint": "Needles"
+        },
+        {
+          "text": "Cactus",
+          "hint": "Çöl"
+        },
+        {
+          "text": "Fern",
+          "hint": "Fronds"
+        },
+        {
+          "text": "Moss",
+          "hint": "Yeşil halı"
+        },
+        {
+          "text": "Lichen",
+          "hint": "Symbiosis"
+        },
+        {
+          "text": "Ivy",
+          "hint": "Ağağını tırmanmak"
+        },
+        {
+          "text": "Bamboo",
+          "hint": "Pandas"
+        },
+        {
+          "text": "Palm ağacı",
+          "hint": "Tropikal"
+        },
+        {
+          "text": "Baobab",
+          "hint": "Afrika ağacı"
+        },
+        {
+          "text": "Redwood",
+          "hint": "Dev"
+        },
+        {
+          "text": "Bonsai",
+          "hint": "Miniature"
+        },
+        {
+          "text": "Rose",
+          "hint": "Thorns"
+        },
+        {
+          "text": "Tulip",
+          "hint": "Bulb"
+        },
+        {
+          "text": "Daisy",
+          "hint": "Petals"
+        },
+        {
+          "text": "Sunflower",
+          "hint": "Tohumlar"
+        },
+        {
+          "text": "Poppy",
+          "hint": "Red petals"
+        },
+        {
+          "text": "Lavender",
+          "hint": "Sachets"
+        },
+        {
+          "text": "Chamomile",
+          "hint": "Çay"
+        },
+        {
+          "text": "Dandelion",
+          "hint": "Sarı çiçek"
+        },
+        {
+          "text": "vadinin Lily",
+          "hint": "Beyaz çanlar"
+        },
+        {
+          "text": "Hyacinth",
+          "hint": "Fragrance"
+        },
+        {
+          "text": "Lotus",
+          "hint": "Su lily"
+        },
+        {
+          "text": "Orchid",
+          "hint": "Tropikal çiçek"
+        },
+        {
+          "text": "Violet",
+          "hint": "Mor"
+        },
+        {
+          "text": "Pansy",
+          "hint": "Bahçe çiçeği"
+        },
+        {
+          "text": "Marigold",
+          "hint": "Orange petals"
+        },
+        {
+          "text": "Nettle",
+          "hint": "Sting"
+        },
+        {
+          "text": "Mint",
+          "hint": "Çay"
+        },
+        {
+          "text": "Basil",
+          "hint": "Pesto"
+        },
+        {
+          "text": "Rosemary",
+          "hint": "Herb"
+        },
+        {
+          "text": "Youme",
+          "hint": "Sezon"
+        },
+        {
+          "text": "Bulut",
+          "hint": "Hava durumu"
+        },
+        {
+          "text": "Rain",
+          "hint": "Bulutburst"
+        },
+        {
+          "text": "Kar",
+          "hint": "Flakes"
+        },
+        {
+          "text": "Hail",
+          "hint": "Buzlar"
+        },
+        {
+          "text": "Fog",
+          "hint": "Düşük görünürlük"
+        },
+        {
+          "text": "Rainbow",
+          "hint": "Renkler"
+        },
+        {
+          "text": "Thunderstorm",
+          "hint": "Thunder"
+        },
+        {
+          "text": "Yıldırım",
+          "hint": "Fırtına"
+        },
+        {
+          "text": "Rüzgar",
+          "hint": "Breeze"
+        },
+        {
+          "text": "Hurricane",
+          "hint": "Cyclone"
+        },
+        {
+          "text": "Güneş",
+          "hint": "Daylight"
+        },
+        {
+          "text": "Ay",
+          "hint": "Fazlar"
+        },
+        {
+          "text": "Star",
+          "hint": "Fuckle"
+        },
+        {
+          "text": "Hadit",
+          "hint": "Tail"
+        },
+        {
+          "text": "Eclipse",
+          "hint": "Shadow"
+        },
+        {
+          "text": "Samanyolu",
+          "hint": "Spiral galaksi"
+        },
+        {
+          "text": "Sky",
+          "hint": "Atmosphere"
+        },
+        {
+          "text": "Ufuk",
+          "hint": "Distant view"
+        },
+        {
+          "text": "Sunrise",
+          "hint": "Sabah"
+        },
+        {
+          "text": "Sunset",
+          "hint": "Hattaing"
+        },
+        {
+          "text": "Dağ",
+          "hint": "Peak"
+        },
+        {
+          "text": "Hill",
+          "hint": "Slope"
+        },
+        {
+          "text": "Vadi",
+          "hint": "Lowland"
+        },
+        {
+          "text": "Kanyon",
+          "hint": "Aklı kaya"
+        },
+        {
+          "text": "Cave",
+          "hint": "Karanlık"
+        },
+        {
+          "text": "Dune",
+          "hint": "Çöl"
+        },
+        {
+          "text": "Buzul",
+          "hint": "Buz"
+        },
+        {
+          "text": "Cliff",
+          "hint": "Overhang"
+        },
+        {
+          "text": "Gorge",
+          "hint": "Narrow ravine"
+        },
+        {
+          "text": "Temizlenme",
+          "hint": "Wildflowers"
+        },
+        {
+          "text": "Okyanus",
+          "hint": "Tuzlu su"
+        },
+        {
+          "text": "Deniz",
+          "hint": "Dalgalar"
+        },
+        {
+          "text": "Göl",
+          "hint": "Tatlı su"
+        },
+        {
+          "text": "Gölet",
+          "hint": "Durgun su"
+        },
+        {
+          "text": "Dere",
+          "hint": "Akıntı"
+        },
+        {
+          "text": "Nehri",
+          "hint": "Tributary"
+        },
+        {
+          "text": "Bahar",
+          "hint": "Su kaynağı"
+        },
+        {
+          "text": "Swamp",
+          "hint": "Wetland"
+        },
+        {
+          "text": "Reef",
+          "hint": "Coral"
+        },
+        {
+          "text": "Bay",
+          "hint": "Sahil"
+        },
+        {
+          "text": "Springtime",
+          "hint": "Mart"
+        },
+        {
+          "text": "Yaz",
+          "hint": "Heat"
+        },
+        {
+          "text": "Sonbahar",
+          "hint": "Düşme yaprakları"
+        },
+        {
+          "text": "Kış",
+          "hint": "Don"
+        },
+        {
+          "text": "Sabah",
+          "hint": "Gün doğumu"
+        },
+        {
+          "text": "Öğle",
+          "hint": "Saat 12"
+        },
+        {
+          "text": "Akşam",
+          "hint": "Gün batımı"
+        },
+        {
+          "text": "Gece",
+          "hint": "Yıldızlar"
+        },
+        {
+          "text": "Şafak",
+          "hint": "İlk ışık"
+        },
+        {
+          "text": "Alacakaranlık",
+          "hint": "Gün batımı"
+        },
+        {
+          "text": "Stone",
+          "hint": "Jeoloji"
+        },
+        {
+          "text": "Boulder",
+          "hint": "Büyük kaya"
+        },
+        {
+          "text": "Sand",
+          "hint": "Beach"
+        },
+        {
+          "text": "Gravel",
+          "hint": "Yol"
+        },
+        {
+          "text": "Clay",
+          "hint": "Pottery"
+        },
+        {
+          "text": "Toprak",
+          "hint": "Bahçe"
+        },
+        {
+          "text": "Mud",
+          "hint": "Rain"
+        },
+        {
+          "text": "Kristal",
+          "hint": "Gem"
+        },
+        {
+          "text": "Seashell",
+          "hint": "Ocean"
+        },
+        {
+          "text": "Amber",
+          "hint": "Fossil reçinesi"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Müzik",
+      "iconKey": "music",
+      "prompts": [
+        {
+          "text": "Gitar",
+          "hint": "Teller"
+        },
+        {
+          "text": "Bass gitar",
+          "hint": "Düşük notlar"
+        },
+        {
+          "text": "Ukulele",
+          "hint": "Dört tel"
+        },
+        {
+          "text": "Keman",
+          "hint": "Yay"
+        },
+        {
+          "text": "Viyola",
+          "hint": "Yaylı çalgı"
+        },
+        {
+          "text": "Çello",
+          "hint": "Yay"
+        },
+        {
+          "text": "Çift baslar",
+          "hint": "En düşük dizeler"
+        },
+        {
+          "text": "Harp",
+          "hint": "Plucked stringler"
+        },
+        {
+          "text": "Mandolin",
+          "hint": "Halk müziği"
+        },
+        {
+          "text": "Banjo",
+          "hint": "Bluegrass"
+        },
+        {
+          "text": "Kuyruklu piyano",
+          "hint": "88 tuş"
+        },
+        {
+          "text": "Duvar piyanosu",
+          "hint": "Tuşlar"
+        },
+        {
+          "text": "Klavye",
+          "hint": "Piano anahtarları"
+        },
+        {
+          "text": "Organ",
+          "hint": "Kilise"
+        },
+        {
+          "text": "Anlaşma",
+          "hint": "Bellows"
+        },
+        {
+          "text": "Synthesizer",
+          "hint": "Elektronik"
+        },
+        {
+          "text": "Celesta",
+          "hint": "Klavye"
+        },
+        {
+          "text": "Xylophone",
+          "hint": "Barlar"
+        },
+        {
+          "text": "Marimba",
+          "hint": "Resonance"
+        },
+        {
+          "text": "Flute",
+          "hint": "Rüzgar aleti"
+        },
+        {
+          "text": "Konser flute",
+          "hint": "orkestra"
+        },
+        {
+          "text": "Recorder",
+          "hint": "Sınıf"
+        },
+        {
+          "text": "Clarinet",
+          "hint": "Reed"
+        },
+        {
+          "text": "Oboe",
+          "hint": "Reed"
+        },
+        {
+          "text": "Bassoon",
+          "hint": "Çift yeniden çekildi"
+        },
+        {
+          "text": "Saxophone",
+          "hint": "Reed"
+        },
+        {
+          "text": "Trumpet",
+          "hint": "Brass"
+        },
+        {
+          "text": "Trom Bone",
+          "hint": "Slide"
+        },
+        {
+          "text": "Fransız horn",
+          "hint": "Brass"
+        },
+        {
+          "text": "Tuba",
+          "hint": "Brass"
+        },
+        {
+          "text": "Harmonica",
+          "hint": "Free reed"
+        },
+        {
+          "text": "Bagorlar",
+          "hint": "İskoçya"
+        },
+        {
+          "text": "Backdoo",
+          "hint": "Avustralya"
+        },
+        {
+          "text": "Tambourine",
+          "hint": "Jingle"
+        },
+        {
+          "text": "Drum",
+          "hint": "Percussion"
+        },
+        {
+          "text": "Snare davulu",
+          "hint": "Backbeat"
+        },
+        {
+          "text": "Timpani",
+          "hint": "Su davulları"
+        },
+        {
+          "text": "Maracas",
+          "hint": "Shaking"
+        },
+        {
+          "text": "Castanets",
+          "hint": "Clacking"
+        },
+        {
+          "text": "Bateri",
+          "hint": "Vurmalı çalgılar"
+        },
+        {
+          "text": "Ziller",
+          "hint": "Metal"
+        },
+        {
+          "text": "İnekbell",
+          "hint": "Percussion"
+        },
+        {
+          "text": "Bongos",
+          "hint": "El davulları"
+        },
+        {
+          "text": "Conga davulları",
+          "hint": "El davulları"
+        },
+        {
+          "text": "Cajón",
+          "hint": "Kutu davulu"
+        },
+        {
+          "text": "Djembe",
+          "hint": "Batı Afrika"
+        },
+        {
+          "text": "Drumsticks",
+          "hint": "Beat"
+        },
+        {
+          "text": "Metronome",
+          "hint": "Tempo"
+        },
+        {
+          "text": "Melodi",
+          "hint": "Ezgi"
+        },
+        {
+          "text": "Ritim",
+          "hint": "Vuruş"
+        },
+        {
+          "text": "Nakarat",
+          "hint": "Tekrarlanan sözler"
+        },
+        {
+          "text": "Kıta",
+          "hint": "Şarkı Sözleri"
+        },
+        {
+          "text": "Koro",
+          "hint": "Sesler"
+        },
+        {
+          "text": "Armoni",
+          "hint": "Akor"
+        },
+        {
+          "text": "Akor",
+          "hint": "Armoni"
+        },
+        {
+          "text": "Nota",
+          "hint": "Ses yüksekliği"
+        },
+        {
+          "text": "Dizi",
+          "hint": "Notlar"
+        },
+        {
+          "text": "Anahtar",
+          "hint": "Binbaşı veya küçük"
+        },
+        {
+          "text": "Konser",
+          "hint": "Canlı müzik"
+        },
+        {
+          "text": "Prova",
+          "hint": "Alıştırma"
+        },
+        {
+          "text": "Orkestra",
+          "hint": "Müzisyenler"
+        },
+        {
+          "text": "Band",
+          "hint": "Ensemble"
+        },
+        {
+          "text": "Soloist",
+          "hint": "Bir performansçı"
+        },
+        {
+          "text": "Davranışcı",
+          "hint": "Baton"
+        },
+        {
+          "text": "Composer",
+          "hint": "Puan"
+        },
+        {
+          "text": "Vocalist",
+          "hint": "Singing"
+        },
+        {
+          "text": "DJ",
+          "hint": "Turntables"
+        },
+        {
+          "text": "Yapımcı",
+          "hint": "Kayıt"
+        },
+        {
+          "text": "Microphone",
+          "hint": "Ses"
+        },
+        {
+          "text": "Kablo",
+          "hint": "Ses"
+        },
+        {
+          "text": "Amplifier",
+          "hint": "Selam olsun"
+        },
+        {
+          "text": "Stüdyo",
+          "hint": "Kayıt"
+        },
+        {
+          "text": "Sahne",
+          "hint": "Performans"
+        },
+        {
+          "text": "Sahne ışığı",
+          "hint": "Işın"
+        },
+        {
+          "text": "Plak",
+          "hint": "Albüm"
+        },
+        {
+          "text": "Kaset",
+          "hint": "Bant"
+        },
+        {
+          "text": "Vinil plak",
+          "hint": "Pikap"
+        },
+        {
+          "text": "Akış",
+          "hint": "Online"
+        },
+        {
+          "text": "Playlist",
+          "hint": "Queue"
+        },
+        {
+          "text": "Müzik videosu",
+          "hint": "Ekranda"
+        },
+        {
+          "text": "Single",
+          "hint": "Bir iz"
+        },
+        {
+          "text": "Albüm",
+          "hint": "Koleksiyon"
+        },
+        {
+          "text": "Demo",
+          "hint": "İlk kayıt"
+        },
+        {
+          "text": "Remix",
+          "hint": "Yeni sürüm"
+        },
+        {
+          "text": "Örnek",
+          "hint": "Kısa bir alıntı"
+        },
+        {
+          "text": "Kayıt",
+          "hint": "Stüdyo"
+        },
+        {
+          "text": "Rock",
+          "hint": "Elektrikli gitarlar"
+        },
+        {
+          "text": "Pop",
+          "hint": "Radyo"
+        },
+        {
+          "text": "Jazz",
+          "hint": "İyileştirme"
+        },
+        {
+          "text": "Blues",
+          "hint": "Guitar riff"
+        },
+        {
+          "text": "Funk",
+          "hint": "Gülümse"
+        },
+        {
+          "text": "Reggae",
+          "hint": "Offbeat"
+        },
+        {
+          "text": "Rap",
+          "hint": "Wordplay"
+        },
+        {
+          "text": "Metal",
+          "hint": "Ağır riffler"
+        },
+        {
+          "text": "Disco",
+          "hint": "Dans zemini"
+        },
+        {
+          "text": "Opera",
+          "hint": "Arias"
+        },
+        {
+          "text": "Müzik",
+          "hint": "Aşama üretimi"
+        },
+        {
+          "text": "Ballad",
+          "hint": "Aşk şarkısı"
+        },
+        {
+          "text": "İyileştirme",
+          "hint": "Bunu yapmak"
+        },
+        {
+          "text": "Soprano",
+          "hint": "Yüksek ses"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Teknoloji",
+      "iconKey": "cpu",
+      "prompts": [
+        {
+          "text": "App",
+          "hint": "Akıllı telefonlar"
+        },
+        {
+          "text": "Web sitesi",
+          "hint": "Tarayıcı"
+        },
+        {
+          "text": "Şifre",
+          "hint": "Giriş"
+        },
+        {
+          "text": "Kullanıcı adı",
+          "hint": "Hesap"
+        },
+        {
+          "text": "Profil",
+          "hint": "Bio"
+        },
+        {
+          "text": "Avatar",
+          "hint": "Profil resmi"
+        },
+        {
+          "text": "Bildirim",
+          "hint": "Uyarı"
+        },
+        {
+          "text": "Mesaj",
+          "hint": "Chat"
+        },
+        {
+          "text": "Emoji",
+          "hint": "Smiley"
+        },
+        {
+          "text": "QR kodu",
+          "hint": "Scan kodu"
+        },
+        {
+          "text": "Algorithm",
+          "hint": "Talimatlar"
+        },
+        {
+          "text": "Veritabanı",
+          "hint": "Masalar"
+        },
+        {
+          "text": "Server. Server",
+          "hint": "Hosting"
+        },
+        {
+          "text": "Bulut bilişimi",
+          "hint": "Online depolama"
+        },
+        {
+          "text": "Ağ",
+          "hint": "Bağlantılı cihazlar"
+        },
+        {
+          "text": "KLM",
+          "hint": "İnternet"
+        },
+        {
+          "text": "Wi-Fi",
+          "hint": "Kablosuz"
+        },
+        {
+          "text": "Bluetooth",
+          "hint": "Pairing"
+        },
+        {
+          "text": "GPS",
+          "hint": "Navigation"
+        },
+        {
+          "text": "Uydu",
+          "hint": "Orbit"
+        },
+        {
+          "text": "İşlemci",
+          "hint": "Beyin"
+        },
+        {
+          "text": "RAM",
+          "hint": "Geçici hafıza"
+        },
+        {
+          "text": "Sabit disk",
+          "hint": "Depolama"
+        },
+        {
+          "text": "Ekran kartı",
+          "hint": "Pikseller"
+        },
+        {
+          "text": "Motherboard",
+          "hint": "Bileşenler"
+        },
+        {
+          "text": "USB kablo",
+          "hint": "Data transfer"
+        },
+        {
+          "text": "Ekran",
+          "hint": "Görüntü"
+        },
+        {
+          "text": "Klavye",
+          "hint": "Typing"
+        },
+        {
+          "text": "Mouse",
+          "hint": "Cursor"
+        },
+        {
+          "text": "Yazıcı",
+          "hint": "Kağıt"
+        },
+        {
+          "text": "Robot",
+          "hint": "Otomasyon"
+        },
+        {
+          "text": "Drone",
+          "hint": "Aerial fotoğrafları"
+        },
+        {
+          "text": "Kendi sürüş araba",
+          "hint": "Sürücüsüz"
+        },
+        {
+          "text": "Smartwatch",
+          "hint": "Bile"
+        },
+        {
+          "text": "E-reader",
+          "hint": "E-kitaplar"
+        },
+        {
+          "text": "Oyun konsolu",
+          "hint": "Oyun"
+        },
+        {
+          "text": "Oyun kontrolörü",
+          "hint": "Düğmeler"
+        },
+        {
+          "text": "VR kulaklık",
+          "hint": "Immersion"
+        },
+        {
+          "text": "3D yazıcı",
+          "hint": "Prototip"
+        },
+        {
+          "text": "Intercom",
+          "hint": "Giriş buzzer"
+        },
+        {
+          "text": "Yapay zeka",
+          "hint": "Makine öğrenimi"
+        },
+        {
+          "text": "Chatbot",
+          "hint": "Otomatik yanıtlar"
+        },
+        {
+          "text": "Yüz tanıma",
+          "hint": "Kimlik"
+        },
+        {
+          "text": "Makine çevirisi",
+          "hint": "Diller"
+        },
+        {
+          "text": "Ses Asistanı",
+          "hint": "Siri"
+        },
+        {
+          "text": "Arama motoru",
+          "hint": "Google"
+        },
+        {
+          "text": "Dijital harita",
+          "hint": "Yol"
+        },
+        {
+          "text": "Video çağrısı",
+          "hint": "Webcam"
+        },
+        {
+          "text": "Yayın",
+          "hint": "Canlı video"
+        },
+        {
+          "text": "Podcast",
+          "hint": "Audio serisi"
+        },
+        {
+          "text": "Güncelleme",
+          "hint": "Yeni özellikler"
+        },
+        {
+          "text": "Yedekleme",
+          "hint": "Kurtarma"
+        },
+        {
+          "text": "Dosya",
+          "hint": "Doküman"
+        },
+        {
+          "text": "Klasör",
+          "hint": "Dizin"
+        },
+        {
+          "text": "Doküman",
+          "hint": "Kelime işlemci"
+        },
+        {
+          "text": "Hesap tablosu",
+          "hint": "Hücreler"
+        },
+        {
+          "text": "Sunum",
+          "hint": "Slides"
+        },
+        {
+          "text": "Editör",
+          "hint": "Yazılım"
+        },
+        {
+          "text": "Tarayıcı",
+          "hint": "Web sayfaları"
+        },
+        {
+          "text": "Dijital takvim",
+          "hint": "Hatırlatmalar"
+        },
+        {
+          "text": "Güvenlik Duvarı",
+          "hint": "Ağ güvenliği"
+        },
+        {
+          "text": "Antivirüs",
+          "hint": "Malware"
+        },
+        {
+          "text": "Şifreleme",
+          "hint": "Skrambled verileri"
+        },
+        {
+          "text": "Bilgisayar virüsü",
+          "hint": "Enfeksiyon"
+        },
+        {
+          "text": "Doktora",
+          "hint": "Scam"
+        },
+        {
+          "text": "Spam",
+          "hint": "İstenmeyen posta"
+        },
+        {
+          "text": "CAPTCHA",
+          "hint": "Robot kontrolü"
+        },
+        {
+          "text": "Doğrulama",
+          "hint": "Kimlik kontrolü"
+        },
+        {
+          "text": "Hediye",
+          "hint": "Kimlik"
+        },
+        {
+          "text": "Biyometrikler",
+          "hint": "Parmak"
+        },
+        {
+          "text": "Battery",
+          "hint": "Güç kaynağı"
+        },
+        {
+          "text": "Kablosuz şarj",
+          "hint": "İndüksiyon"
+        },
+        {
+          "text": "Solar Panel",
+          "hint": "Yenilenebilir enerji"
+        },
+        {
+          "text": "Sensör",
+          "hint": "Hareket"
+        },
+        {
+          "text": "Kamera",
+          "hint": "Kayıt"
+        },
+        {
+          "text": "Microphone",
+          "hint": "Ses girişi"
+        },
+        {
+          "text": "Termometer",
+          "hint": "Sıcaklık"
+        },
+        {
+          "text": "Dijital ölçek",
+          "hint": "Mutfak"
+        },
+        {
+          "text": "Otomatik kapı",
+          "hint": "Hands-free"
+        },
+        {
+          "text": "LED ışık",
+          "hint": "Diode"
+        },
+        {
+          "text": "Kaynak kodu",
+          "hint": "Program metni"
+        },
+        {
+          "text": "Programlama",
+          "hint": "Kod"
+        },
+        {
+          "text": "Birim testi",
+          "hint": "Kalite güvencesi"
+        },
+        {
+          "text": "Bug",
+          "hint": "Defect"
+        },
+        {
+          "text": "Debugging",
+          "hint": "Sorun Giderme"
+        },
+        {
+          "text": "Versiyon",
+          "hint": "Salı"
+        },
+        {
+          "text": "Repository",
+          "hint": "Kaynak kontrolü"
+        },
+        {
+          "text": "Commit",
+          "hint": "Check-in"
+        },
+        {
+          "text": "Interface",
+          "hint": "Kullanıcı deneyimi"
+        },
+        {
+          "text": "Ayarlar",
+          "hint": "Tercihler"
+        },
+        {
+          "text": "İnternet",
+          "hint": "Web"
+        },
+        {
+          "text": "E-posta",
+          "hint": "Inbox"
+        },
+        {
+          "text": "Sosyal medya",
+          "hint": "Platformlar"
+        },
+        {
+          "text": "Online mağaza",
+          "hint": "Alışveriş arabası"
+        },
+        {
+          "text": "Mobil ödeme",
+          "hint": "ödemek için Tap"
+        },
+        {
+          "text": "Online bankacılık",
+          "hint": "Dijital hesap"
+        },
+        {
+          "text": "Video konferansı",
+          "hint": "Uzaktan toplantı"
+        },
+        {
+          "text": "Video oyunu",
+          "hint": "Eğlence"
+        },
+        {
+          "text": "Liderboard",
+          "hint": "Sıralama"
+        },
+        {
+          "text": "Sanal gerçeklik",
+          "hint": "Simülasyon"
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "Günlük Durumlar",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Geç olmak",
+          "hint": "Alarm saati"
+        },
+        {
+          "text": "Uyanmak",
+          "hint": "Sabah"
+        },
+        {
+          "text": "Kahvaltı",
+          "hint": "İlk yemek"
+        },
+        {
+          "text": "Diş fırçalamak",
+          "hint": "Diş macunu"
+        },
+        {
+          "text": "Duş almak",
+          "hint": "Sıcak su"
+        },
+        {
+          "text": "giyinmek",
+          "hint": "Closet"
+        },
+        {
+          "text": "Saçlarınızı birleştirin",
+          "hint": "Fırça"
+        },
+        {
+          "text": "Ambalaj",
+          "hint": "Suitcase"
+        },
+        {
+          "text": "Evden ayrılmak",
+          "hint": "Doorway"
+        },
+        {
+          "text": "Eve gel",
+          "hint": "Homecoming"
+        },
+        {
+          "text": "Alışveriş",
+          "hint": "Errands"
+        },
+        {
+          "text": "Hat içinde bekleyin",
+          "hint": "Checkout"
+        },
+        {
+          "text": "Receipt",
+          "hint": "Alışveriş"
+        },
+        {
+          "text": "Sale",
+          "hint": "İndirim"
+        },
+        {
+          "text": "Kart tarafından ödeme",
+          "hint": "Kart okuyucusu"
+        },
+        {
+          "text": "Kayıp anahtar",
+          "hint": "Anahtarlama"
+        },
+        {
+          "text": "Kapıyı açın",
+          "hint": "Lock"
+        },
+        {
+          "text": "Asansör",
+          "hint": "Düğmeler"
+        },
+        {
+          "text": "Merdivenler",
+          "hint": "Adımlar"
+        },
+        {
+          "text": "Ev yenileme",
+          "hint": "Contractor"
+        },
+        {
+          "text": "Yemek pişirmek",
+          "hint": "Kabul"
+        },
+        {
+          "text": "Bakmak",
+          "hint": "Oven"
+        },
+        {
+          "text": "Yemekleri yapmak",
+          "hint": "Plaklar"
+        },
+        {
+          "text": "Temizlik",
+          "hint": "Tozlama"
+        },
+        {
+          "text": "Vakum etmek",
+          "hint": "Halı"
+        },
+        {
+          "text": "Çamaşır yıkamak",
+          "hint": "Çamaşır sepeti"
+        },
+        {
+          "text": "Çamaşır asmak",
+          "hint": "Çamaşır ipi"
+        },
+        {
+          "text": "Kıyafet katlamak",
+          "hint": "Gardırop"
+        },
+        {
+          "text": "Çöpten çıkmak",
+          "hint": "Binler"
+        },
+        {
+          "text": "Bitkilerin sulanması",
+          "hint": "Sulama yapabilir"
+        },
+        {
+          "text": "Bir telefon görüşmesi yapmak",
+          "hint": "Ringing"
+        },
+        {
+          "text": "Bir mesaj yazmak",
+          "hint": "Klavye"
+        },
+        {
+          "text": "Bir mesaj okumak",
+          "hint": "Inbox"
+        },
+        {
+          "text": "Bir fotoğraf almak",
+          "hint": "Kamera"
+        },
+        {
+          "text": "Bir paket almak",
+          "hint": "Teslimat"
+        },
+        {
+          "text": "Bir mektup gönder",
+          "hint": "Mailbox"
+        },
+        {
+          "text": "Baskı",
+          "hint": "Yazıcı"
+        },
+        {
+          "text": "Bir adrese bakmak",
+          "hint": "Navigation"
+        },
+        {
+          "text": "Bir rezervasyon yapmak",
+          "hint": "Otel odası"
+        },
+        {
+          "text": "İptal etmek",
+          "hint": "Planların değiştirilmesi"
+        },
+        {
+          "text": "Toplantı",
+          "hint": "Takvim"
+        },
+        {
+          "text": "Konuşma",
+          "hint": "Küçük konuşma"
+        },
+        {
+          "text": "Kendinizi tanıtmak",
+          "hint": "Ad"
+        },
+        {
+          "text": "Özür dilemek",
+          "hint": "Affedersin"
+        },
+        {
+          "text": "Tamamlama",
+          "hint": "Tür kelimeler"
+        },
+        {
+          "text": "Tartışma",
+          "hint": "Disagreement"
+        },
+        {
+          "text": "Anlaşma",
+          "hint": "Handshake"
+        },
+        {
+          "text": "Şaka",
+          "hint": "Dennisline"
+        },
+        {
+          "text": "Gizli",
+          "hint": "Gizlilik"
+        },
+        {
+          "text": "Gossip",
+          "hint": "Whisper"
+        },
+        {
+          "text": "İş",
+          "hint": "Ofis"
+        },
+        {
+          "text": "Lesson",
+          "hint": "Okul"
+        },
+        {
+          "text": "Sınav",
+          "hint": "Sorular"
+        },
+        {
+          "text": "Ev işleri",
+          "hint": "Assignment"
+        },
+        {
+          "text": "Sunum",
+          "hint": "Slides"
+        },
+        {
+          "text": "Break",
+          "hint": "Kahve molası"
+        },
+        {
+          "text": "işten bırakın",
+          "hint": "Zaman kapalı"
+        },
+        {
+          "text": "Tatil",
+          "hint": "Seyahat"
+        },
+        {
+          "text": "Hafta sonu",
+          "hint": "Cumartesi"
+        },
+        {
+          "text": "Gün kapalı",
+          "hint": "Rahatlama"
+        },
+        {
+          "text": "Trip",
+          "hint": "Suitcase"
+        },
+        {
+          "text": "Bilet",
+          "hint": "Boarding pass"
+        },
+        {
+          "text": "Bilet denetimi",
+          "hint": "Inspector"
+        },
+        {
+          "text": "Bir bağlantı kurmak",
+          "hint": "Tren"
+        },
+        {
+          "text": "Bekleyin",
+          "hint": "Platform"
+        },
+        {
+          "text": "Kayıp bagaj",
+          "hint": "Bagaj carousel"
+        },
+        {
+          "text": "Check-in",
+          "hint": "Havaalanı"
+        },
+        {
+          "text": "Map. Map",
+          "hint": "Yol"
+        },
+        {
+          "text": "Selam olsun",
+          "hint": "Postcard"
+        },
+        {
+          "text": "Souvenir",
+          "hint": "Müzik"
+        },
+        {
+          "text": "Parti",
+          "hint": "Mumlar"
+        },
+        {
+          "text": "Doğum günü",
+          "hint": "Frosting"
+        },
+        {
+          "text": "Kek",
+          "hint": "Bitirme kağıdı"
+        },
+        {
+          "text": "Hediye",
+          "hint": "Choreography"
+        },
+        {
+          "text": "Dans",
+          "hint": "Microphone"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Dice"
+        },
+        {
+          "text": "Masa oyunu",
+          "hint": "Zar"
+        },
+        {
+          "text": "Grup fotoğrafı",
+          "hint": "Fotoğraf makinesi"
+        },
+        {
+          "text": "Kadeh kaldırmak",
+          "hint": "Kadehler"
+        },
+        {
+          "text": "Sürpriz",
+          "hint": "Gizli plan"
+        },
+        {
+          "text": "Yağmura yakalanmak",
+          "hint": "Islak kıyafetler"
+        },
+        {
+          "text": "Şarjı bitmiş telefon",
+          "hint": "Pil"
+        },
+        {
+          "text": "İnternet yok",
+          "hint": "Modem"
+        },
+        {
+          "text": "Soğuk kahve",
+          "hint": "Kupa"
+        },
+        {
+          "text": "Yanmış akşam yemeği",
+          "hint": "Duman alarmı"
+        },
+        {
+          "text": "Boş buzdolabı",
+          "hint": "Alışveriş listesi"
+        },
+        {
+          "text": "Kırık topuk",
+          "hint": "Ayakkabı tamiri"
+        },
+        {
+          "text": "Kıyafette leke",
+          "hint": "Çamaşır"
+        },
+        {
+          "text": "Gürültücü komşu",
+          "hint": "İnce duvarlar"
+        },
+        {
+          "text": "Uykulu sabah",
+          "hint": "Kahve"
+        },
+        {
+          "text": "Uykuya gitmek",
+          "hint": "Bedtime"
+        },
+        {
+          "text": "Rüya",
+          "hint": "Bilinçli"
+        },
+        {
+          "text": "Nightmare",
+          "hint": "Korkunç rüya"
+        },
+        {
+          "text": "Nap",
+          "hint": "Power nap"
+        },
+        {
+          "text": "Bir kitap okumak",
+          "hint": "Pages"
+        },
+        {
+          "text": "Bir film izlemek",
+          "hint": "Popcorn"
+        },
+        {
+          "text": "Müzik dinlemek",
+          "hint": "Kulaklıklar"
+        },
+        {
+          "text": "Bir yürüyüş yapmak",
+          "hint": "Taze hava"
+        },
+        {
+          "text": "Rahatlayın",
+          "hint": "Unwinding"
+        },
+        {
+          "text": "dolabı temizlemek",
+          "hint": "Askılar"
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasy",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Dragon",
+          "hint": "Fire-breathing"
+        },
+        {
+          "text": "Unicorn",
+          "hint": "Horn"
+        },
+        {
+          "text": "Deniz",
+          "hint": "Underwater"
+        },
+        {
+          "text": "Peri",
+          "hint": "Kanatlar"
+        },
+        {
+          "text": "Sihirbaz",
+          "hint": "Yazmak"
+        },
+        {
+          "text": "Cadı",
+          "hint": "Cauldron"
+        },
+        {
+          "text": "Knight",
+          "hint": "Zırh"
+        },
+        {
+          "text": "Prenses",
+          "hint": "Cam kayması"
+        },
+        {
+          "text": "Kral",
+          "hint": "Crown"
+        },
+        {
+          "text": "Kraliçe",
+          "hint": "Scepter"
+        },
+        {
+          "text": "Goblin",
+          "hint": "Cave"
+        },
+        {
+          "text": "Troll",
+          "hint": "Bridge"
+        },
+        {
+          "text": "Elf",
+          "hint": "Orman"
+        },
+        {
+          "text": "Dwarf",
+          "hint": "Madenler"
+        },
+        {
+          "text": "Dev",
+          "hint": "Peri hikayesi"
+        },
+        {
+          "text": "Phoenix",
+          "hint": "Yeniden doğum"
+        },
+        {
+          "text": "Basilisk",
+          "hint": "Gaze"
+        },
+        {
+          "text": "Griffin",
+          "hint": "Aslan"
+        },
+        {
+          "text": "Centaur",
+          "hint": "At"
+        },
+        {
+          "text": "Minotaur",
+          "hint": "Labyrinth"
+        },
+        {
+          "text": "Vampir",
+          "hint": "Fangs"
+        },
+        {
+          "text": "Adamlar mıydı?",
+          "hint": "Tam ay"
+        },
+        {
+          "text": "Hayalet",
+          "hint": "Haunting"
+        },
+        {
+          "text": "Mummy",
+          "hint": "Bandajlar"
+        },
+        {
+          "text": "Zombi",
+          "hint": "Undead"
+        },
+        {
+          "text": "Canavar",
+          "hint": "Scary"
+        },
+        {
+          "text": "Şeytan",
+          "hint": "Underworld"
+        },
+        {
+          "text": "Angel",
+          "hint": "Halo"
+        },
+        {
+          "text": "Alien",
+          "hint": "UFO"
+        },
+        {
+          "text": "Savaş robotu",
+          "hint": "Battlefield"
+        },
+        {
+          "text": "Sihirli değnek",
+          "hint": "Büyülü sözler"
+        },
+        {
+          "text": "Potion",
+          "hint": "Brew"
+        },
+        {
+          "text": "Kristal topu",
+          "hint": "Fortune-telling"
+        },
+        {
+          "text": "Uçan halı",
+          "hint": "Genie"
+        },
+        {
+          "text": "Inviability pıhtı",
+          "hint": "Inviability"
+        },
+        {
+          "text": "Işıklaraber",
+          "hint": "Uzay bilgea"
+        },
+        {
+          "text": "Hazine haritası",
+          "hint": "X noktası işaret eder"
+        },
+        {
+          "text": "Hazine göğsü",
+          "hint": "Altın"
+        },
+        {
+          "text": "Enchanted orman",
+          "hint": "Magic"
+        },
+        {
+          "text": "Bulutlarda Kalesi",
+          "hint": "Peri hikayesi"
+        },
+        {
+          "text": "Yeraltı şehri",
+          "hint": "Subterranean"
+        },
+        {
+          "text": "Gizemli ada",
+          "hint": "Macera"
+        },
+        {
+          "text": "Portal",
+          "hint": "Gateway"
+        },
+        {
+          "text": "Zaman makinesi",
+          "hint": "DeLorean"
+        },
+        {
+          "text": "Dragon yumurta",
+          "hint": "Hatchling"
+        },
+        {
+          "text": "Sihirli yüzük",
+          "hint": "Parmak"
+        },
+        {
+          "text": "Spellbook",
+          "hint": "Sihirbaz"
+        },
+        {
+          "text": "Yazı",
+          "hint": "Incantation"
+        },
+        {
+          "text": "Curse",
+          "hint": "Kötü şanslar"
+        },
+        {
+          "text": "Olasılık",
+          "hint": "Future"
+        },
+        {
+          "text": "Quest",
+          "hint": "Kahraman görevi"
+        },
+        {
+          "text": "Kahraman",
+          "hint": "Şampiyon"
+        },
+        {
+          "text": "Antihero",
+          "hint": "Villain"
+        },
+        {
+          "text": "Seyahat arkadaşı",
+          "hint": "Sidekick"
+        },
+        {
+          "text": "Karanlık Efendi",
+          "hint": "Kötülük"
+        },
+        {
+          "text": "Gizli oda",
+          "hint": "Gizli kapı"
+        },
+        {
+          "text": "Labyrinth",
+          "hint": "Twists"
+        },
+        {
+          "text": "Tuzak",
+          "hint": "Snare"
+        },
+        {
+          "text": "Hazine",
+          "hint": "Altın"
+        },
+        {
+          "text": "Amulet",
+          "hint": "Koruma"
+        },
+        {
+          "text": "Crown",
+          "hint": "Royalty"
+        },
+        {
+          "text": "Throne",
+          "hint": "Kraliyet koltuğu"
+        },
+        {
+          "text": "Arena",
+          "hint": "Gladiators"
+        },
+        {
+          "text": "Sihirbaz Turnuvası",
+          "hint": "Yazmak"
+        },
+        {
+          "text": "sihir okulu",
+          "hint": "Okul"
+        },
+        {
+          "text": "Kahraman akademisi",
+          "hint": "Eğitim"
+        },
+        {
+          "text": "Uzay savaşı",
+          "hint": "Galaxy"
+        },
+        {
+          "text": "Alien gezegen",
+          "hint": "Ekstraterrestrial"
+        },
+        {
+          "text": "Uzay gemisi",
+          "hint": "Başlayın"
+        },
+        {
+          "text": "Orbital istasyonu",
+          "hint": "Uydu"
+        },
+        {
+          "text": "Yardımcı robot",
+          "hint": "Yapay"
+        },
+        {
+          "text": "Kılıç",
+          "hint": "Blade"
+        },
+        {
+          "text": "Shield",
+          "hint": "Savunma"
+        },
+        {
+          "text": "Bow",
+          "hint": "Oklar"
+        },
+        {
+          "text": "Zırh",
+          "hint": "Koruma"
+        },
+        {
+          "text": "Helmet",
+          "hint": "Koruma"
+        },
+        {
+          "text": "Elixir",
+          "hint": "Brew"
+        },
+        {
+          "text": "Sihirli geçit",
+          "hint": "Kapı"
+        },
+        {
+          "text": "Büyülü nesne",
+          "hint": "Efsun"
+        },
+        {
+          "text": "Eski kalıntıları",
+          "hint": "Kayıp şehir"
+        },
+        {
+          "text": "Tapınağı",
+          "hint": "Namaz"
+        },
+        {
+          "text": "Cursed gemi",
+          "hint": "Hayaletler"
+        },
+        {
+          "text": "Buz toprağı",
+          "hint": "Frost"
+        },
+        {
+          "text": "Kara ateş",
+          "hint": "Lava"
+        },
+        {
+          "text": "Hayallerin Arazisi",
+          "hint": "Slumber"
+        },
+        {
+          "text": "Topraklar gölgeler",
+          "hint": "Karanlık"
+        },
+        {
+          "text": "Kara ışık",
+          "hint": "Radiance"
+        },
+        {
+          "text": "Büyük savaş",
+          "hint": "Savaşlar"
+        },
+        {
+          "text": "İttifak",
+          "hint": "Ortaklık"
+        },
+        {
+          "text": "İhanet",
+          "hint": "Sadakat"
+        },
+        {
+          "text": "Duel",
+          "hint": "Kılıçlar"
+        },
+        {
+          "text": "Kaçış",
+          "hint": "Kurtuluş"
+        },
+        {
+          "text": "Chase",
+          "hint": "Pursuit"
+        },
+        {
+          "text": "Discovery",
+          "hint": "Vahiy"
+        },
+        {
+          "text": "Gizem",
+          "hint": "Gizli"
+        },
+        {
+          "text": "Legend",
+          "hint": "Folke"
+        },
+        {
+          "text": "Macera",
+          "hint": "Quest"
+        },
+        {
+          "text": "Finale",
+          "hint": "Ending"
+        },
+        {
+          "text": "Dragon kulesi",
+          "hint": "Dragon'un lair"
+        },
+        {
+          "text": "Yıldız geçidi",
+          "hint": "Uzaya geçit"
+        }
+      ]
+    },
+    {
+      "id": "adult",
+      "name": "18+",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Kiss",
+          "hint": "İlk olarak"
+        },
+        {
+          "text": "flört etmek",
+          "hint": "Göz teması"
+        },
+        {
+          "text": "Tutku",
+          "hint": "Gece"
+        },
+        {
+          "text": "Arzu",
+          "hint": "Glance"
+        },
+        {
+          "text": "Tenderness",
+          "hint": "El"
+        },
+        {
+          "text": "Whisper",
+          "hint": "Kulak"
+        },
+        {
+          "text": "Intimacy",
+          "hint": "Nefes alın"
+        },
+        {
+          "text": "Hotel",
+          "hint": "Resepsiyon"
+        },
+        {
+          "text": "Masaj",
+          "hint": "Petroller"
+        },
+        {
+          "text": "Banyo",
+          "hint": "Bubbles"
+        },
+        {
+          "text": "Mumlar",
+          "hint": "Shadow"
+        },
+        {
+          "text": "Lingerie",
+          "hint": "Bıçaklar"
+        },
+        {
+          "text": "Borsalar",
+          "hint": "Gül"
+        },
+        {
+          "text": "Yüksek topuklar",
+          "hint": "Adım"
+        },
+        {
+          "text": "Scent",
+          "hint": "Grafik"
+        },
+        {
+          "text": "Skin",
+          "hint": "Sıcak"
+        },
+        {
+          "text": "Grafik",
+          "hint": "Kiss"
+        },
+        {
+          "text": "Geri",
+          "hint": "Shiver"
+        },
+        {
+          "text": "Hips",
+          "hint": "Rhythm"
+        },
+        {
+          "text": "Thighs",
+          "hint": "Yumuşaklık"
+        },
+        {
+          "text": "Seduction",
+          "hint": "Oyun"
+        },
+        {
+          "text": "Temptation",
+          "hint": "Smile"
+        },
+        {
+          "text": "Gizli",
+          "hint": "Mektup"
+        },
+        {
+          "text": "İzinsiz",
+          "hint": "Meyve"
+        },
+        {
+          "text": "Affair",
+          "hint": "Koca"
+        },
+        {
+          "text": "Hile yapmak",
+          "hint": "Telefon"
+        },
+        {
+          "text": "Shiver",
+          "hint": "Spine"
+        },
+        {
+          "text": "Aşırılık",
+          "hint": "Adrenaline"
+        },
+        {
+          "text": "Arousal",
+          "hint": "Pulse. Pulse"
+        },
+        {
+          "text": "Zevk",
+          "hint": "Sigh"
+        },
+        {
+          "text": "Öpün",
+          "hint": "Yavaşça"
+        },
+        {
+          "text": "Cuddling",
+          "hint": "Silahlar"
+        },
+        {
+          "text": "Bakımlar",
+          "hint": "Parmaklar"
+        },
+        {
+          "text": "Biting",
+          "hint": "Dişler"
+        },
+        {
+          "text": "Çizim",
+          "hint": "Parmaknails"
+        },
+        {
+          "text": "çekim",
+          "hint": "Kimya"
+        },
+        {
+          "text": "Magnetism",
+          "hint": "Gaze"
+        },
+        {
+          "text": "Spark",
+          "hint": "İlk olarak"
+        },
+        {
+          "text": "Heat",
+          "hint": "Skin"
+        },
+        {
+          "text": "Moisture",
+          "hint": "Nefes alın"
+        },
+        {
+          "text": "Sıcak",
+          "hint": "Cheeks"
+        },
+        {
+          "text": "Shadow",
+          "hint": "Duvar"
+        },
+        {
+          "text": "Balkon",
+          "hint": "Gece"
+        },
+        {
+          "text": "Rain",
+          "hint": "Pencerepane"
+        },
+        {
+          "text": "Velvet",
+          "hint": "Touch"
+        },
+        {
+          "text": "Toz",
+          "hint": "Edge"
+        },
+        {
+          "text": "Silk",
+          "hint": "Bedding"
+        },
+        {
+          "text": "Parfümler",
+          "hint": "Bile"
+        },
+        {
+          "text": "Lipstick",
+          "hint": "Trace"
+        },
+        {
+          "text": "Earring",
+          "hint": "Kulak"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "name": "flört etmek",
+      "iconKey": "heart",
+      "prompts": [
+        {
+          "text": "flört etmek",
+          "hint": "Telefon numarası"
+        },
+        {
+          "text": "Cilve",
+          "hint": "Gülümseme"
+        },
+        {
+          "text": "Çekingenlik",
+          "hint": "Kirpikler"
+        },
+        {
+          "text": "Baştan çıkarma",
+          "hint": "Bakış"
+        },
+        {
+          "text": "Arzu",
+          "hint": "Tutku"
+        },
+        {
+          "text": "Tutku",
+          "hint": "Kiss"
+        },
+        {
+          "text": "Kimya",
+          "hint": "Spark"
+        },
+        {
+          "text": "Spark",
+          "hint": "Gerginlik"
+        },
+        {
+          "text": "Gerginlik",
+          "hint": "Shiver"
+        },
+        {
+          "text": "Thrill",
+          "hint": "Adrenaline"
+        },
+        {
+          "text": "Adrenaline",
+          "hint": "Risk"
+        },
+        {
+          "text": "Provokasyon",
+          "hint": "Bet"
+        },
+        {
+          "text": "Innuendo",
+          "hint": "Şaka"
+        },
+        {
+          "text": "Çift anlamı",
+          "hint": "Remark"
+        },
+        {
+          "text": "Subtext",
+          "hint": "Konuşma"
+        },
+        {
+          "text": "Intrigue",
+          "hint": "Gossip"
+        },
+        {
+          "text": "Gizli",
+          "hint": "Gizem"
+        },
+        {
+          "text": "Gizem",
+          "hint": "Riddle"
+        },
+        {
+          "text": "Blush",
+          "hint": "Embarrassment"
+        },
+        {
+          "text": "Wink",
+          "hint": "Göz"
+        },
+        {
+          "text": "Delight",
+          "hint": "Tamamlama"
+        },
+        {
+          "text": "Closeness",
+          "hint": "Touch"
+        },
+        {
+          "text": "Charm",
+          "hint": "Allure"
+        },
+        {
+          "text": "Fascinasyon",
+          "hint": "Curiosity"
+        },
+        {
+          "text": "Allure",
+          "hint": "Charisma"
+        },
+        {
+          "text": "Güven",
+          "hint": "Cesaret"
+        },
+        {
+          "text": "Shyness",
+          "hint": "Blush"
+        },
+        {
+          "text": "Boldness",
+          "hint": "Risk"
+        },
+        {
+          "text": "Risk",
+          "hint": "Gamble"
+        },
+        {
+          "text": "Stakes",
+          "hint": "Bet"
+        },
+        {
+          "text": "Temptation",
+          "hint": "Sin"
+        },
+        {
+          "text": "Duygular",
+          "hint": "Gerginlik"
+        },
+        {
+          "text": "Rival",
+          "hint": "Jealousy"
+        },
+        {
+          "text": "Riddle",
+          "hint": "Gizem"
+        },
+        {
+          "text": "Chase",
+          "hint": "Adrenaline"
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "name": "SEX",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Sıcak kız",
+          "hint": "Dizler"
+        },
+        {
+          "text": "Throat",
+          "hint": "Tears"
+        },
+        {
+          "text": "Seks analiz edin",
+          "hint": "Amat"
+        },
+        {
+          "text": "Çift penetrasyon",
+          "hint": "Üç"
+        },
+        {
+          "text": "Koyun",
+          "hint": "içeride"
+        },
+        {
+          "text": "Yüze boşalma",
+          "hint": "Yüz"
+        },
+        {
+          "text": "Gülümseme",
+          "hint": "Çeşme"
+        },
+        {
+          "text": "Bondage",
+          "hint": "Görevler"
+        },
+        {
+          "text": "BDSM",
+          "hint": "Elcuffs"
+        },
+        {
+          "text": "Spanking",
+          "hint": "Amatocks"
+        },
+        {
+          "text": "Pegging",
+          "hint": "Gül-on"
+        },
+        {
+          "text": "Rolplay",
+          "hint": "Kostüm"
+        },
+        {
+          "text": "Daddy",
+          "hint": "Baskın rol"
+        },
+        {
+          "text": "Pet oyun",
+          "hint": "Collar"
+        },
+        {
+          "text": "Cuckold",
+          "hint": "Kıskançlık"
+        },
+        {
+          "text": "Hotwife",
+          "hint": "Kar"
+        },
+        {
+          "text": "Üçlü ilişki",
+          "hint": "Üç kişi"
+        },
+        {
+          "text": "Gangbang",
+          "hint": "Queue"
+        },
+        {
+          "text": "Halk seks",
+          "hint": "Risk"
+        },
+        {
+          "text": "Quickie",
+          "hint": "Restroom"
+        },
+        {
+          "text": "Araba",
+          "hint": "Otopark çok"
+        },
+        {
+          "text": "Ofis",
+          "hint": "Masa"
+        },
+        {
+          "text": "Duş",
+          "hint": "Soap"
+        },
+        {
+          "text": "Ayna",
+          "hint": "Reflection"
+        },
+        {
+          "text": "Körlük",
+          "hint": "Karanlık"
+        },
+        {
+          "text": "Elcuffs",
+          "hint": "Metal"
+        },
+        {
+          "text": "Whip",
+          "hint": "Lash"
+        },
+        {
+          "text": "Frekanslar",
+          "hint": "Nipples"
+        },
+        {
+          "text": "Prestige",
+          "hint": "Titreşim"
+        },
+        {
+          "text": "Cadde",
+          "hint": "Silikon"
+        },
+        {
+          "text": "Amat fiş",
+          "hint": "Amat"
+        },
+        {
+          "text": "Beads",
+          "hint": "String"
+        },
+        {
+          "text": "Cock ring",
+          "hint": "Baskı"
+        },
+        {
+          "text": "Edging",
+          "hint": "Edge"
+        },
+        {
+          "text": "Kontrol",
+          "hint": "Prohibition"
+        },
+        {
+          "text": "Coerced",
+          "hint": "Mercy"
+        },
+        {
+          "text": "Ruined orgazm",
+          "hint": "Interrupted"
+        },
+        {
+          "text": "Prostate",
+          "hint": "Gland"
+        },
+        {
+          "text": "G-spot",
+          "hint": "Merkez"
+        },
+        {
+          "text": "Eğitim",
+          "hint": "Reflex"
+        },
+        {
+          "text": "Wet",
+          "hint": "Saliva"
+        },
+        {
+          "text": "Balls",
+          "hint": "Sucking"
+        },
+        {
+          "text": "Rimming",
+          "hint": "Amat"
+        },
+        {
+          "text": "Facesitting",
+          "hint": "Throne"
+        },
+        {
+          "text": "Sixty-nine",
+          "hint": "Opposite"
+        },
+        {
+          "text": "Doggy tarzı",
+          "hint": "Arkadan"
+        },
+        {
+          "text": "Misyoner pozisyon",
+          "hint": "Yüz yüze"
+        },
+        {
+          "text": "Riding",
+          "hint": "En üstte"
+        },
+        {
+          "text": "Ters cowgirl",
+          "hint": "Arkasında"
+        },
+        {
+          "text": "Prone pozisyonu",
+          "hint": "Belly"
+        }
+      ]
+    },
+    {
+      "id": "international_stars",
+      "name": "Uluslararası Yıldızlar",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Taylor Swift",
+          "hint": "Gitar"
+        },
+        {
+          "text": "Beyoncé",
+          "hint": "Destiny's Child"
+        },
+        {
+          "text": "Rihanna",
+          "hint": "Barbados"
+        },
+        {
+          "text": "Lady Gaga",
+          "hint": "Poker Face"
+        },
+        {
+          "text": "Adele",
+          "hint": "Londra"
+        },
+        {
+          "text": "Justin Bieber",
+          "hint": "Kanada"
+        },
+        {
+          "text": "Leonardo DiCaprio",
+          "hint": "Titanic"
+        },
+        {
+          "text": "Brad Pitt",
+          "hint": "Hollywood"
+        },
+        {
+          "text": "Angelina Jolie",
+          "hint": "Maleficent"
+        },
+        {
+          "text": "Tom Cruise",
+          "hint": "Mission: Impossible"
+        },
+        {
+          "text": "Dwayne Johnson",
+          "hint": "The Rock"
+        },
+        {
+          "text": "Will Smith",
+          "hint": "Bel-Air"
+        },
+        {
+          "text": "Jennifer Aniston",
+          "hint": "Friends"
+        },
+        {
+          "text": "Keanu Reeves",
+          "hint": "The Matrix"
+        },
+        {
+          "text": "Emma Watson",
+          "hint": "Hermione"
+        },
+        {
+          "text": "Cristiano Ronaldo",
+          "hint": "Portekiz"
+        },
+        {
+          "text": "Lionel Messi",
+          "hint": "Arjantin"
+        },
+        {
+          "text": "Michael Jordan",
+          "hint": "Basketbol"
+        },
+        {
+          "text": "Oprah Winfrey",
+          "hint": "Konuşma gösterisi"
+        },
+        {
+          "text": "Kim Kardashian",
+          "hint": "Reality TV"
+        },
+        {
+          "text": "Johnny Depp",
+          "hint": "Jack Sparrow"
+        },
+        {
+          "text": "Scarlett Johansson",
+          "hint": "Black Widow"
+        },
+        {
+          "text": "Robert Downey Jr.",
+          "hint": "Iron Man"
+        },
+        {
+          "text": "Meryl Streep",
+          "hint": "The Devil Wears Prada"
+        },
+        {
+          "text": "Zendaya",
+          "hint": "Euphoria"
+        },
+        {
+          "text": "Chris Hemsworth",
+          "hint": "Thor"
+        },
+        {
+          "text": "Billie Eilish",
+          "hint": "Bad Guy"
+        },
+        {
+          "text": "Ed Sheeran",
+          "hint": "Shape of You"
+        },
+        {
+          "text": "Serena Williams",
+          "hint": "Tenis"
+        },
+        {
+          "text": "Novak Djokovic",
+          "hint": "Sırbistan"
+        }
+      ]
+    },
+    {
+      "id": "christmas",
+      "name": "Noel",
+      "iconKey": "tree",
+      "prompts": [
+        {
+          "text": "Yılbaşı ağacı",
+          "hint": "Salon"
+        },
+        {
+          "text": "Ağaç süsü",
+          "hint": "Kırılgan"
+        },
+        {
+          "text": "Çelenk",
+          "hint": "Uzunluk"
+        },
+        {
+          "text": "Işık zinciri",
+          "hint": "Elektrik"
+        },
+        {
+          "text": "Atatürk çiçeği",
+          "hint": "Pencere kenarı"
+        },
+        {
+          "text": "Ağaç tepeliği",
+          "hint": "Yükseklik"
+        },
+        {
+          "text": "Hediye",
+          "hint": "Sürpriz"
+        },
+        {
+          "text": "Kurdele",
+          "hint": "Süsleme"
+        },
+        {
+          "text": "Hediye kâğıdı",
+          "hint": "Makas"
+        },
+        {
+          "text": "Noel Baba",
+          "hint": "Gece"
+        },
+        {
+          "text": "Ren geyiği",
+          "hint": "Soğuk"
+        },
+        {
+          "text": "Kızak",
+          "hint": "Yolculuk"
+        },
+        {
+          "text": "Elf",
+          "hint": "Atölye"
+        },
+        {
+          "text": "Baca",
+          "hint": "Kurum"
+        },
+        {
+          "text": "Noel çorabı",
+          "hint": "Boş"
+        },
+        {
+          "text": "Zencefilli kurabiye",
+          "hint": "Fırın"
+        },
+        {
+          "text": "Zencefilli ev",
+          "hint": "Yapı"
+        },
+        {
+          "text": "Baston şeker",
+          "hint": "Tatlı"
+        },
+        {
+          "text": "Mandalina",
+          "hint": "Koku"
+        },
+        {
+          "text": "Sıcak çikolata",
+          "hint": "Sıcaklık"
+        },
+        {
+          "text": "Pancar çorbası",
+          "hint": "Kırmızı"
+        },
+        {
+          "text": "Küçük mantılar",
+          "hint": "Minik"
+        },
+        {
+          "text": "Pierogi",
+          "hint": "Şekil verme"
+        },
+        {
+          "text": "Sazan",
+          "hint": "Su"
+        },
+        {
+          "text": "Haşhaşlı rulo",
+          "hint": "Tatlı"
+        },
+        {
+          "text": "Kuru meyve kompostosu",
+          "hint": "Sürahi"
+        },
+        {
+          "text": "Noel gofreti",
+          "hint": "Paylaşmak"
+        },
+        {
+          "text": "Noel arifesi",
+          "hint": "Buluşma"
+        },
+        {
+          "text": "İlk yıldız",
+          "hint": "Gökyüzü"
+        },
+        {
+          "text": "Boş misafir tabağı",
+          "hint": "Sofra"
+        },
+        {
+          "text": "Noel şarkısı",
+          "hint": "Gelenek"
+        },
+        {
+          "text": "Çoban ilahisi",
+          "hint": "Sevinç"
+        },
+        {
+          "text": "Doğuş oyunu",
+          "hint": "Okul"
+        },
+        {
+          "text": "Doğuş sahnesi",
+          "hint": "Figürler"
+        },
+        {
+          "text": "Melek",
+          "hint": "Koruma"
+        },
+        {
+          "text": "Advent çelengi",
+          "hint": "Beklenti"
+        },
+        {
+          "text": "Advent takvimi",
+          "hint": "Aralık"
+        },
+        {
+          "text": "Kardan adam",
+          "hint": "Bahçe"
+        },
+        {
+          "text": "Kartopu",
+          "hint": "Oyun"
+        },
+        {
+          "text": "Kar tanesi",
+          "hint": "Narinlik"
+        },
+        {
+          "text": "Buz sarkıtı",
+          "hint": "Damlama"
+        },
+        {
+          "text": "Eldiven",
+          "hint": "Çift"
+        },
+        {
+          "text": "Atkı",
+          "hint": "Sarınmak"
+        },
+        {
+          "text": "Çan",
+          "hint": "Metal"
+        },
+        {
+          "text": "Ökse otu",
+          "hint": "Gelenek"
+        },
+        {
+          "text": "Film gecesi",
+          "hint": "Dinlenme"
+        },
+        {
+          "text": "Yılbaşı kazağı",
+          "hint": "Örgü"
+        },
+        {
+          "text": "Yılbaşı kartı",
+          "hint": "Kâğıt"
+        },
+        {
+          "text": "Dilekler",
+          "hint": "İçtenlik"
+        },
+        {
+          "text": "Kızak gezintisi",
+          "hint": "Gezi"
+        }
+      ]
+    }
+  ]
+}

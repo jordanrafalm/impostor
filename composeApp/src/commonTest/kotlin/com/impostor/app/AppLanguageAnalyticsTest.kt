@@ -49,27 +49,27 @@ internal class AppLanguageAnalyticsTest {
         val store = LanguageTestStore()
         val analytics = LanguageTestAnalytics()
 
-        listOf("ar", "el", "es", "it", "pt", "ro").forEach { language ->
+        listOf("ar", "el", "es", "it", "pt", "ro", "fr", "de", "tr").forEach { language ->
             reportAppLanguage(language, store, analytics)
         }
 
-        assertEquals(listOf("ar", "el", "es", "it", "pt", "ro"), analytics.languages)
+        assertEquals(listOf("ar", "el", "es", "it", "pt", "ro", "fr", "de", "tr"), analytics.languages)
     }
 
     @Test
     fun `reports every supported language once and rejects unsupported tags`() {
         val store = LanguageTestStore()
         val analytics = LanguageTestAnalytics()
-        val languages = listOf("en", "pl", "uk", "ar", "el", "es", "it", "pt", "ro")
+        val languages = listOf("en", "pl", "uk", "ar", "el", "es", "it", "pt", "ro", "fr", "de", "tr")
 
         languages.forEach { language ->
             reportAppLanguage(language, store, analytics)
             reportAppLanguage(language, store, analytics)
         }
-        listOf("", "fr", "pt-BR", "AR").forEach { reportAppLanguage(it, store, analytics) }
+        listOf("", "ja", "pt-BR", "AR").forEach { reportAppLanguage(it, store, analytics) }
 
         assertEquals(languages, analytics.languages)
-        assertEquals("ro", store.getString(PreferenceKeys.LAST_REPORTED_APP_LANGUAGE))
+        assertEquals("tr", store.getString(PreferenceKeys.LAST_REPORTED_APP_LANGUAGE))
     }
 }
 

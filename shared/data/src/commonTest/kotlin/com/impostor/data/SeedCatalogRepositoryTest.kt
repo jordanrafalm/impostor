@@ -50,6 +50,7 @@ internal class SeedCatalogRepositoryTest {
         val locales = listOf(
             AppLocale.ARABIC, AppLocale.GREEK, AppLocale.SPANISH,
             AppLocale.ITALIAN, AppLocale.PORTUGUESE, AppLocale.ROMANIAN,
+            AppLocale.FRENCH, AppLocale.GERMAN, AppLocale.TURKISH,
         )
         val localized = seed("Localized", "Word", "Clue")
         val polish = seed("Zwierzęta", "Wydra", "Rzeka")

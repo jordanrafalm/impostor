@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="duel_promo_badge">YENİ OYUN MODU</string>
+    <string name="duel_promo_subtitle">İki kişilik düello</string>
+    <string name="duel_promo_f1_title">2 oyuncu</string>
+    <string name="duel_promo_f1_text">Tek telefonda yüz yüze</string>
+    <string name="duel_promo_f2_title">Blöf ve çıkarım</string>
+    <string name="duel_promo_f2_text">Rakibini kelimeyi bildiğine ikna et</string>
+    <string name="duel_promo_f3_title">%1$d puana kadar oyna</string>
+    <string name="duel_promo_f3_text">Heyecan ve sürprizlerle dolu bir düello</string>
+    <string name="duel_promo_try">DÜELLOYU DENE</string>
+    <string name="duel_promo_later">DAHA SONRA</string>
+</resources>

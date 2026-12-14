@@ -12,6 +12,7 @@ internal data class PromptDocument(
     val hint: String? = null,
     val active: Boolean = false,
     val locale: String? = null,
+    val market: String? = null,
 )
 
 internal class FirestorePromptSource(
@@ -23,15 +24,24 @@ internal class FirestorePromptSource(
             if (!document.exists) return@mapNotNull null
             // A malformed document is skipped without discarding the rest of the collection.
             val data = runCatching { document.data<PromptDocument>() }.getOrNull() ?: return@mapNotNull null
-            RemotePrompt(document.id, data.categoryId, data.text, data.hint, data.active, data.locale)
+            RemotePrompt(
+                document.id,
+                data.categoryId,
+                data.text,
+                data.hint,
+                data.active,
+                data.locale,
+                data.market,
+            )
         }
     }
 }
 
 expect fun platformPromptSnapshotStore(): PromptSnapshotStore
 
-fun syncedCatalogRepository(): SyncedCatalogRepository = SyncedCatalogRepository(
-    bundledCatalogRepository(),
+fun syncedCatalogRepository(locale: AppLocale = currentAppLocale()): SyncedCatalogRepository = SyncedCatalogRepository(
+    bundledCatalogRepository(locale),
     FirestorePromptSource(),
     platformPromptSnapshotStore(),
+    locale,
 )

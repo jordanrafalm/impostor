@@ -1,0 +1,4024 @@
+{
+  "markets": {
+    "pl": [
+      {
+        "id": "actors-pl",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "actors-pl-piotr-adamczyk",
+            "text": "Piotr Adamczyk",
+            "hint": "Papież"
+          },
+          {
+            "id": "actors-pl-robert-wieckiewicz",
+            "text": "Robert Więckiewicz",
+            "hint": "Wałęsa"
+          },
+          {
+            "id": "actors-pl-tomasz-kot",
+            "text": "Tomasz Kot",
+            "hint": "Zimna wojna"
+          },
+          {
+            "id": "actors-pl-borys-szyc",
+            "text": "Borys Szyc",
+            "hint": "Vinci"
+          },
+          {
+            "id": "actors-pl-maciej-stuhr",
+            "text": "Maciej Stuhr",
+            "hint": "Testosteron"
+          },
+          {
+            "id": "actors-pl-cezary-pazura",
+            "text": "Cezary Pazura",
+            "hint": "Kiler"
+          },
+          {
+            "id": "actors-pl-marek-kondrat",
+            "text": "Marek Kondrat",
+            "hint": "Dzień świra"
+          },
+          {
+            "id": "actors-pl-janusz-gajos",
+            "text": "Janusz Gajos",
+            "hint": "Czterej pancerni"
+          },
+          {
+            "id": "actors-pl-andrzej-seweryn",
+            "text": "Andrzej Seweryn",
+            "hint": "Król"
+          },
+          {
+            "id": "actors-pl-marcin-dorocinski",
+            "text": "Marcin Dorociński",
+            "hint": "Jack Strong"
+          },
+          {
+            "id": "actors-pl-jakub-giersza",
+            "text": "Jakub Gierszał",
+            "hint": "Sala samobójców"
+          },
+          {
+            "id": "actors-pl-dawid-ogrodnik",
+            "text": "Dawid Ogrodnik",
+            "hint": "Chce się żyć"
+          },
+          {
+            "id": "actors-pl-agata-kulesza",
+            "text": "Agata Kulesza",
+            "hint": "Ida"
+          },
+          {
+            "id": "actors-pl-kinga-preis",
+            "text": "Kinga Preis",
+            "hint": "Komisarz"
+          },
+          {
+            "id": "actors-pl-maja-ostaszewska",
+            "text": "Maja Ostaszewska",
+            "hint": "Teatr"
+          },
+          {
+            "id": "actors-pl-magdalena-cielecka",
+            "text": "Magdalena Cielecka",
+            "hint": "Belfer"
+          },
+          {
+            "id": "actors-pl-joanna-kulig",
+            "text": "Joanna Kulig",
+            "hint": "Zimna wojna"
+          },
+          {
+            "id": "actors-pl-anna-dymna",
+            "text": "Anna Dymna",
+            "hint": "Teatr"
+          },
+          {
+            "id": "actors-pl-danuta-stenka",
+            "text": "Danuta Stenka",
+            "hint": "Nigdy w życiu"
+          },
+          {
+            "id": "actors-pl-beata-tyszkiewicz",
+            "text": "Beata Tyszkiewicz",
+            "hint": "Dama"
+          },
+          {
+            "id": "actors-pl-bogusaw-linda",
+            "text": "Bogusław Linda",
+            "hint": "Psy"
+          },
+          {
+            "id": "actors-pl-zbigniew-zamachowski",
+            "text": "Zbigniew Zamachowski",
+            "hint": "Dekalog"
+          },
+          {
+            "id": "actors-pl-jerzy-stuhr",
+            "text": "Jerzy Stuhr",
+            "hint": "Seksmisja"
+          },
+          {
+            "id": "actors-pl-daniel-olbrychski",
+            "text": "Daniel Olbrychski",
+            "hint": "Potop"
+          },
+          {
+            "id": "actors-pl-krystyna-janda",
+            "text": "Krystyna Janda",
+            "hint": "Człowiek z marmuru"
+          },
+          {
+            "id": "actors-pl-tomasz-schuchardt",
+            "text": "Tomasz Schuchardt",
+            "hint": "Chrzest"
+          },
+          {
+            "id": "actors-pl-antoni-krolikowski",
+            "text": "Antoni Królikowski",
+            "hint": "Bodo"
+          },
+          {
+            "id": "actors-pl-weronika-rosati",
+            "text": "Weronika Rosati",
+            "hint": "Pitbull"
+          }
+        ]
+      },
+      {
+        "id": "influencers-pl",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "influencers-pl-kuba-wojewodzki",
+            "text": "Kuba Wojewódzki",
+            "hint": "Talk-show"
+          },
+          {
+            "id": "influencers-pl-karol-wisniewski",
+            "text": "Karol Wiśniewski",
+            "hint": "Minecraft"
+          },
+          {
+            "id": "influencers-pl-weronika-sowa",
+            "text": "Weronika Sowa",
+            "hint": "Vlog"
+          },
+          {
+            "id": "influencers-pl-micha-baron",
+            "text": "Michał Baron",
+            "hint": "Fame MMA"
+          },
+          {
+            "id": "influencers-pl-marta-boch",
+            "text": "Marta Błoch",
+            "hint": "Ekipa"
+          },
+          {
+            "id": "influencers-pl-agata-fak",
+            "text": "Agata Fąk",
+            "hint": "Freak fighty"
+          },
+          {
+            "id": "influencers-pl-julia-zugaj",
+            "text": "Julia Żugaj",
+            "hint": "Tancerka"
+          },
+          {
+            "id": "influencers-pl-maja-kuczynska",
+            "text": "Maja Kuczyńska",
+            "hint": "Tunel aerodynamiczny"
+          },
+          {
+            "id": "influencers-pl-lexy-chaplin",
+            "text": "Lexy Chaplin",
+            "hint": "Boks"
+          },
+          {
+            "id": "influencers-pl-natsu",
+            "text": "Natsu",
+            "hint": "Team X"
+          },
+          {
+            "id": "influencers-pl-kacper-bonski",
+            "text": "Kacper Błoński",
+            "hint": "Walka"
+          },
+          {
+            "id": "influencers-pl-monika-kocioek",
+            "text": "Monika Kociołek",
+            "hint": "TikTok"
+          },
+          {
+            "id": "influencers-pl-kamil-labudda",
+            "text": "Kamil Labudda",
+            "hint": "Motoryzacja"
+          },
+          {
+            "id": "influencers-pl-micha-sikorski",
+            "text": "Michał Sikorski",
+            "hint": "Pączek"
+          },
+          {
+            "id": "influencers-pl-dawid-kwiatkowski",
+            "text": "Dawid Kwiatkowski",
+            "hint": "Instagram"
+          },
+          {
+            "id": "influencers-pl-andziaks",
+            "text": "Andziaks",
+            "hint": "Vlog"
+          },
+          {
+            "id": "influencers-pl-gimper",
+            "text": "Gimper",
+            "hint": "Gaming"
+          },
+          {
+            "id": "influencers-pl-krzysztof-gonciarz",
+            "text": "Krzysztof Gonciarz",
+            "hint": "Japonia"
+          },
+          {
+            "id": "influencers-pl-maffashion",
+            "text": "Maffashion",
+            "hint": "Moda"
+          },
+          {
+            "id": "influencers-pl-deynn",
+            "text": "Deynn",
+            "hint": "Fitness"
+          },
+          {
+            "id": "influencers-pl-karol-gazwa",
+            "text": "Karol Gązwa",
+            "hint": "Subskrypcje"
+          },
+          {
+            "id": "influencers-pl-hanna-puchalska",
+            "text": "Hanna Puchalska",
+            "hint": "Genzie"
+          },
+          {
+            "id": "influencers-pl-jessica-mercedes-kirschner",
+            "text": "Jessica Mercedes Kirschner",
+            "hint": "Kolonia"
+          },
+          {
+            "id": "influencers-pl-iwona-blecharczyk",
+            "text": "Iwona Blecharczyk",
+            "hint": "Ciężarówka"
+          },
+          {
+            "id": "influencers-pl-jakub-chuptys",
+            "text": "Jakub Chuptyś",
+            "hint": "Podcast"
+          },
+          {
+            "id": "influencers-pl-marcin-banot",
+            "text": "Marcin Banot",
+            "hint": "Wspinaczka"
+          },
+          {
+            "id": "influencers-pl-tomasz-cwiakaa",
+            "text": "Tomasz Ćwiąkała",
+            "hint": "Canal+"
+          },
+          {
+            "id": "influencers-pl-remigiusz-wierzgon",
+            "text": "Remigiusz Wierzgoń",
+            "hint": "Skecze"
+          }
+        ]
+      }
+    ],
+    "gr": [
+      {
+        "id": "actors-gr",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Μελίνα Μερκούρη",
+            "hint": "Γνωστός/ή για: Never on Sunday",
+            "id": "actors-gr-melina-mercouri"
+          },
+          {
+            "text": "Ειρήνη Παππά",
+            "hint": "Γνωστός/ή για: The Guns of Navarone",
+            "id": "actors-gr-irene-papas"
+          },
+          {
+            "text": "Αλίκη Βουγιουκλάκη",
+            "hint": "Ελληνικός κινηματογράφος",
+            "id": "actors-gr-aliki-vougiouklaki"
+          },
+          {
+            "text": "Θανάσης Βέγγος",
+            "hint": "Γνωστός/ή για: The Crazy Beetles",
+            "id": "actors-gr-thanasis-vengos"
+          },
+          {
+            "text": "Δημήτρης Χορν",
+            "hint": "Γνωστός/ή για: The Counterfeit Coin",
+            "id": "actors-gr-dimitris-horn"
+          },
+          {
+            "text": "Τέλλυ Σαβάλας",
+            "hint": "Γνωστός/ή για: Kojak",
+            "id": "actors-gr-telly-savalas"
+          },
+          {
+            "text": "Αλέξης Γεωργούλης",
+            "hint": "Γνωστός/ή για: My Best Friend",
+            "id": "actors-gr-alexis-georgoulis"
+          },
+          {
+            "text": "Καρυοφυλλιά Καραμπέτη",
+            "hint": "Γνωστός/ή για: The Brides",
+            "id": "actors-gr-karyofyllia-karabeti"
+          },
+          {
+            "text": "Χρήστος Λούλης",
+            "hint": "Γνωστός/ή για: The Last Note",
+            "id": "actors-gr-christos-loulis"
+          },
+          {
+            "text": "Μαρία Καβογιάννη",
+            "hint": "Τηλεοπτική κωμωδία",
+            "id": "actors-gr-maria-kavoyianni"
+          },
+          {
+            "text": "Βίκυ Παπαδοπούλου",
+            "hint": "Γνωστός/ή για: The Last Note",
+            "id": "actors-gr-vicky-papadopoulou"
+          },
+          {
+            "text": "Νίκος Κούρκουλος",
+            "hint": "Ελληνικό θέατρο",
+            "id": "actors-gr-nikos-kourkoulos"
+          },
+          {
+            "id": "actors-gr-katina-paxinou",
+            "text": "Κατίνα Παξινού",
+            "hint": "Όσκαρ για το «Για ποιον χτυπά η καμπάνα»"
+          },
+          {
+            "id": "actors-gr-rena-vlachopoulou",
+            "text": "Ρένα Βλαχοπούλου",
+            "hint": "Μουσικές ελληνικές κωμωδίες"
+          },
+          {
+            "id": "actors-gr-kostas-voutsas",
+            "text": "Κώστας Βουτσάς",
+            "hint": "Κλασικές κινηματογραφικές κωμωδίες"
+          },
+          {
+            "id": "actors-gr-dimitris-papamichael",
+            "text": "Δημήτρης Παπαμιχαήλ",
+            "hint": "Κινηματογραφικό ζευγάρι με την Αλίκη"
+          },
+          {
+            "id": "actors-gr-lambros-konstantaras",
+            "text": "Λάμπρος Κωνσταντάρας",
+            "hint": "Παλιά ελληνική κωμωδία"
+          },
+          {
+            "id": "actors-gr-giorgos-konstantinou",
+            "text": "Γιώργος Κωνσταντίνου",
+            "hint": "Το προφιτερόλ στα «Χτυποκάρδια στο θρανίο»"
+          },
+          {
+            "id": "actors-gr-kostas-kazakos",
+            "text": "Κώστας Καζάκος",
+            "hint": "Θέατρο και ελληνικός κινηματογράφος"
+          },
+          {
+            "id": "actors-gr-manos-katrakis",
+            "text": "Μάνος Κατράκης",
+            "hint": "Ο «Θίασος» του Αγγελόπουλου"
+          },
+          {
+            "id": "actors-gr-giorgos-fountas",
+            "text": "Γιώργος Φούντας",
+            "hint": "Πρωταγωνιστής στη «Στέλλα»"
+          },
+          {
+            "id": "actors-gr-tzeni-karezi",
+            "text": "Τζένη Καρέζη",
+            "hint": "Τα «Κόκκινα φανάρια»"
+          },
+          {
+            "id": "actors-gr-katia-dandoulaki",
+            "text": "Κάτια Δανδουλάκη",
+            "hint": "Θέατρο και τηλεοπτικές σειρές"
+          },
+          {
+            "id": "actors-gr-christoforos-papakaliatis",
+            "text": "Χριστόφορος Παπακαλιάτης",
+            "hint": "Η σειρά «Maestro»"
+          },
+          {
+            "id": "actors-gr-maria-nafpliotou",
+            "text": "Μαρία Ναυπλιώτου",
+            "hint": "Ελληνικό θέατρο και τηλεόραση"
+          }
+        ]
+      },
+      {
+        "id": "influencers-gr",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Κόνιλο",
+            "hint": "Κωμωδία στο YouTube",
+            "id": "influencers-gr-konilo"
+          },
+          {
+            "text": "2J",
+            "hint": "Βίντεο gaming",
+            "id": "influencers-gr-2j"
+          },
+          {
+            "text": "Μάικιους",
+            "hint": "Κωμικά σκετς",
+            "id": "influencers-gr-mikeius"
+          },
+          {
+            "text": "Unboxholics",
+            "hint": "Κριτικές τεχνολογίας",
+            "id": "influencers-gr-unboxholics"
+          },
+          {
+            "text": "Φίπστερ",
+            "hint": "Διαδικτυακές συνεντεύξεις",
+            "id": "influencers-gr-fipster"
+          },
+          {
+            "text": "Έιζι Περπλ",
+            "hint": "Βίντεο στο YouTube",
+            "id": "influencers-gr-eazy-purple"
+          },
+          {
+            "text": "Άκης Πετρετζίκης",
+            "hint": "Βίντεο μαγειρικής",
+            "id": "influencers-gr-akis-petretzikis"
+          },
+          {
+            "text": "Μαίρη Συνατσάκη",
+            "hint": "Βίντεο lifestyle",
+            "id": "influencers-gr-mary-synatsaki"
+          },
+          {
+            "text": "Στεφανία Φραγκίστα",
+            "hint": "Περιεχόμενο μόδας",
+            "id": "influencers-gr-stefania-frangista"
+          },
+          {
+            "text": "Γκρικόνομικς",
+            "hint": "Βίντεο οικονομίας",
+            "id": "influencers-gr-greekonomics"
+          },
+          {
+            "text": "Αστρονίο",
+            "hint": "Βίντεο επιστήμης",
+            "id": "influencers-gr-astronio"
+          },
+          {
+            "text": "Πάνος Ντεντ",
+            "hint": "Μαθήματα ομορφιάς",
+            "id": "influencers-gr-panos-dent"
+          },
+          {
+            "id": "influencers-gr-sissy-christidou",
+            "text": "Σίσσυ Χρηστίδου",
+            "hint": "Βίντεο και εκπομπές στο διαδίκτυο"
+          },
+          {
+            "id": "influencers-gr-alexandros-kopsialis",
+            "text": "Αλέξανδρος Κοψιάλης",
+            "hint": "Βίντεο ψυχαγωγίας στα κοινωνικά δίκτυα"
+          },
+          {
+            "id": "influencers-gr-sakis-tanimanidis",
+            "text": "Σάκης Τανιμανίδης",
+            "hint": "Ταξιδιωτικές εκπομπές και βίντεο"
+          },
+          {
+            "id": "influencers-gr-konstantinos-vasalos",
+            "text": "Κωνσταντίνος Βασάλος",
+            "hint": "Βίντεο γυμναστικής και καθημερινότητας"
+          },
+          {
+            "id": "influencers-gr-elena-kremlidou",
+            "text": "Έλενα Κρεμλίδου",
+            "hint": "Περιεχόμενο lifestyle στο διαδίκτυο"
+          },
+          {
+            "id": "influencers-gr-athina-oikonomakou",
+            "text": "Αθηνά Οικονομάκου",
+            "hint": "Μόδα και καθημερινότητα στα κοινωνικά δίκτυα"
+          },
+          {
+            "id": "influencers-gr-dimitris-alexandrou",
+            "text": "Δημήτρης Αλεξάνδρου",
+            "hint": "Μόδα και οικογενειακά βίντεο"
+          },
+          {
+            "id": "influencers-gr-eleni-menegaki",
+            "text": "Ελένη Μενεγάκη",
+            "hint": "Ελληνική τηλεόραση και καθημερινές αναρτήσεις"
+          },
+          {
+            "id": "influencers-gr-anastasia-yousef",
+            "text": "Αναστασία Γιούσεφ",
+            "hint": "Χορευτικά βίντεο"
+          },
+          {
+            "id": "influencers-gr-katerina-zarifi",
+            "text": "Κατερίνα Ζαρίφη",
+            "hint": "Χιουμοριστικά βίντεο και ραδιόφωνο"
+          },
+          {
+            "id": "influencers-gr-anthe-voulgari",
+            "text": "Ανθή Βούλγαρη",
+            "hint": "Συνεντεύξεις και τηλεοπτικά αποσπάσματα"
+          },
+          {
+            "id": "influencers-gr-george-liagas",
+            "text": "Γιώργος Λιάγκας",
+            "hint": "Σχόλια και συνεντεύξεις στην τηλεόραση"
+          },
+          {
+            "id": "influencers-gr-maria-iliaki",
+            "text": "Μαρία Ηλιάκη",
+            "hint": "Τηλεοπτικά και ψυχαγωγικά βίντεο"
+          }
+        ]
+      }
+    ],
+    "ua": [
+      {
+        "id": "actors-ua",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Богдан Ступка",
+            "hint": "Відомий/а завдяки: Taras Bulba",
+            "id": "actors-ua-bohdan-stupka"
+          },
+          {
+            "text": "Ада Роговцева",
+            "hint": "Український театр",
+            "id": "actors-ua-ada-rohovtseva"
+          },
+          {
+            "text": "Іван Миколайчук",
+            "hint": "Відомий/а завдяки: Shadows of Forgotten Ancestors",
+            "id": "actors-ua-ivan-mykolaichuk"
+          },
+          {
+            "text": "Володимир Зеленський",
+            "hint": "Відомий/а завдяки: Servant of the People",
+            "id": "actors-ua-volodymyr-zelenskyy"
+          },
+          {
+            "text": "Ахтем Сеітаблаєв",
+            "hint": "Відомий/а завдяки: Home",
+            "id": "actors-ua-akhtem-seitablaiev"
+          },
+          {
+            "text": "Тарас Цимбалюк",
+            "hint": "Відомий/а завдяки: Black Raven",
+            "id": "actors-ua-taras-tsymbaliuk"
+          },
+          {
+            "text": "Ольга Сумська",
+            "hint": "Відомий/а завдяки: Roksolana",
+            "id": "actors-ua-olha-sumska"
+          },
+          {
+            "text": "Станіслав Боклан",
+            "hint": "Відомий/а завдяки: Servant of the People",
+            "id": "actors-ua-stanislav-boklan"
+          },
+          {
+            "text": "Роман Луцький",
+            "hint": "Відомий/а завдяки: The Wild Fields",
+            "id": "actors-ua-roman-lutskyi"
+          },
+          {
+            "text": "Римма Зюбіна",
+            "hint": "Відомий/а завдяки: The Nest of the Turtledove",
+            "id": "actors-ua-rymma-ziubina"
+          },
+          {
+            "text": "Віталіна Біблів",
+            "hint": "Відомий/а завдяки: When the Trees Fall",
+            "id": "actors-ua-vitalina-bibliv"
+          },
+          {
+            "text": "Дмитро Лінартович",
+            "hint": "Відомий/а завдяки: Haytarma",
+            "id": "actors-ua-dmytro-linartovych"
+          },
+          {
+            "id": "actors-ua-anatolii-khostikoiev",
+            "text": "Анатолій Хостікоєв",
+            "hint": "Національний театр імені Франка"
+          },
+          {
+            "id": "actors-ua-bohdan-beniuk",
+            "text": "Богдан Бенюк",
+            "hint": "Українська сцена і кіно"
+          },
+          {
+            "id": "actors-ua-nataliia-sumska",
+            "text": "Наталія Сумська",
+            "hint": "Театр і телесеріал «Роксолана»"
+          },
+          {
+            "id": "actors-ua-irma-vitovska",
+            "text": "Ірма Вітовська",
+            "hint": "Серіал «Леся + Рома»"
+          },
+          {
+            "id": "actors-ua-olesia-zhurakivska",
+            "text": "Олеся Жураківська",
+            "hint": "Український театр і телебачення"
+          },
+          {
+            "id": "actors-ua-viacheslav-dovzhenko",
+            "text": "В'ячеслав Довженко",
+            "hint": "Фільм «Кіборги»"
+          },
+          {
+            "id": "actors-ua-kateryna-kisten",
+            "text": "Катерина Кістень",
+            "hint": "Серіал «Коли ми вдома»"
+          },
+          {
+            "id": "actors-ua-kseniia-mishyna",
+            "text": "Ксенія Мішина",
+            "hint": "Серіал «Кріпосна»"
+          },
+          {
+            "id": "actors-ua-volodymyr-horianskyi",
+            "text": "Володимир Горянський",
+            "hint": "Серіал «Слуга народу»"
+          },
+          {
+            "id": "actors-ua-ievhen-nyshchuk",
+            "text": "Євген Нищук",
+            "hint": "Актор і колишній міністр культури"
+          },
+          {
+            "id": "actors-ua-oksana-cherkashyna",
+            "text": "Оксана Черкашина",
+            "hint": "Фільм «Клондайк»"
+          },
+          {
+            "id": "actors-ua-oleksii-horbunov",
+            "text": "Олексій Горбунов",
+            "hint": "Серіал «Шулер»"
+          },
+          {
+            "id": "actors-ua-oleksandr-kobzar",
+            "text": "Олександр Кобзар",
+            "hint": "Фільм «Поводир»"
+          }
+        ]
+      },
+      {
+        "id": "influencers-ua",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Антон Птушкін",
+            "hint": "Відео про подорожі",
+            "id": "influencers-ua-anton-ptushkin"
+          },
+          {
+            "text": "Даша Квіткова",
+            "hint": "Материнство і родина",
+            "id": "influencers-ua-dasha-kvitkova"
+          },
+          {
+            "text": "Анна Трінчер",
+            "hint": "TikTok і музика",
+            "id": "influencers-ua-anna-trincher"
+          },
+          {
+            "text": "Саша Бо",
+            "hint": "Сімейні влоги",
+            "id": "influencers-ua-sasha-bo"
+          },
+          {
+            "text": "Маша Єфросиніна",
+            "hint": "Інтерв’ю",
+            "id": "influencers-ua-masha-efrosinina"
+          },
+          {
+            "text": "Олександр Педан",
+            "hint": "Шоу на YouTube",
+            "id": "influencers-ua-oleksandr-pedan"
+          },
+          {
+            "text": "Аліна Шаманська",
+            "hint": "Онлайн-інтерв’ю",
+            "id": "influencers-ua-alina-shamanska"
+          },
+          {
+            "text": "Раміна Есхакзай",
+            "hint": "Інтерв’ю на YouTube",
+            "id": "influencers-ua-ramina-eshakzai"
+          },
+          {
+            "text": "Настя Каменських",
+            "hint": "Музика NK",
+            "id": "influencers-ua-nastya-kamenskikh"
+          },
+          {
+            "text": "Юлія Саніна",
+            "hint": "Відомий/а завдяки: The Hardkiss",
+            "id": "influencers-ua-yulia-sanina"
+          },
+          {
+            "text": "Верба",
+            "hint": "Відео в TikTok",
+            "id": "influencers-ua-verba"
+          },
+          {
+            "text": "Даша Астаф’єва",
+            "hint": "Модель Playboy",
+            "id": "influencers-ua-dasha-astafieva"
+          },
+          {
+            "id": "influencers-ua-anton-tymoshenko",
+            "text": "Антон Тимошенко",
+            "hint": "Стендап і подкасти українською"
+          },
+          {
+            "id": "influencers-ua-oleksii-durniev",
+            "text": "Олексій Дурнєв",
+            "hint": "Інтерв'ю та розважальні відео"
+          },
+          {
+            "id": "influencers-ua-slava-domin",
+            "text": "Слава Дьомін",
+            "hint": "Інтерв'ю на YouTube"
+          },
+          {
+            "id": "influencers-ua-andrii-biedniakov",
+            "text": "Андрій Бєдняков",
+            "hint": "Подорожі й розважальні шоу"
+          },
+          {
+            "id": "influencers-ua-yevhen-synelnykov",
+            "text": "Євген Синельников",
+            "hint": "Мандрівні відео «Орел і решка»"
+          },
+          {
+            "id": "influencers-ua-yevhen-klopotenko",
+            "text": "Євген Клопотенко",
+            "hint": "Українські рецепти й кулінарні відео"
+          },
+          {
+            "id": "influencers-ua-olha-poliakova",
+            "text": "Оля Полякова",
+            "hint": "Музичні відео й розважальні дописи"
+          },
+          {
+            "id": "influencers-ua-tina-karol",
+            "text": "Тіна Кароль",
+            "hint": "Музичні відео та онлайн-виступи"
+          },
+          {
+            "id": "influencers-ua-kateryna-osadcha",
+            "text": "Катерина Осадча",
+            "hint": "Інтерв'ю та телевізійні сюжети"
+          },
+          {
+            "id": "influencers-ua-serhii-prytula",
+            "text": "Сергій Притула",
+            "hint": "Відеошоу й благодійні стрими"
+          },
+          {
+            "id": "influencers-ua-vlad-shevchenko",
+            "text": "Влад Шевченко",
+            "hint": "Комедійні відео в TikTok"
+          },
+          {
+            "id": "influencers-ua-lera-mandziuk",
+            "text": "Лера Мандзюк",
+            "hint": "Стендап українською"
+          },
+          {
+            "id": "influencers-ua-dasha-yevtukh",
+            "text": "Даша Євтух",
+            "hint": "Побутові відео й кулінарія"
+          }
+        ]
+      }
+    ],
+    "it": [
+      {
+        "id": "actors-it",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Sophia Loren",
+            "hint": "Noto/a per: Two Women",
+            "id": "actors-it-sophia-loren"
+          },
+          {
+            "text": "Monica Bellucci",
+            "hint": "Noto/a per: Malèna",
+            "id": "actors-it-monica-bellucci"
+          },
+          {
+            "text": "Roberto Benigni",
+            "hint": "Noto/a per: Life Is Beautiful",
+            "id": "actors-it-roberto-benigni"
+          },
+          {
+            "text": "Marcello Mastroianni",
+            "hint": "Noto/a per: La Dolce Vita",
+            "id": "actors-it-marcello-mastroianni"
+          },
+          {
+            "text": "Anna Magnani",
+            "hint": "Noto/a per: Rome, Open City",
+            "id": "actors-it-anna-magnani"
+          },
+          {
+            "text": "Toni Servillo",
+            "hint": "Noto/a per: The Great Beauty",
+            "id": "actors-it-toni-servillo"
+          },
+          {
+            "text": "Pierfrancesco Favino",
+            "hint": "Noto/a per: The Traitor",
+            "id": "actors-it-pierfrancesco-favino"
+          },
+          {
+            "text": "Claudia Cardinale",
+            "hint": "Noto/a per: 8½",
+            "id": "actors-it-claudia-cardinale"
+          },
+          {
+            "text": "Vittorio Gassman",
+            "hint": "Noto/a per: Big Deal on Madonna Street",
+            "id": "actors-it-vittorio-gassman"
+          },
+          {
+            "text": "Carlo Verdone",
+            "hint": "Commedia italiana",
+            "id": "actors-it-carlo-verdone"
+          },
+          {
+            "text": "Paola Cortellesi",
+            "hint": "Noto/a per: There's Still Tomorrow",
+            "id": "actors-it-paola-cortellesi"
+          },
+          {
+            "text": "Alessandro Gassmann",
+            "hint": "Cinema italiano",
+            "id": "actors-it-alessandro-gassmann"
+          },
+          {
+            "id": "actors-it-toto",
+            "text": "Totò",
+            "hint": "Il principe della risata"
+          },
+          {
+            "id": "actors-it-vittorio-de-sica",
+            "text": "Vittorio De Sica",
+            "hint": "Ladri di biciclette"
+          },
+          {
+            "id": "actors-it-alberto-sordi",
+            "text": "Alberto Sordi",
+            "hint": "Un americano a Roma"
+          },
+          {
+            "id": "actors-it-gina-lollobrigida",
+            "text": "Gina Lollobrigida",
+            "hint": "Pane, amore e fantasia"
+          },
+          {
+            "id": "actors-it-monica-vitti",
+            "text": "Monica Vitti",
+            "hint": "L'avventura"
+          },
+          {
+            "id": "actors-it-nino-manfredi",
+            "text": "Nino Manfredi",
+            "hint": "Pane e cioccolata"
+          },
+          {
+            "id": "actors-it-massimo-troisi",
+            "text": "Massimo Troisi",
+            "hint": "Il postino"
+          },
+          {
+            "id": "actors-it-bud-spencer",
+            "text": "Bud Spencer",
+            "hint": "Lo chiamavano Trinità"
+          },
+          {
+            "id": "actors-it-terence-hill",
+            "text": "Terence Hill",
+            "hint": "Don Matteo"
+          },
+          {
+            "id": "actors-it-lino-banfi",
+            "text": "Lino Banfi",
+            "hint": "Un medico in famiglia"
+          },
+          {
+            "id": "actors-it-valeria-golino",
+            "text": "Valeria Golino",
+            "hint": "Rain Man"
+          },
+          {
+            "id": "actors-it-luca-zingaretti",
+            "text": "Luca Zingaretti",
+            "hint": "Il commissario Montalbano"
+          },
+          {
+            "id": "actors-it-sabrina-ferilli",
+            "text": "Sabrina Ferilli",
+            "hint": "La grande bellezza"
+          }
+        ]
+      },
+      {
+        "id": "influencers-it",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Chiara Ferragni",
+            "hint": "Moda e lifestyle",
+            "id": "influencers-it-chiara-ferragni"
+          },
+          {
+            "text": "Khaby Lame",
+            "hint": "Comicità muta su TikTok",
+            "id": "influencers-it-khaby-lame"
+          },
+          {
+            "text": "Gianluca Vacchi",
+            "hint": "Video di danza",
+            "id": "influencers-it-gianluca-vacchi"
+          },
+          {
+            "text": "Luis Sal",
+            "hint": "Podcast su YouTube",
+            "id": "influencers-it-luis-sal"
+          },
+          {
+            "text": "Elisa Maino",
+            "hint": "Creator TikTok",
+            "id": "influencers-it-elisa-maino"
+          },
+          {
+            "text": "Giulia De Lellis",
+            "hint": "Bellezza e moda",
+            "id": "influencers-it-giulia-de-lellis"
+          },
+          {
+            "text": "Benedetta Rossi",
+            "hint": "Video di cucina",
+            "id": "influencers-it-benedetta-rossi"
+          },
+          {
+            "text": "Clio Zammatteo",
+            "hint": "Tutorial di trucco",
+            "id": "influencers-it-clio-zammatteo"
+          },
+          {
+            "text": "Frank Matano",
+            "hint": "Video comici",
+            "id": "influencers-it-frank-matano"
+          },
+          {
+            "text": "Favij",
+            "hint": "Video di gaming",
+            "id": "influencers-it-favij"
+          },
+          {
+            "text": "Camihawke",
+            "hint": "Commedia e lifestyle",
+            "id": "influencers-it-camihawke"
+          },
+          {
+            "text": "Dario Moccia",
+            "hint": "Live sulla cultura pop",
+            "id": "influencers-it-dario-moccia"
+          },
+          {
+            "id": "influencers-it-federico-clapis",
+            "text": "Federico Clapis",
+            "hint": "Video online e arte digitale"
+          },
+          {
+            "id": "influencers-it-fabio-rovazzi",
+            "text": "Fabio Rovazzi",
+            "hint": "Video comici e musicali"
+          },
+          {
+            "id": "influencers-it-guglielmo-scilla",
+            "text": "Guglielmo Scilla",
+            "hint": "Sketch comici su YouTube"
+          },
+          {
+            "id": "influencers-it-sofia-viscardi",
+            "text": "Sofia Viscardi",
+            "hint": "Video e racconti online"
+          },
+          {
+            "id": "influencers-it-cecilia-cantarano",
+            "text": "Cecilia Cantarano",
+            "hint": "Video su TikTok"
+          },
+          {
+            "id": "influencers-it-mariano-di-vaio",
+            "text": "Mariano Di Vaio",
+            "hint": "Moda maschile e lifestyle"
+          },
+          {
+            "id": "influencers-it-chiara-nasti",
+            "text": "Chiara Nasti",
+            "hint": "Moda e contenuti sui social"
+          },
+          {
+            "id": "influencers-it-giulia-valentina",
+            "text": "Giulia Valentina",
+            "hint": "Video, podcast e vita quotidiana"
+          },
+          {
+            "id": "influencers-it-riccardo-dose",
+            "text": "Riccardo Dose",
+            "hint": "Video comici su YouTube"
+          },
+          {
+            "id": "influencers-it-alessia-lanza",
+            "text": "Alessia Lanza",
+            "hint": "Video di intrattenimento sui social"
+          },
+          {
+            "id": "influencers-it-nicolo-balini",
+            "text": "Nicolò Balini",
+            "hint": "Viaggi raccontati su YouTube"
+          },
+          {
+            "id": "influencers-it-marco-montemagno",
+            "text": "Marco Montemagno",
+            "hint": "Interviste e contenuti imprenditoriali"
+          },
+          {
+            "id": "influencers-it-ludovica-valli",
+            "text": "Ludovica Valli",
+            "hint": "Moda e vita quotidiana online"
+          }
+        ]
+      }
+    ],
+    "ro": [
+      {
+        "id": "actors-ro",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Maia Morgenstern",
+            "hint": "Cunoscut/ă pentru: The Passion of the Christ",
+            "id": "actors-ro-maia-morgenstern"
+          },
+          {
+            "text": "Victor Rebengiuc",
+            "hint": "Cunoscut/ă pentru: The Forest of the Hanged",
+            "id": "actors-ro-victor-rebengiuc"
+          },
+          {
+            "text": "Marcel Iureș",
+            "hint": "Cunoscut/ă pentru: The Peacemaker",
+            "id": "actors-ro-marcel-iures"
+          },
+          {
+            "text": "Dragoș Bucur",
+            "hint": "Cunoscut/ă pentru: The Way Back",
+            "id": "actors-ro-dragos-bucur"
+          },
+          {
+            "text": "Anamaria Marinca",
+            "hint": "Cunoscut/ă pentru: 4 Months, 3 Weeks and 2 Days",
+            "id": "actors-ro-anamaria-marinca"
+          },
+          {
+            "text": "Oana Pellea",
+            "hint": "Cunoscut/ă pentru: Children of Men",
+            "id": "actors-ro-oana-pellea"
+          },
+          {
+            "text": "Florin Piersic",
+            "hint": "Cinema românesc",
+            "id": "actors-ro-florin-piersic"
+          },
+          {
+            "text": "Șerban Ionescu",
+            "hint": "Cunoscut/ă pentru: The Earth Is Thirsty",
+            "id": "actors-ro-serban-ionescu"
+          },
+          {
+            "text": "Alexandru Papadopol",
+            "hint": "Cunoscut/ă pentru: Occident",
+            "id": "actors-ro-alexandru-papadopol"
+          },
+          {
+            "text": "Carmen Tănase",
+            "hint": "Televiziune românească",
+            "id": "actors-ro-carmen-tanase"
+          },
+          {
+            "text": "Amza Pellea",
+            "hint": "Cunoscut/ă pentru: Michael the Brave",
+            "id": "actors-ro-amza-pellea"
+          },
+          {
+            "text": "Sebastian Stan",
+            "hint": "Cunoscut/ă pentru: The Winter Soldier",
+            "id": "actors-ro-sebastian-stan"
+          },
+          {
+            "id": "actors-ro-gheorghe-dinica",
+            "text": "Gheorghe Dinică",
+            "hint": "Filmul „Filantropica”"
+          },
+          {
+            "id": "actors-ro-tamara-buciuceanu",
+            "text": "Tamara Buciuceanu",
+            "hint": "Seria de filme „Liceenii”"
+          },
+          {
+            "id": "actors-ro-stela-popescu",
+            "text": "Stela Popescu",
+            "hint": "Comedie și teatru românesc"
+          },
+          {
+            "id": "actors-ro-radu-beligan",
+            "text": "Radu Beligan",
+            "hint": "Scena Teatrului Național"
+          },
+          {
+            "id": "actors-ro-toma-caragiu",
+            "text": "Toma Caragiu",
+            "hint": "„Actorul și sălbaticii”"
+          },
+          {
+            "id": "actors-ro-stefan-iordache",
+            "text": "Ștefan Iordache",
+            "hint": "„Cel mai iubit dintre pământeni”"
+          },
+          {
+            "id": "actors-ro-alexandru-arsinel",
+            "text": "Alexandru Arșinel",
+            "hint": "Revista și comedia românească"
+          },
+          {
+            "id": "actors-ro-dem-radulescu",
+            "text": "Dem Rădulescu",
+            "hint": "Seria de comedii „B.D.”"
+          },
+          {
+            "id": "actors-ro-olga-tudorache",
+            "text": "Olga Tudorache",
+            "hint": "Teatrul românesc"
+          },
+          {
+            "id": "actors-ro-mircea-diaconu",
+            "text": "Mircea Diaconu",
+            "hint": "Filmul „Asfalt Tango”"
+          },
+          {
+            "id": "actors-ro-anca-dumitra",
+            "text": "Anca Dumitra",
+            "hint": "Serialul „Las Fierbinți”"
+          },
+          {
+            "id": "actors-ro-marius-manole",
+            "text": "Marius Manole",
+            "hint": "Roluri la Teatrul Național"
+          },
+          {
+            "id": "actors-ro-diana-cavallioti",
+            "text": "Diana Cavallioti",
+            "hint": "Filmul „Ana, mon amour”"
+          }
+        ]
+      },
+      {
+        "id": "influencers-ro",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Selly",
+            "hint": "Vloguri pe YouTube",
+            "id": "influencers-ro-selly"
+          },
+          {
+            "text": "Andra Gogan",
+            "hint": "Muzică și YouTube",
+            "id": "influencers-ro-andra-gogan"
+          },
+          {
+            "text": "Dorian Popa",
+            "hint": "Videoclipuri lifestyle",
+            "id": "influencers-ro-dorian-popa"
+          },
+          {
+            "text": "Mircea Bravo",
+            "hint": "Schițe comice",
+            "id": "influencers-ro-mircea-bravo"
+          },
+          {
+            "text": "Theo Zeciu",
+            "hint": "Streamuri de gaming",
+            "id": "influencers-ro-theo-zeciu"
+          },
+          {
+            "text": "Iuliana Beregoi",
+            "hint": "Muzică și vloguri",
+            "id": "influencers-ro-iuliana-beregoi"
+          },
+          {
+            "text": "Alina Ceușan",
+            "hint": "Modă și lifestyle",
+            "id": "influencers-ro-alina-ceusan"
+          },
+          {
+            "text": "Carmen Grebenișan",
+            "hint": "Călătorii și modă",
+            "id": "influencers-ro-carmen-grebenisan"
+          },
+          {
+            "text": "Bianca Adam",
+            "hint": "Canalul YouTube Tequila",
+            "id": "influencers-ro-bianca-adam"
+          },
+          {
+            "text": "Andreea Bostănică",
+            "hint": "Frumusețe și lifestyle",
+            "id": "influencers-ro-andreea-bostanica"
+          },
+          {
+            "text": "Ana Morodan",
+            "hint": "Conținut de modă",
+            "id": "influencers-ro-ana-morodan"
+          },
+          {
+            "text": "Mikey Hash",
+            "hint": "Comedie pe YouTube",
+            "id": "influencers-ro-mikey-hash"
+          },
+          {
+            "id": "influencers-ro-matei-dima",
+            "text": "Matei Dima",
+            "hint": "Sketch-uri comice online"
+          },
+          {
+            "id": "influencers-ro-zmenta",
+            "text": "Zmenta",
+            "hint": "Videoclipuri de divertisment"
+          },
+          {
+            "id": "influencers-ro-iraphahell",
+            "text": "iRaphahell",
+            "hint": "Videoclipuri de gaming"
+          },
+          {
+            "id": "influencers-ro-maxinfinite",
+            "text": "MaxINFINITE",
+            "hint": "Gaming și videoclipuri online"
+          },
+          {
+            "id": "influencers-ro-laura-giurcanu",
+            "text": "Laura Giurcanu",
+            "hint": "Modă și conținut de lifestyle"
+          },
+          {
+            "id": "influencers-ro-ioana-grama",
+            "text": "Ioana Grama",
+            "hint": "Modă și călătorii"
+          },
+          {
+            "id": "influencers-ro-adelina-pestritu",
+            "text": "Adelina Pestrițu",
+            "hint": "Modă și viață de zi cu zi"
+          },
+          {
+            "id": "influencers-ro-cristina-ich",
+            "text": "Cristina Ich",
+            "hint": "Frumusețe și lifestyle"
+          },
+          {
+            "id": "influencers-ro-irina-deaconescu",
+            "text": "Irina Deaconescu",
+            "hint": "Vloguri și viață de zi cu zi"
+          },
+          {
+            "id": "influencers-ro-carmen-negoita",
+            "text": "Carmen Negoiță",
+            "hint": "Modă și conținut de călătorie"
+          },
+          {
+            "id": "influencers-ro-andrei-ciobanu",
+            "text": "Andrei Ciobanu",
+            "hint": "Umor și podcasturi"
+          },
+          {
+            "id": "influencers-ro-cristina-siscanu",
+            "text": "Cristina Șișcanu",
+            "hint": "Vloguri și viață de familie"
+          },
+          {
+            "id": "influencers-ro-catalin-maruta",
+            "text": "Cătălin Măruță",
+            "hint": "Interviuri și emisiuni online"
+          }
+        ]
+      }
+    ],
+    "es": [
+      {
+        "id": "actors-es",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Penélope Cruz",
+            "hint": "Conocido/a por: Volver",
+            "id": "actors-es-penelope-cruz"
+          },
+          {
+            "text": "Antonio Banderas",
+            "hint": "Conocido/a por: The Mask of Zorro",
+            "id": "actors-es-antonio-banderas"
+          },
+          {
+            "text": "Javier Bardem",
+            "hint": "Conocido/a por: No Country for Old Men",
+            "id": "actors-es-javier-bardem"
+          },
+          {
+            "text": "Úrsula Corberó",
+            "hint": "Conocido/a por: Money Heist",
+            "id": "actors-es-ursula-corbero"
+          },
+          {
+            "text": "Mario Casas",
+            "hint": "Conocido/a por: Three Steps Above Heaven",
+            "id": "actors-es-mario-casas"
+          },
+          {
+            "text": "Carmen Maura",
+            "hint": "Conocido/a por: Women on the Verge",
+            "id": "actors-es-carmen-maura"
+          },
+          {
+            "text": "Maribel Verdú",
+            "hint": "Conocido/a por: Pan's Labyrinth",
+            "id": "actors-es-maribel-verdu"
+          },
+          {
+            "text": "Luis Tosar",
+            "hint": "Conocido/a por: Cell 211",
+            "id": "actors-es-luis-tosar"
+          },
+          {
+            "text": "Carmen Machi",
+            "hint": "Conocido/a por: Aída",
+            "id": "actors-es-carmen-machi"
+          },
+          {
+            "text": "Paz Vega",
+            "hint": "Conocido/a por: Lucía y el sexo",
+            "id": "actors-es-paz-vega"
+          },
+          {
+            "text": "Alba Flores",
+            "hint": "Conocido/a por: Money Heist",
+            "id": "actors-es-alba-flores"
+          },
+          {
+            "text": "Blanca Suárez",
+            "hint": "Conocido/a por: The Boarding School",
+            "id": "actors-es-blanca-suarez"
+          },
+          {
+            "id": "actors-es-javier-camara",
+            "text": "Javier Cámara",
+            "hint": "La película «Los girasoles ciegos»"
+          },
+          {
+            "id": "actors-es-luis-zahera",
+            "text": "Luis Zahera",
+            "hint": "La película «As bestas»"
+          },
+          {
+            "id": "actors-es-javier-gutierrez",
+            "text": "Javier Gutiérrez",
+            "hint": "La película «La isla mínima»"
+          },
+          {
+            "id": "actors-es-alvaro-morte",
+            "text": "Álvaro Morte",
+            "hint": "La serie «La casa de papel»"
+          },
+          {
+            "id": "actors-es-blanca-portillo",
+            "text": "Blanca Portillo",
+            "hint": "La película «Volver»"
+          },
+          {
+            "id": "actors-es-belen-rueda",
+            "text": "Belén Rueda",
+            "hint": "La película «El orfanato»"
+          },
+          {
+            "id": "actors-es-jose-sacristan",
+            "text": "José Sacristán",
+            "hint": "La película «Asignatura pendiente»"
+          },
+          {
+            "id": "actors-es-concha-velasco",
+            "text": "Concha Velasco",
+            "hint": "La película «Las chicas de la Cruz Roja»"
+          },
+          {
+            "id": "actors-es-fernando-rey",
+            "text": "Fernando Rey",
+            "hint": "La película «The French Connection»"
+          },
+          {
+            "id": "actors-es-lola-flores",
+            "text": "Lola Flores",
+            "hint": "La película «Casa Flora»"
+          },
+          {
+            "id": "actors-es-carmen-sevilla",
+            "text": "Carmen Sevilla",
+            "hint": "La película «La fierecilla domada»"
+          },
+          {
+            "id": "actors-es-eduardo-noriega",
+            "text": "Eduardo Noriega",
+            "hint": "La película «Tesis»"
+          },
+          {
+            "id": "actors-es-miguel-angel-silvestre",
+            "text": "Miguel Ángel Silvestre",
+            "hint": "La serie «Velvet»"
+          }
+        ]
+      },
+      {
+        "id": "influencers-es",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Ibai Llanos",
+            "hint": "Directos de Twitch",
+            "id": "influencers-es-ibai-llanos"
+          },
+          {
+            "text": "El Rubius",
+            "hint": "Videojuegos en YouTube",
+            "id": "influencers-es-el-rubius"
+          },
+          {
+            "text": "AuronPlay",
+            "hint": "Comedia en YouTube",
+            "id": "influencers-es-auronplay"
+          },
+          {
+            "text": "Vegetta777",
+            "hint": "Vídeos de Minecraft",
+            "id": "influencers-es-vegetta777"
+          },
+          {
+            "text": "TheGrefg",
+            "hint": "Twitch y videojuegos",
+            "id": "influencers-es-thegrefg"
+          },
+          {
+            "text": "Dulceida",
+            "hint": "Moda y estilo de vida",
+            "id": "influencers-es-dulceida"
+          },
+          {
+            "text": "María Pombo",
+            "hint": "Contenido de estilo de vida",
+            "id": "influencers-es-maria-pombo"
+          },
+          {
+            "text": "Lola Lolita",
+            "hint": "Creador/a de TikTok",
+            "id": "influencers-es-lola-lolita"
+          },
+          {
+            "text": "Cristinini",
+            "hint": "Directos de videojuegos",
+            "id": "influencers-es-cristinini"
+          },
+          {
+            "text": "Paula Gonu",
+            "hint": "Vlogs de estilo de vida",
+            "id": "influencers-es-paula-gonu"
+          },
+          {
+            "text": "Jordi Wild",
+            "hint": "Conocido/a por: The Wild Project",
+            "id": "influencers-es-jordi-wild"
+          },
+          {
+            "text": "Alexby11",
+            "hint": "Vídeos de videojuegos",
+            "id": "influencers-es-alexby11"
+          },
+          {
+            "id": "influencers-es-marta-diaz",
+            "text": "Marta Díaz",
+            "hint": "Vlogs y contenido de estilo de vida"
+          },
+          {
+            "id": "influencers-es-marina-rivers",
+            "text": "Marina Rivers",
+            "hint": "Vídeos y directos en redes"
+          },
+          {
+            "id": "influencers-es-nil-ojeda",
+            "text": "Nil Ojeda",
+            "hint": "Retos y vídeos de entretenimiento"
+          },
+          {
+            "id": "influencers-es-willyrex",
+            "text": "Willyrex",
+            "hint": "Vídeos de videojuegos"
+          },
+          {
+            "id": "influencers-es-luzu",
+            "text": "Luzu",
+            "hint": "Vlogs y vídeos de videojuegos"
+          },
+          {
+            "id": "influencers-es-samantha-hudson",
+            "text": "Samantha Hudson",
+            "hint": "Humor y actuaciones en redes"
+          },
+          {
+            "id": "influencers-es-laura-escanes",
+            "text": "Laura Escanes",
+            "hint": "Vlogs y estilo de vida"
+          },
+          {
+            "id": "influencers-es-carla-flila",
+            "text": "Carla Flila",
+            "hint": "Vídeos de baile y estilo de vida"
+          },
+          {
+            "id": "influencers-es-yosoyplex",
+            "text": "YoSoyPlex",
+            "hint": "Viajes y retos en YouTube"
+          },
+          {
+            "id": "influencers-es-marta-riumbau",
+            "text": "Marta Riumbau",
+            "hint": "Moda y proyectos de hogar"
+          },
+          {
+            "id": "influencers-es-verdeliss",
+            "text": "Verdeliss",
+            "hint": "Vlogs familiares y deporte"
+          },
+          {
+            "id": "influencers-es-noemi-casquet",
+            "text": "Noemí Casquet",
+            "hint": "Divulgación y vídeos online"
+          },
+          {
+            "id": "influencers-es-jaime-altozano",
+            "text": "Jaime Altozano",
+            "hint": "Vídeos divulgativos sobre música"
+          }
+        ]
+      }
+    ],
+    "pt": [
+      {
+        "id": "actors-pt",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Joaquim de Almeida",
+            "hint": "Conhecido/a por: Desperado",
+            "id": "actors-pt-joaquim-de-almeida"
+          },
+          {
+            "text": "Maria de Medeiros",
+            "hint": "Conhecido/a por: Pulp Fiction",
+            "id": "actors-pt-maria-de-medeiros"
+          },
+          {
+            "text": "Daniela Ruah",
+            "hint": "Conhecido/a por: NCIS: Los Angeles",
+            "id": "actors-pt-daniela-ruah"
+          },
+          {
+            "text": "Ricardo Pereira",
+            "hint": "Conhecido/a por: Aquele Beijo",
+            "id": "actors-pt-ricardo-pereira"
+          },
+          {
+            "text": "Diogo Morgado",
+            "hint": "Conhecido/a por: The Bible",
+            "id": "actors-pt-diogo-morgado"
+          },
+          {
+            "text": "Albano Jerónimo",
+            "hint": "Conhecido/a por: The Domain",
+            "id": "actors-pt-albano-jeronimo"
+          },
+          {
+            "text": "Victoria Guerra",
+            "hint": "Conhecido/a por: The Domain",
+            "id": "actors-pt-victoria-guerra"
+          },
+          {
+            "text": "José Fidalgo",
+            "hint": "Cinema português",
+            "id": "actors-pt-jose-fidalgo"
+          },
+          {
+            "text": "Rita Blanco",
+            "hint": "Conhecido/a por: The Mayors",
+            "id": "actors-pt-rita-blanco"
+          },
+          {
+            "text": "Nuno Lopes",
+            "hint": "Conhecido/a por: The New Pope",
+            "id": "actors-pt-nuno-lopes"
+          },
+          {
+            "text": "Soraia Chaves",
+            "hint": "Conhecido/a por: Call Girl",
+            "id": "actors-pt-soraia-chaves"
+          },
+          {
+            "text": "Alexandra Lencastre",
+            "hint": "Conhecido/a por: A Impostora",
+            "id": "actors-pt-alexandra-lencastre"
+          },
+          {
+            "id": "actors-pt-ruy-de-carvalho",
+            "text": "Ruy de Carvalho",
+            "hint": "Palcos do teatro português"
+          },
+          {
+            "id": "actors-pt-eunice-munoz",
+            "text": "Eunice Muñoz",
+            "hint": "A voz portuguesa do Gru em «Gru, o Maldisposto»"
+          },
+          {
+            "id": "actors-pt-nicolau-breyner",
+            "text": "Nicolau Breyner",
+            "hint": "Comédia e televisão portuguesas"
+          },
+          {
+            "id": "actors-pt-luis-miguel-cintra",
+            "text": "Luís Miguel Cintra",
+            "hint": "Teatro da Cornucópia"
+          },
+          {
+            "id": "actors-pt-diogo-infante",
+            "text": "Diogo Infante",
+            "hint": "Teatro e televisão portuguesa"
+          },
+          {
+            "id": "actors-pt-jose-raposo",
+            "text": "José Raposo",
+            "hint": "Comédia e teatro português"
+          },
+          {
+            "id": "actors-pt-maria-joao-bastos",
+            "text": "Maria João Bastos",
+            "hint": "A telenovela «A Outra»"
+          },
+          {
+            "id": "actors-pt-margarida-vila-nova",
+            "text": "Margarida Vila-Nova",
+            "hint": "O filme «A Herdade»"
+          },
+          {
+            "id": "actors-pt-rita-pereira",
+            "text": "Rita Pereira",
+            "hint": "A série juvenil «Morangos com Açúcar»"
+          },
+          {
+            "id": "actors-pt-paulo-pires",
+            "text": "Paulo Pires",
+            "hint": "O filme «A Bomba»"
+          },
+          {
+            "id": "actors-pt-adriano-luz",
+            "text": "Adriano Luz",
+            "hint": "O filme «Mistérios de Lisboa»"
+          },
+          {
+            "id": "actors-pt-antonio-capelo",
+            "text": "António Capelo",
+            "hint": "O filme «O Crime do Padre Amaro»"
+          },
+          {
+            "id": "actors-pt-ana-padrao",
+            "text": "Ana Padrão",
+            "hint": "A telenovela «Dancin' Days»"
+          }
+        ]
+      },
+      {
+        "id": "influencers-pt",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Wuant",
+            "hint": "Vídeos no YouTube",
+            "id": "influencers-pt-wuant"
+          },
+          {
+            "text": "Windoh",
+            "hint": "Desafios no YouTube",
+            "id": "influencers-pt-windoh"
+          },
+          {
+            "text": "Nuno Agonia",
+            "hint": "Análises de tecnologia",
+            "id": "influencers-pt-nuno-agonia"
+          },
+          {
+            "text": "Inês Rochinha",
+            "hint": "Beleza e estilo de vida",
+            "id": "influencers-pt-ines-rochinha"
+          },
+          {
+            "text": "Mafalda Sampaio",
+            "hint": "Moda e estilo de vida",
+            "id": "influencers-pt-mafalda-sampaio"
+          },
+          {
+            "text": "Sea3PO",
+            "hint": "Vídeos de jogos",
+            "id": "influencers-pt-sea3po"
+          },
+          {
+            "text": "RicFazeres",
+            "hint": "Canal de jogos",
+            "id": "influencers-pt-ricfazeres"
+          },
+          {
+            "text": "Angie Costa",
+            "hint": "Conteúdo de estilo de vida",
+            "id": "influencers-pt-angie-costa"
+          },
+          {
+            "text": "Madalena Abecasis",
+            "hint": "Comédia e família",
+            "id": "influencers-pt-madalena-abecasis"
+          },
+          {
+            "text": "Bárbara Corby",
+            "hint": "Vídeos de estilo de vida",
+            "id": "influencers-pt-barbara-corby"
+          },
+          {
+            "text": "SirKazzio",
+            "hint": "Gameplay de Minecraft",
+            "id": "influencers-pt-sirkazzio"
+          },
+          {
+            "text": "Tiagovski",
+            "hint": "Transmissões de jogos",
+            "id": "influencers-pt-tiagovski"
+          },
+          {
+            "id": "influencers-pt-ana-garcia-martins",
+            "text": "Ana Garcia Martins",
+            "hint": "O blogue «A Pipoca Mais Doce»"
+          },
+          {
+            "id": "influencers-pt-mariana-cabral",
+            "text": "Mariana Cabral",
+            "hint": "Comédia online como Bumba na Fofinha"
+          },
+          {
+            "id": "influencers-pt-pedro-teixeira-da-mota",
+            "text": "Pedro Teixeira da Mota",
+            "hint": "Humor e conversas em podcast"
+          },
+          {
+            "id": "influencers-pt-joana-marques",
+            "text": "Joana Marques",
+            "hint": "Humor na rádio e nas redes"
+          },
+          {
+            "id": "influencers-pt-cristina-ferreira",
+            "text": "Cristina Ferreira",
+            "hint": "Televisão e conteúdos de lifestyle"
+          },
+          {
+            "id": "influencers-pt-miguel-carmona",
+            "text": "Miguel Carmona",
+            "hint": "Vídeos online como Numeiro"
+          },
+          {
+            "id": "influencers-pt-miguel-luz",
+            "text": "Miguel Luz",
+            "hint": "Vídeos de humor no YouTube"
+          },
+          {
+            "id": "influencers-pt-darkframe",
+            "text": "D4rkFrame",
+            "hint": "Vídeos de jogos no YouTube"
+          },
+          {
+            "id": "influencers-pt-maria-vaidosa",
+            "text": "Maria Vaidosa",
+            "hint": "Moda e beleza em vídeos online"
+          },
+          {
+            "id": "influencers-pt-catarina-gouveia",
+            "text": "Catarina Gouveia",
+            "hint": "Bem-estar e vida quotidiana"
+          },
+          {
+            "id": "influencers-pt-filipa-gomes",
+            "text": "Filipa Gomes",
+            "hint": "Receitas e vídeos de culinária"
+          },
+          {
+            "id": "influencers-pt-carolina-patrocinio",
+            "text": "Carolina Patrocínio",
+            "hint": "Lifestyle e televisão"
+          },
+          {
+            "id": "influencers-pt-sofia-barbosa",
+            "text": "Sofia Barbosa",
+            "hint": "Vlogs e conteúdos de lifestyle"
+          }
+        ]
+      }
+    ],
+    "br": [
+      {
+        "id": "actors-br",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Fernanda Montenegro",
+            "hint": "Conhecido/a por: Central Station",
+            "id": "actors-br-fernanda-montenegro"
+          },
+          {
+            "text": "Wagner Moura",
+            "hint": "Conhecido/a por: Narcos",
+            "id": "actors-br-wagner-moura"
+          },
+          {
+            "text": "Selton Mello",
+            "hint": "Conhecido/a por: The Clown",
+            "id": "actors-br-selton-mello"
+          },
+          {
+            "text": "Taís Araújo",
+            "hint": "Televisão brasileira",
+            "id": "actors-br-tais-araujo"
+          },
+          {
+            "text": "Rodrigo Santoro",
+            "hint": "Conhecido/a por: 300",
+            "id": "actors-br-rodrigo-santoro"
+          },
+          {
+            "text": "Alice Braga",
+            "hint": "Conhecido/a por: City of God",
+            "id": "actors-br-alice-braga"
+          },
+          {
+            "text": "Lázaro Ramos",
+            "hint": "Conhecido/a por: Madame Satã",
+            "id": "actors-br-lazaro-ramos"
+          },
+          {
+            "text": "Sônia Braga",
+            "hint": "Conhecido/a por: Kiss of the Spider Woman",
+            "id": "actors-br-sonia-braga"
+          },
+          {
+            "text": "Regina Casé",
+            "hint": "Conhecido/a por: The Second Mother",
+            "id": "actors-br-regina-case"
+          },
+          {
+            "text": "Juliana Paes",
+            "hint": "Telenovelas brasileiras",
+            "id": "actors-br-juliana-paes"
+          },
+          {
+            "text": "Cauã Reymond",
+            "hint": "Conhecido/a por: Avenida Brasil",
+            "id": "actors-br-caua-reymond"
+          },
+          {
+            "text": "Paulo Gustavo",
+            "hint": "Conhecido/a por: My Mom Is a Character",
+            "id": "actors-br-paulo-gustavo"
+          },
+          {
+            "id": "actors-br-fernanda-torres",
+            "text": "Fernanda Torres",
+            "hint": "O filme «Ainda Estou Aqui»"
+          },
+          {
+            "id": "actors-br-tony-ramos",
+            "text": "Tony Ramos",
+            "hint": "A novela «Avenida Brasil»"
+          },
+          {
+            "id": "actors-br-gloria-pires",
+            "text": "Glória Pires",
+            "hint": "Os filmes «Se Eu Fosse Você»"
+          },
+          {
+            "id": "actors-br-antonio-fagundes",
+            "text": "Antônio Fagundes",
+            "hint": "A novela «O Rei do Gado»"
+          },
+          {
+            "id": "actors-br-marieta-severo",
+            "text": "Marieta Severo",
+            "hint": "A série «A Grande Família»"
+          },
+          {
+            "id": "actors-br-lilia-cabral",
+            "text": "Lilia Cabral",
+            "hint": "A novela «Império»"
+          },
+          {
+            "id": "actors-br-debora-falabella",
+            "text": "Débora Falabella",
+            "hint": "Nina na novela «Avenida Brasil»"
+          },
+          {
+            "id": "actors-br-murilo-benicio",
+            "text": "Murilo Benício",
+            "hint": "Tufão na novela «Avenida Brasil»"
+          },
+          {
+            "id": "actors-br-claudia-raia",
+            "text": "Cláudia Raia",
+            "hint": "A novela «Roque Santeiro»"
+          },
+          {
+            "id": "actors-br-bruna-marquezine",
+            "text": "Bruna Marquezine",
+            "hint": "O filme «Besouro Azul»"
+          },
+          {
+            "id": "actors-br-camila-pitanga",
+            "text": "Camila Pitanga",
+            "hint": "A novela «Lado a Lado»"
+          },
+          {
+            "id": "actors-br-lima-duarte",
+            "text": "Lima Duarte",
+            "hint": "A novela «O Bem-Amado»"
+          },
+          {
+            "id": "actors-br-jose-wilker",
+            "text": "José Wilker",
+            "hint": "O filme «Dona Flor e Seus Dois Maridos»"
+          }
+        ]
+      },
+      {
+        "id": "influencers-br",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Whindersson Nunes",
+            "hint": "Comédia no YouTube",
+            "id": "influencers-br-whindersson-nunes"
+          },
+          {
+            "text": "Felipe Neto",
+            "hint": "Criador/a do YouTube",
+            "id": "influencers-br-felipe-neto"
+          },
+          {
+            "text": "Virginia Fonseca",
+            "hint": "Vídeos de estilo de vida",
+            "id": "influencers-br-virginia-fonseca"
+          },
+          {
+            "text": "Carlinhos Maia",
+            "hint": "Comédia no Instagram",
+            "id": "influencers-br-carlinhos-maia"
+          },
+          {
+            "text": "Bianca Andrade",
+            "hint": "Conhecido/a por: Boca Rosa beauty",
+            "id": "influencers-br-bianca-andrade"
+          },
+          {
+            "text": "Juliette Freire",
+            "hint": "Conhecido/a por: Big Brother Brasil",
+            "id": "influencers-br-juliette-freire"
+          },
+          {
+            "text": "Camila Loures",
+            "hint": "Desafios no YouTube",
+            "id": "influencers-br-camila-loures"
+          },
+          {
+            "text": "Viih Tube",
+            "hint": "YouTube e reality TV",
+            "id": "influencers-br-viih-tube"
+          },
+          {
+            "text": "Kéfera Buchmann",
+            "hint": "Conhecido/a por: 5inco Minutos",
+            "id": "influencers-br-kefera-buchmann"
+          },
+          {
+            "text": "Lucas Rangel",
+            "hint": "Vídeos de comédia",
+            "id": "influencers-br-lucas-rangel"
+          },
+          {
+            "text": "Casimiro Miguel",
+            "hint": "Streams de desporto",
+            "id": "influencers-br-casimiro-miguel"
+          },
+          {
+            "text": "Mari Maria",
+            "hint": "Tutoriais de maquiagem",
+            "id": "influencers-br-mari-maria"
+          },
+          {
+            "id": "influencers-br-luccas-neto",
+            "text": "Luccas Neto",
+            "hint": "Vídeos infantis no YouTube"
+          },
+          {
+            "id": "influencers-br-enaldinho",
+            "text": "Enaldinho",
+            "hint": "Desafios e vídeos de entretenimento"
+          },
+          {
+            "id": "influencers-br-felipe-castanhari",
+            "text": "Felipe Castanhari",
+            "hint": "Vídeos educativos no YouTube"
+          },
+          {
+            "id": "influencers-br-julio-cocielo",
+            "text": "Júlio Cocielo",
+            "hint": "Vídeos de humor online"
+          },
+          {
+            "id": "influencers-br-gessica-kayane",
+            "text": "Gessica Kayane",
+            "hint": "Comédia e eventos como Gkay"
+          },
+          {
+            "id": "influencers-br-camila-coelho",
+            "text": "Camila Coelho",
+            "hint": "Moda e beleza"
+          },
+          {
+            "id": "influencers-br-thaynara-og",
+            "text": "Thaynara OG",
+            "hint": "Humor e vídeos nas redes"
+          },
+          {
+            "id": "influencers-br-gabriela-pugliesi",
+            "text": "Gabriela Pugliesi",
+            "hint": "Fitness e bem-estar"
+          },
+          {
+            "id": "influencers-br-lorrane-silva",
+            "text": "Lorrane Silva",
+            "hint": "Humor online como Pequena Lo"
+          },
+          {
+            "id": "influencers-br-nathalia-arcuri",
+            "text": "Nathalia Arcuri",
+            "hint": "Educação financeira no Me Poupe!"
+          },
+          {
+            "id": "influencers-br-renato-garcia",
+            "text": "Renato Garcia",
+            "hint": "Vídeos de motos e aventuras"
+          },
+          {
+            "id": "influencers-br-lucas-olioti",
+            "text": "Lucas Olioti",
+            "hint": "Vídeos de jogos como T3ddy"
+          },
+          {
+            "id": "influencers-br-pyong-lee",
+            "text": "Pyong Lee",
+            "hint": "Mágica e vídeos de entretenimento"
+          }
+        ]
+      }
+    ],
+    "gb": [
+      {
+        "id": "actors-gb",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Judi Dench",
+            "hint": "Known for: M in James Bond",
+            "id": "actors-gb-judi-dench"
+          },
+          {
+            "text": "Idris Elba",
+            "hint": "Known for: Luther",
+            "id": "actors-gb-idris-elba"
+          },
+          {
+            "text": "Emma Thompson",
+            "hint": "Known for: Nanny McPhee",
+            "id": "actors-gb-emma-thompson"
+          },
+          {
+            "text": "Daniel Day-Lewis",
+            "hint": "Known for: Lincoln",
+            "id": "actors-gb-daniel-day-lewis"
+          },
+          {
+            "text": "Olivia Colman",
+            "hint": "Known for: The Crown",
+            "id": "actors-gb-olivia-colman"
+          },
+          {
+            "text": "Anthony Hopkins",
+            "hint": "Known for: Hannibal Lecter",
+            "id": "actors-gb-anthony-hopkins"
+          },
+          {
+            "text": "Helen Mirren",
+            "hint": "Known for: The Queen",
+            "id": "actors-gb-helen-mirren"
+          },
+          {
+            "text": "Daniel Radcliffe",
+            "hint": "Known for: Harry Potter",
+            "id": "actors-gb-daniel-radcliffe"
+          },
+          {
+            "text": "Kate Winslet",
+            "hint": "Known for: Titanic",
+            "id": "actors-gb-kate-winslet"
+          },
+          {
+            "text": "Tom Hardy",
+            "hint": "Known for: Peaky Blinders",
+            "id": "actors-gb-tom-hardy"
+          },
+          {
+            "text": "Benedict Cumberbatch",
+            "hint": "Known for: Sherlock",
+            "id": "actors-gb-benedict-cumberbatch"
+          },
+          {
+            "text": "Florence Pugh",
+            "hint": "Known for: Midsommar",
+            "id": "actors-gb-florence-pugh"
+          },
+          {
+            "id": "actors-gb-maggie-smith",
+            "text": "Maggie Smith",
+            "hint": "Downton Abbey"
+          },
+          {
+            "id": "actors-gb-rowan-atkinson",
+            "text": "Rowan Atkinson",
+            "hint": "Mr Bean"
+          },
+          {
+            "id": "actors-gb-david-tennant",
+            "text": "David Tennant",
+            "hint": "Doctor Who"
+          },
+          {
+            "id": "actors-gb-ian-mckellen",
+            "text": "Ian McKellen",
+            "hint": "Gandalf in The Lord of the Rings"
+          },
+          {
+            "id": "actors-gb-ewan-mcgregor",
+            "text": "Ewan McGregor",
+            "hint": "Trainspotting"
+          },
+          {
+            "id": "actors-gb-hugh-grant",
+            "text": "Hugh Grant",
+            "hint": "Four Weddings and a Funeral"
+          },
+          {
+            "id": "actors-gb-colin-firth",
+            "text": "Colin Firth",
+            "hint": "The King's Speech"
+          },
+          {
+            "id": "actors-gb-keira-knightley",
+            "text": "Keira Knightley",
+            "hint": "Pride and Prejudice"
+          },
+          {
+            "id": "actors-gb-michael-caine",
+            "text": "Michael Caine",
+            "hint": "The Italian Job"
+          },
+          {
+            "id": "actors-gb-peter-otoole",
+            "text": "Peter O'Toole",
+            "hint": "Lawrence of Arabia"
+          },
+          {
+            "id": "actors-gb-kenneth-branagh",
+            "text": "Kenneth Branagh",
+            "hint": "Murder on the Orient Express"
+          },
+          {
+            "id": "actors-gb-tilda-swinton",
+            "text": "Tilda Swinton",
+            "hint": "We Need to Talk About Kevin"
+          },
+          {
+            "id": "actors-gb-gary-oldman",
+            "text": "Gary Oldman",
+            "hint": "Darkest Hour"
+          }
+        ]
+      },
+      {
+        "id": "influencers-gb",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "KSI",
+            "hint": "YouTube and boxing",
+            "id": "influencers-gb-ksi"
+          },
+          {
+            "text": "Zoella",
+            "hint": "Beauty vlogs",
+            "id": "influencers-gb-zoella"
+          },
+          {
+            "text": "Steven Bartlett",
+            "hint": "Known for: The Diary of a CEO",
+            "id": "influencers-gb-steven-bartlett"
+          },
+          {
+            "text": "Amelia Dimoldenberg",
+            "hint": "Known for: Chicken Shop Date",
+            "id": "influencers-gb-amelia-dimoldenberg"
+          },
+          {
+            "text": "Joe Wicks",
+            "hint": "Known for: The Body Coach",
+            "id": "influencers-gb-joe-wicks"
+          },
+          {
+            "text": "Sidemen",
+            "hint": "Known for: YouTube group",
+            "id": "influencers-gb-sidemen"
+          },
+          {
+            "text": "Nella Rose",
+            "hint": "YouTube and reality TV",
+            "id": "influencers-gb-nella-rose"
+          },
+          {
+            "text": "Chunkz",
+            "hint": "Comedy videos",
+            "id": "influencers-gb-chunkz"
+          },
+          {
+            "text": "Grace Beverley",
+            "hint": "Fitness and business",
+            "id": "influencers-gb-grace-beverley"
+          },
+          {
+            "text": "Molly-Mae Hague",
+            "hint": "Known for: Love Island",
+            "id": "influencers-gb-molly-mae-hague"
+          },
+          {
+            "text": "Patricia Bright",
+            "hint": "Fashion and finance",
+            "id": "influencers-gb-patricia-bright"
+          },
+          {
+            "text": "Alfie Deyes",
+            "hint": "Known for: PointlessBlog",
+            "id": "influencers-gb-alfie-deyes"
+          },
+          {
+            "id": "influencers-gb-daniel-middleton",
+            "text": "DanTDM",
+            "hint": "Gaming videos by Daniel Middleton"
+          },
+          {
+            "id": "influencers-gb-tom-scott",
+            "text": "Tom Scott",
+            "hint": "Educational videos about unusual topics"
+          },
+          {
+            "id": "influencers-gb-joe-sugg",
+            "text": "Joe Sugg",
+            "hint": "YouTube vlogs and entertainment"
+          },
+          {
+            "id": "influencers-gb-tanya-burr",
+            "text": "Tanya Burr",
+            "hint": "Beauty videos and lifestyle"
+          },
+          {
+            "id": "influencers-gb-daz-black",
+            "text": "Daz Black",
+            "hint": "Comedy and gaming videos"
+          },
+          {
+            "id": "influencers-gb-simon-minter",
+            "text": "Miniminter",
+            "hint": "Football and gaming videos"
+          },
+          {
+            "id": "influencers-gb-vikram-barn",
+            "text": "Vikkstar123",
+            "hint": "Gaming videos and livestreams"
+          },
+          {
+            "id": "influencers-gb-thomas-simons",
+            "text": "TommyInnit",
+            "hint": "Minecraft videos and streams"
+          },
+          {
+            "id": "influencers-gb-grace-keeling",
+            "text": "GK Barry",
+            "hint": "The podcast Saving Grace"
+          },
+          {
+            "id": "influencers-gb-madeline-argy",
+            "text": "Madeline Argy",
+            "hint": "Storytime videos and podcasts"
+          },
+          {
+            "id": "influencers-gb-saffron-barker",
+            "text": "Saffron Barker",
+            "hint": "Lifestyle videos on YouTube"
+          },
+          {
+            "id": "influencers-gb-louise-pentland",
+            "text": "Louise Pentland",
+            "hint": "Parenting and lifestyle vlogs"
+          },
+          {
+            "id": "influencers-gb-hannah-witton",
+            "text": "Hannah Witton",
+            "hint": "Videos about relationships and wellbeing"
+          }
+        ]
+      }
+    ],
+    "us": [
+      {
+        "id": "actors-us",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "Meryl Streep",
+            "hint": "Known for: The Devil Wears Prada",
+            "id": "actors-us-meryl-streep"
+          },
+          {
+            "text": "Denzel Washington",
+            "hint": "Known for: Training Day",
+            "id": "actors-us-denzel-washington"
+          },
+          {
+            "text": "Tom Hanks",
+            "hint": "Known for: Forrest Gump",
+            "id": "actors-us-tom-hanks"
+          },
+          {
+            "text": "Viola Davis",
+            "hint": "Known for: How to Get Away with Murder",
+            "id": "actors-us-viola-davis"
+          },
+          {
+            "text": "Leonardo DiCaprio",
+            "hint": "Known for: Titanic",
+            "id": "actors-us-leonardo-dicaprio"
+          },
+          {
+            "text": "Jennifer Lawrence",
+            "hint": "Known for: The Hunger Games",
+            "id": "actors-us-jennifer-lawrence"
+          },
+          {
+            "text": "Morgan Freeman",
+            "hint": "Known for: The Shawshank Redemption",
+            "id": "actors-us-morgan-freeman"
+          },
+          {
+            "text": "Julia Roberts",
+            "hint": "Known for: Pretty Woman",
+            "id": "actors-us-julia-roberts"
+          },
+          {
+            "text": "Samuel L. Jackson",
+            "hint": "Known for: Pulp Fiction",
+            "id": "actors-us-samuel-l-jackson"
+          },
+          {
+            "text": "Zendaya",
+            "hint": "Known for: Euphoria",
+            "id": "actors-us-zendaya"
+          },
+          {
+            "text": "Robert De Niro",
+            "hint": "Known for: Taxi Driver",
+            "id": "actors-us-robert-de-niro"
+          },
+          {
+            "text": "Scarlett Johansson",
+            "hint": "Known for: Black Widow",
+            "id": "actors-us-scarlett-johansson"
+          },
+          {
+            "id": "actors-us-al-pacino",
+            "text": "Al Pacino",
+            "hint": "The Godfather"
+          },
+          {
+            "id": "actors-us-dwayne-johnson",
+            "text": "Dwayne Johnson",
+            "hint": "Jumanji"
+          },
+          {
+            "id": "actors-us-brad-pitt",
+            "text": "Brad Pitt",
+            "hint": "Fight Club"
+          },
+          {
+            "id": "actors-us-harrison-ford",
+            "text": "Harrison Ford",
+            "hint": "Indiana Jones"
+          },
+          {
+            "id": "actors-us-jamie-foxx",
+            "text": "Jamie Foxx",
+            "hint": "Ray"
+          },
+          {
+            "id": "actors-us-robin-williams",
+            "text": "Robin Williams",
+            "hint": "Good Will Hunting"
+          },
+          {
+            "id": "actors-us-matt-damon",
+            "text": "Matt Damon",
+            "hint": "The Bourne Identity"
+          },
+          {
+            "id": "actors-us-tom-cruise",
+            "text": "Tom Cruise",
+            "hint": "Mission: Impossible"
+          },
+          {
+            "id": "actors-us-kurt-russell",
+            "text": "Kurt Russell",
+            "hint": "Escape from New York"
+          },
+          {
+            "id": "actors-us-sigourney-weaver",
+            "text": "Sigourney Weaver",
+            "hint": "Alien"
+          },
+          {
+            "id": "actors-us-gregory-peck",
+            "text": "Gregory Peck",
+            "hint": "To Kill a Mockingbird"
+          },
+          {
+            "id": "actors-us-bette-davis",
+            "text": "Bette Davis",
+            "hint": "All About Eve"
+          },
+          {
+            "id": "actors-us-kirk-douglas",
+            "text": "Kirk Douglas",
+            "hint": "Spartacus"
+          }
+        ]
+      },
+      {
+        "id": "influencers-us",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "MrBeast",
+            "hint": "YouTube challenges",
+            "id": "influencers-us-mrbeast"
+          },
+          {
+            "text": "Charli D’Amelio",
+            "hint": "TikTok dances",
+            "id": "influencers-us-charli-damelio"
+          },
+          {
+            "text": "Addison Rae",
+            "hint": "TikTok creator",
+            "id": "influencers-us-addison-rae"
+          },
+          {
+            "text": "Marques Brownlee",
+            "hint": "Technology reviews",
+            "id": "influencers-us-marques-brownlee"
+          },
+          {
+            "text": "Emma Chamberlain",
+            "hint": "YouTube vlogs",
+            "id": "influencers-us-emma-chamberlain"
+          },
+          {
+            "text": "Logan Paul",
+            "hint": "Known for: Prime Hydration",
+            "id": "influencers-us-logan-paul"
+          },
+          {
+            "text": "Jake Paul",
+            "hint": "Professional boxing",
+            "id": "influencers-us-jake-paul"
+          },
+          {
+            "text": "Kai Cenat",
+            "hint": "Twitch streams",
+            "id": "influencers-us-kai-cenat"
+          },
+          {
+            "text": "Kim Kardashian",
+            "hint": "Reality TV and beauty",
+            "id": "influencers-us-kim-kardashian"
+          },
+          {
+            "text": "IShowSpeed",
+            "hint": "Gaming streams",
+            "id": "influencers-us-ishowspeed"
+          },
+          {
+            "text": "Kylie Jenner",
+            "hint": "Beauty business",
+            "id": "influencers-us-kylie-jenner"
+          },
+          {
+            "text": "Mark Rober",
+            "hint": "Science videos",
+            "id": "influencers-us-mark-rober"
+          },
+          {
+            "id": "influencers-us-liza-koshy",
+            "text": "Liza Koshy",
+            "hint": "Comedy sketches on YouTube"
+          },
+          {
+            "id": "influencers-us-jenna-marbles",
+            "text": "Jenna Marbles",
+            "hint": "Comedy videos on YouTube"
+          },
+          {
+            "id": "influencers-us-james-charles",
+            "text": "James Charles",
+            "hint": "Makeup videos and tutorials"
+          },
+          {
+            "id": "influencers-us-tana-mongeau",
+            "text": "Tana Mongeau",
+            "hint": "Storytime videos and podcasts"
+          },
+          {
+            "id": "influencers-us-ryan-trahan",
+            "text": "Ryan Trahan",
+            "hint": "Challenges and travel videos"
+          },
+          {
+            "id": "influencers-us-casey-neistat",
+            "text": "Casey Neistat",
+            "hint": "Filmmaking and daily vlogs"
+          },
+          {
+            "id": "influencers-us-michelle-phan",
+            "text": "Michelle Phan",
+            "hint": "Beauty and makeup tutorials"
+          },
+          {
+            "id": "influencers-us-tyler-blevins",
+            "text": "Ninja",
+            "hint": "Gaming livestreams by Tyler Blevins"
+          },
+          {
+            "id": "influencers-us-rhett-mclaughlin",
+            "text": "Rhett McLaughlin",
+            "hint": "Good Mythical Morning"
+          },
+          {
+            "id": "influencers-us-rachell-hofstetter",
+            "text": "Valkyrae",
+            "hint": "Gaming livestreams by Rachell Hofstetter"
+          },
+          {
+            "id": "influencers-us-trisha-paytas",
+            "text": "Trisha Paytas",
+            "hint": "Storytime and entertainment videos"
+          },
+          {
+            "id": "influencers-us-jeffree-star",
+            "text": "Jeffree Star",
+            "hint": "Beauty videos and makeup"
+          },
+          {
+            "id": "influencers-us-mark-fischbach",
+            "text": "Markiplier",
+            "hint": "Gaming videos and livestreams"
+          }
+        ]
+      }
+    ],
+    "eg": [
+      {
+        "id": "actors-eg",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "عادل إمام",
+            "hint": "اشتهر/اشتهرت بـ: The Yacoubian Building",
+            "id": "actors-eg-adel-imam"
+          },
+          {
+            "text": "يسرا",
+            "hint": "السينما المصرية",
+            "id": "actors-eg-yousra"
+          },
+          {
+            "text": "أحمد زكي",
+            "hint": "اشتهر/اشتهرت بـ: Nasser 56",
+            "id": "actors-eg-ahmed-zaki"
+          },
+          {
+            "text": "منى زكي",
+            "hint": "اشتهر/اشتهرت بـ: Taymour and Shafika",
+            "id": "actors-eg-mona-zaki"
+          },
+          {
+            "text": "كريم عبد العزيز",
+            "hint": "اشتهر/اشتهرت بـ: The Blue Elephant",
+            "id": "actors-eg-karim-abdel-aziz"
+          },
+          {
+            "text": "أحمد حلمي",
+            "hint": "اشتهر/اشتهرت بـ: Asal Eswed",
+            "id": "actors-eg-ahmed-helmy"
+          },
+          {
+            "text": "سعاد حسني",
+            "hint": "اشتهر/اشتهرت بـ: The Flirtation of Girls",
+            "id": "actors-eg-soad-hosny"
+          },
+          {
+            "text": "محمود عبد العزيز",
+            "hint": "اشتهر/اشتهرت بـ: Raafat Al-Haggan",
+            "id": "actors-eg-mahmoud-abdel-aziz"
+          },
+          {
+            "text": "نور الشريف",
+            "hint": "اشتهر/اشتهرت بـ: The Family",
+            "id": "actors-eg-nour-el-sherif"
+          },
+          {
+            "text": "منة شلبي",
+            "hint": "اشتهر/اشتهرت بـ: The Originals",
+            "id": "actors-eg-menna-shalaby"
+          },
+          {
+            "text": "آسر ياسين",
+            "hint": "اشتهر/اشتهرت بـ: The Blue Elephant",
+            "id": "actors-eg-asser-yassin"
+          },
+          {
+            "text": "محمد هنيدي",
+            "hint": "اشتهر/اشتهرت بـ: Saidi at the American University",
+            "id": "actors-eg-mohamed-henedy"
+          },
+          {
+            "id": "actors-eg-faten-hamama",
+            "text": "فاتن حمامة",
+            "hint": "فيلم «دعاء الكروان»"
+          },
+          {
+            "id": "actors-eg-shadia",
+            "text": "شادية",
+            "hint": "فيلم «شيء من الخوف»"
+          },
+          {
+            "id": "actors-eg-mahmoud-yassin",
+            "text": "محمود ياسين",
+            "hint": "فيلم «الخيط الرفيع»"
+          },
+          {
+            "id": "actors-eg-hussein-fahmy",
+            "text": "حسين فهمي",
+            "hint": "فيلم «خلي بالك من زوزو»"
+          },
+          {
+            "id": "actors-eg-samir-ghanem",
+            "text": "سمير غانم",
+            "hint": "مسرحية «المتزوجون»"
+          },
+          {
+            "id": "actors-eg-farid-shawqi",
+            "text": "فريد شوقي",
+            "hint": "فيلم «جعلوني مجرماً»"
+          },
+          {
+            "id": "actors-eg-salah-zulfikar",
+            "text": "صلاح ذو الفقار",
+            "hint": "فيلم «رد قلبي»"
+          },
+          {
+            "id": "actors-eg-ahmed-el-sakka",
+            "text": "أحمد السقا",
+            "hint": "فيلم «الجزيرة»"
+          },
+          {
+            "id": "actors-eg-ghada-abdel-razek",
+            "text": "غادة عبد الرازق",
+            "hint": "مسلسل «مع سبق الإصرار»"
+          },
+          {
+            "id": "actors-eg-rania-youssef",
+            "text": "رانيا يوسف",
+            "hint": "مسلسل «عائلة الحاج متولي»"
+          },
+          {
+            "id": "actors-eg-sami-el-adl",
+            "text": "سامي العدل",
+            "hint": "فيلم «الرصاصة لا تزال في جيبي»"
+          },
+          {
+            "id": "actors-eg-sanaa-gamil",
+            "text": "سناء جميل",
+            "hint": "فيلم «بداية ونهاية»"
+          },
+          {
+            "id": "actors-eg-hassan-hosny",
+            "text": "حسن حسني",
+            "hint": "فيلم «الكيت كات»"
+          }
+        ]
+      },
+      {
+        "id": "influencers-eg",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "أحمد الغندور",
+            "hint": "اشتهر/اشتهرت بـ: El Da7ee7 science videos",
+            "id": "influencers-eg-ahmed-el-ghandour"
+          },
+          {
+            "text": "شادي سرور",
+            "hint": "كوميديا على يوتيوب",
+            "id": "influencers-eg-shady-srour"
+          },
+          {
+            "text": "دينا داش",
+            "hint": "محتوى الأزياء",
+            "id": "influencers-eg-dina-dash"
+          },
+          {
+            "text": "باسم يوسف",
+            "hint": "سخرية سياسية",
+            "id": "influencers-eg-bassem-youssef"
+          },
+          {
+            "text": "هدير عبد الرازق",
+            "hint": "فيديوهات تيك توك",
+            "id": "influencers-eg-hadeer-abdel-razek"
+          },
+          {
+            "text": "محمد هنيدي",
+            "hint": "كوميديا وسائل التواصل",
+            "id": "influencers-eg-mohamed-henedy"
+          },
+          {
+            "text": "سارة السيد",
+            "hint": "محتوى أسلوب الحياة",
+            "id": "influencers-eg-sarah-el-sayed"
+          },
+          {
+            "text": "أحمد حسن",
+            "hint": "مدونات فيديو على يوتيوب",
+            "id": "influencers-eg-ahmed-hassan"
+          },
+          {
+            "text": "مودي أمين",
+            "hint": "كوميديا عبر الإنترنت",
+            "id": "influencers-eg-mody-amin"
+          },
+          {
+            "text": "تامر عاشور",
+            "hint": "الموسيقى ووسائل التواصل",
+            "id": "influencers-eg-tamer-ashour"
+          },
+          {
+            "text": "سلمى أبو ضيف",
+            "hint": "الأزياء وأسلوب الحياة",
+            "id": "influencers-eg-salma-abu-deif"
+          },
+          {
+            "text": "يارا عزيز",
+            "hint": "محتوى الجمال",
+            "id": "influencers-eg-yara-aziz"
+          },
+          {
+            "id": "influencers-eg-youssef-hussein",
+            "text": "يوسف حسين",
+            "hint": "برنامج «جو شو» على يوتيوب"
+          },
+          {
+            "id": "influencers-eg-haggagovic",
+            "text": "حجاجوفيتش",
+            "hint": "رحلات ومدونات فيديو حول العالم"
+          },
+          {
+            "id": "influencers-eg-ahmed-abu-zeid",
+            "text": "أحمد أبو زيد",
+            "hint": "دروس تعليمية على يوتيوب"
+          },
+          {
+            "id": "influencers-eg-mostafa-hosny",
+            "text": "مصطفى حسني",
+            "hint": "برامج دينية ومحتوى للتنمية الذاتية"
+          },
+          {
+            "id": "influencers-eg-sarah-khalifa",
+            "text": "سارة خليفة",
+            "hint": "فيديوهات على يوتيوب"
+          },
+          {
+            "id": "influencers-eg-yasmine-el-mehairy",
+            "text": "ياسمين الميهيري",
+            "hint": "محتوى رقمي عن الأمومة والأسرة"
+          },
+          {
+            "id": "influencers-eg-amelia-shanab",
+            "text": "أميرة شنب",
+            "hint": "وصفات وبرامج طبخ"
+          },
+          {
+            "id": "influencers-eg-nermin-hanno",
+            "text": "نرمين هنو",
+            "hint": "وصفات ومحتوى عن الطعام"
+          },
+          {
+            "id": "influencers-eg-ali-ghazlan",
+            "text": "علي غزلان",
+            "hint": "مقاطع اجتماعية على الإنترنت"
+          },
+          {
+            "id": "influencers-eg-marwan-serry",
+            "text": "مروان سري",
+            "hint": "محتوى رياضي وترفيهي"
+          },
+          {
+            "id": "influencers-eg-mona-el-shazly",
+            "text": "منى الشاذلي",
+            "hint": "حوارات تلفزيونية ومقابلات"
+          },
+          {
+            "id": "influencers-eg-amr-adib",
+            "text": "عمرو أديب",
+            "hint": "برنامج حواري وتعليقات إعلامية"
+          },
+          {
+            "id": "influencers-eg-hiba-abu-al-khair",
+            "text": "هبة أبو الخير",
+            "hint": "محتوى الجمال والعناية"
+          }
+        ]
+      }
+    ],
+    "sa": [
+      {
+        "id": "actors-sa",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "ناصر القصبي",
+            "hint": "اشتهر/اشتهرت بـ: Tash ma Tash",
+            "id": "actors-sa-nasser-al-qasabi"
+          },
+          {
+            "text": "عبدالله السدحان",
+            "hint": "اشتهر/اشتهرت بـ: Tash ma Tash",
+            "id": "actors-sa-abdullah-al-sadhan"
+          },
+          {
+            "text": "إبراهيم الحجاج",
+            "hint": "اشتهر/اشتهرت بـ: Al Khallat",
+            "id": "actors-sa-ibrahim-al-hajjaj"
+          },
+          {
+            "text": "فايز المالكي",
+            "hint": "كوميديا سعودية",
+            "id": "actors-sa-fayez-al-malki"
+          },
+          {
+            "text": "ريم عبدالله",
+            "hint": "دراما سعودية",
+            "id": "actors-sa-reem-abdullah"
+          },
+          {
+            "text": "خالد صقر",
+            "hint": "اشتهر/اشتهرت بـ: Al-Asouf",
+            "id": "actors-sa-khalid-saqer"
+          },
+          {
+            "text": "إلهام علي",
+            "hint": "اشتهر/اشتهرت بـ: Al-Mirath",
+            "id": "actors-sa-elham-ali"
+          },
+          {
+            "text": "يعقوب الفرحان",
+            "hint": "اشتهر/اشتهرت بـ: Rashash",
+            "id": "actors-sa-yaqoub-al-farhan"
+          },
+          {
+            "text": "راشد الشمراني",
+            "hint": "اشتهر/اشتهرت بـ: Tash ma Tash",
+            "id": "actors-sa-rashed-al-shamrani"
+          },
+          {
+            "text": "عهد كامل",
+            "hint": "اشتهر/اشتهرت بـ: Wadjda",
+            "id": "actors-sa-ahd-kamel"
+          },
+          {
+            "text": "محمد القس",
+            "hint": "اشتهر/اشتهرت بـ: The Perfect Candidate",
+            "id": "actors-sa-mohammed-al-qass"
+          },
+          {
+            "text": "حسن البلام",
+            "hint": "كوميديا خليجية",
+            "id": "actors-sa-hassan-al-balam"
+          },
+          {
+            "id": "actors-sa-abdulmohsen-alnemr",
+            "text": "عبد المحسن النمر",
+            "hint": "مسلسل «العاصوف»"
+          },
+          {
+            "id": "actors-sa-bakr-al-shaddi",
+            "text": "بكر الشدي",
+            "hint": "الدراما السعودية الكلاسيكية"
+          },
+          {
+            "id": "actors-sa-yousef-al-jarrah",
+            "text": "يوسف الجراح",
+            "hint": "مسلسل «طاش ما طاش»"
+          },
+          {
+            "id": "actors-sa-khaled-al-faraj",
+            "text": "خالد الفراج",
+            "hint": "كوميديا تلفزيونية سعودية"
+          },
+          {
+            "id": "actors-sa-mohammed-al-tuwaiyan",
+            "text": "محمد الطويان",
+            "hint": "من رواد الدراما السعودية"
+          },
+          {
+            "id": "actors-sa-fayez-bin-jreis",
+            "text": "فايز بن جريس",
+            "hint": "مسلسل «رشاش»"
+          },
+          {
+            "id": "actors-sa-mohannad-al-hamdi",
+            "text": "مهند الحمدي",
+            "hint": "مسلسل «عروس بيروت»"
+          },
+          {
+            "id": "actors-sa-majed-motreb-fawaz",
+            "text": "ماجد مطرب فواز",
+            "hint": "مسلسل «دمعة عمر»"
+          },
+          {
+            "id": "actors-sa-nayef-al-dhafiri",
+            "text": "نايف الظفيري",
+            "hint": "دور فهد في مسلسل «رشاش»"
+          },
+          {
+            "id": "actors-sa-hakim-jumaa",
+            "text": "حكيم جمعة",
+            "hint": "فيلم «شمس المعارف»"
+          },
+          {
+            "id": "actors-sa-mohammed-al-dokhei",
+            "text": "محمد الدوخي",
+            "hint": "فيلم «مندوب الليل»"
+          },
+          {
+            "id": "actors-sa-abdulaziz-al-sukairin",
+            "text": "عبد العزيز السكيرين",
+            "hint": "محمد في مسلسل «العاصوف»"
+          },
+          {
+            "id": "actors-sa-omar-al-jasser",
+            "text": "عمر الجاسر",
+            "hint": "المسرح السعودي"
+          }
+        ]
+      },
+      {
+        "id": "influencers-sa",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "text": "يارا النملة",
+            "hint": "الجمال والأزياء",
+            "id": "influencers-sa-yara-alnamlah"
+          },
+          {
+            "text": "عبدالرحمن المطيري",
+            "hint": "فيديوهات على وسائل التواصل",
+            "id": "influencers-sa-abdulrahman-al-mutairi"
+          },
+          {
+            "text": "هتون قاضي",
+            "hint": "اشتهر/اشتهرت بـ: Noon Al-Niswa",
+            "id": "influencers-sa-hatoon-kadi"
+          },
+          {
+            "text": "بندريتا إكس",
+            "hint": "بثوث الألعاب",
+            "id": "influencers-sa-banderitax"
+          },
+          {
+            "text": "أحمد الشقيري",
+            "hint": "اشتهر/اشتهرت بـ: Khawater",
+            "id": "influencers-sa-ahmed-al-shugairi"
+          },
+          {
+            "text": "راكان الحربي",
+            "hint": "فيديوهات كوميدية",
+            "id": "influencers-sa-rakan-al-harbi"
+          },
+          {
+            "text": "مشعل تامر",
+            "hint": "الموسيقى ووسائل التواصل",
+            "id": "influencers-sa-mishaal-tamer"
+          },
+          {
+            "text": "غيث مروان",
+            "hint": "مدونات فيديو على يوتيوب",
+            "id": "influencers-sa-ghaith-marwan"
+          },
+          {
+            "text": "روان بن حسين",
+            "hint": "الجمال وأسلوب الحياة",
+            "id": "influencers-sa-rawan-bin-hussain"
+          },
+          {
+            "text": "دلال الدوب",
+            "hint": "الأزياء والجمال",
+            "id": "influencers-sa-dalal-al-doub"
+          },
+          {
+            "text": "يزيد الراجحي",
+            "hint": "محتوى رياضة المحركات",
+            "id": "influencers-sa-yazeed-al-rajhi"
+          },
+          {
+            "text": "عبدالعزيز الجاسر",
+            "hint": "فيديوهات عبر الإنترنت",
+            "id": "influencers-sa-abdulaziz-al-jasser"
+          },
+          {
+            "id": "influencers-sa-fahad-albutairi",
+            "text": "فهد البتيري",
+            "hint": "مقاطع كوميدية على الإنترنت"
+          },
+          {
+            "id": "influencers-sa-amy-roko",
+            "text": "إيمي روكو",
+            "hint": "مقاطع كوميدية على يوتيوب"
+          },
+          {
+            "id": "influencers-sa-loay-alshareef",
+            "text": "لؤي الشريف",
+            "hint": "مقاطع لغوية وثقافية"
+          },
+          {
+            "id": "influencers-sa-abdullah-alghafis",
+            "text": "عبد الله الغافسي",
+            "hint": "فيديوهات وبرامج على يوتيوب"
+          },
+          {
+            "id": "influencers-sa-faisal-al-saif",
+            "text": "فيصل السيف",
+            "hint": "مراجعات للأجهزة والتقنية"
+          },
+          {
+            "id": "influencers-sa-nahar-the-mask",
+            "text": "نهار ذا ماسك",
+            "hint": "مقاطع ترفيهية على يوتيوب"
+          },
+          {
+            "id": "influencers-sa-sara-al-wadaani",
+            "text": "سارة الودعاني",
+            "hint": "الجمال والمكياج"
+          },
+          {
+            "id": "influencers-sa-amal-al-ansari",
+            "text": "أمل الأنصاري",
+            "hint": "الجمال والأزياء"
+          },
+          {
+            "id": "influencers-sa-najla-abdulaziz",
+            "text": "نجلاء عبد العزيز",
+            "hint": "الأزياء والحياة اليومية"
+          },
+          {
+            "id": "influencers-sa-lojain-omran",
+            "text": "لجين عمران",
+            "hint": "الإعلام والمحتوى الاجتماعي"
+          },
+          {
+            "id": "influencers-sa-bader-al-zaidan",
+            "text": "بدر آل زيدان",
+            "hint": "برامج ترفيهية ومقابلات"
+          },
+          {
+            "id": "influencers-sa-ibrahim-al-khairallah",
+            "text": "إبراهيم الخير الله",
+            "hint": "كوميديا وبودكاست"
+          },
+          {
+            "id": "influencers-sa-muna-abusulayman",
+            "text": "منى أبو سليمان",
+            "hint": "الإعلام والمبادرات الاجتماعية"
+          }
+        ]
+      }
+    ],
+    "fr": [
+      {
+        "id": "actors-fr",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "actors-fr-omar-sy",
+            "text": "Omar Sy",
+            "hint": "Intouchables"
+          },
+          {
+            "id": "actors-fr-marion-cotillard",
+            "text": "Marion Cotillard",
+            "hint": "La Môme"
+          },
+          {
+            "id": "actors-fr-jean-dujardin",
+            "text": "Jean Dujardin",
+            "hint": "OSS 117"
+          },
+          {
+            "id": "actors-fr-audrey-tautou",
+            "text": "Audrey Tautou",
+            "hint": "Amélie Poulain"
+          },
+          {
+            "id": "actors-fr-vincent-cassel",
+            "text": "Vincent Cassel",
+            "hint": "La Haine"
+          },
+          {
+            "id": "actors-fr-lea-seydoux",
+            "text": "Léa Seydoux",
+            "hint": "La Vie d’Adèle"
+          },
+          {
+            "id": "actors-fr-juliette-binoche",
+            "text": "Juliette Binoche",
+            "hint": "Chocolat"
+          },
+          {
+            "id": "actors-fr-isabelle-huppert",
+            "text": "Isabelle Huppert",
+            "hint": "La Pianiste"
+          },
+          {
+            "id": "actors-fr-catherine-deneuve",
+            "text": "Catherine Deneuve",
+            "hint": "Les Parapluies de Cherbourg"
+          },
+          {
+            "id": "actors-fr-alain-delon",
+            "text": "Alain Delon",
+            "hint": "Le Samouraï"
+          },
+          {
+            "id": "actors-fr-jean-paul-belmondo",
+            "text": "Jean-Paul Belmondo",
+            "hint": "À bout de souffle"
+          },
+          {
+            "id": "actors-fr-louis-de-funes",
+            "text": "Louis de Funès",
+            "hint": "Le Gendarme de Saint-Tropez"
+          },
+          {
+            "id": "actors-fr-jean-reno",
+            "text": "Jean Reno",
+            "hint": "Léon"
+          },
+          {
+            "id": "actors-fr-christian-clavier",
+            "text": "Christian Clavier",
+            "hint": "Les Visiteurs"
+          },
+          {
+            "id": "actors-fr-dany-boon",
+            "text": "Dany Boon",
+            "hint": "Bienvenue chez les Ch’tis"
+          },
+          {
+            "id": "actors-fr-kad-merad",
+            "text": "Kad Merad",
+            "hint": "Bienvenue chez les Ch’tis"
+          },
+          {
+            "id": "actors-fr-francois-cluzet",
+            "text": "François Cluzet",
+            "hint": "Intouchables"
+          },
+          {
+            "id": "actors-fr-gilles-lellouche",
+            "text": "Gilles Lellouche",
+            "hint": "Le Grand Bain"
+          },
+          {
+            "id": "actors-fr-guillaume-canet",
+            "text": "Guillaume Canet",
+            "hint": "Les Petits Mouchoirs"
+          },
+          {
+            "id": "actors-fr-gerard-jugnot",
+            "text": "Gérard Jugnot",
+            "hint": "Les Choristes"
+          },
+          {
+            "id": "actors-fr-laurent-lafitte",
+            "text": "Laurent Lafitte",
+            "hint": "Comédie-Française"
+          },
+          {
+            "id": "actors-fr-sophie-marceau",
+            "text": "Sophie Marceau",
+            "hint": "La Boum"
+          },
+          {
+            "id": "actors-fr-mathieu-kassovitz",
+            "text": "Mathieu Kassovitz",
+            "hint": "Le Bureau des légendes"
+          },
+          {
+            "id": "actors-fr-jean-pierre-bacri",
+            "text": "Jean-Pierre Bacri",
+            "hint": "Le Goût des autres"
+          },
+          {
+            "id": "actors-fr-adele-exarchopoulos",
+            "text": "Adèle Exarchopoulos",
+            "hint": "La Vie d’Adèle"
+          }
+        ]
+      },
+      {
+        "id": "influencers-fr",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "influencers-fr-squeezie",
+            "text": "Squeezie",
+            "hint": "GP Explorer"
+          },
+          {
+            "id": "influencers-fr-cyprien",
+            "text": "Cyprien",
+            "hint": "Sketchs sur YouTube"
+          },
+          {
+            "id": "influencers-fr-natoo",
+            "text": "Natoo",
+            "hint": "Humour et vidéos"
+          },
+          {
+            "id": "influencers-fr-enjoyphoenix",
+            "text": "EnjoyPhoenix",
+            "hint": "Beauté et mode"
+          },
+          {
+            "id": "influencers-fr-lena-situations",
+            "text": "Léna Situations",
+            "hint": "Vlogs d’août"
+          },
+          {
+            "id": "influencers-fr-mcfly",
+            "text": "Mcfly",
+            "hint": "Duo avec Carlito"
+          },
+          {
+            "id": "influencers-fr-carlito",
+            "text": "Carlito",
+            "hint": "Duo avec Mcfly"
+          },
+          {
+            "id": "influencers-fr-tibo-inshape",
+            "text": "Tibo InShape",
+            "hint": "Musculation et défis"
+          },
+          {
+            "id": "influencers-fr-amixem",
+            "text": "Amixem",
+            "hint": "La RedBox"
+          },
+          {
+            "id": "influencers-fr-michou",
+            "text": "Michou",
+            "hint": "Jeux vidéo et divertissement"
+          },
+          {
+            "id": "influencers-fr-inoxtag",
+            "text": "Inoxtag",
+            "hint": "Ascension de l’Everest"
+          },
+          {
+            "id": "influencers-fr-seb",
+            "text": "Seb la Frite",
+            "hint": "Vidéos et musique"
+          },
+          {
+            "id": "influencers-fr-hugodecrypte",
+            "text": "HugoDécrypte",
+            "hint": "Actualité expliquée"
+          },
+          {
+            "id": "influencers-fr-mister-v",
+            "text": "Mister V",
+            "hint": "Humour et rap"
+          },
+          {
+            "id": "influencers-fr-mastu",
+            "text": "Mastu",
+            "hint": "Vidéos de divertissement"
+          },
+          {
+            "id": "influencers-fr-joyca",
+            "text": "Joyca",
+            "hint": "Musique et humour"
+          },
+          {
+            "id": "influencers-fr-domingo",
+            "text": "Domingo",
+            "hint": "Émissions en direct"
+          },
+          {
+            "id": "influencers-fr-maghla",
+            "text": "Maghla",
+            "hint": "Jeux vidéo en direct"
+          },
+          {
+            "id": "influencers-fr-gotaga",
+            "text": "Gotaga",
+            "hint": "Jeux vidéo compétitifs"
+          },
+          {
+            "id": "influencers-fr-zerator",
+            "text": "ZeratoR",
+            "hint": "Marathon caritatif Z Event"
+          },
+          {
+            "id": "influencers-fr-nota-bene",
+            "text": "Nota Bene",
+            "hint": "Vulgarisation historique"
+          },
+          {
+            "id": "influencers-fr-dr-nozman",
+            "text": "Dr Nozman",
+            "hint": "Expériences scientifiques"
+          },
+          {
+            "id": "influencers-fr-poisson-fecond",
+            "text": "Poisson Fécond",
+            "hint": "Vidéos de curiosités"
+          },
+          {
+            "id": "influencers-fr-e-penser",
+            "text": "e-penser",
+            "hint": "Vulgarisation scientifique"
+          },
+          {
+            "id": "influencers-fr-sardoche",
+            "text": "Sardoche",
+            "hint": "Jeux vidéo en direct"
+          }
+        ]
+      }
+    ],
+    "de": [
+      {
+        "id": "actors-de",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "actors-de-daniel-bruehl",
+            "text": "Daniel Brühl",
+            "hint": "Good Bye, Lenin!"
+          },
+          {
+            "id": "actors-de-diane-kruger",
+            "text": "Diane Kruger",
+            "hint": "Inglourious Basterds"
+          },
+          {
+            "id": "actors-de-til-schweiger",
+            "text": "Til Schweiger",
+            "hint": "Keinohrhasen"
+          },
+          {
+            "id": "actors-de-matthias-schweighoefer",
+            "text": "Matthias Schweighöfer",
+            "hint": "Der Nanny"
+          },
+          {
+            "id": "actors-de-elyas-mbarek",
+            "text": "Elyas M’Barek",
+            "hint": "Fack ju Göhte"
+          },
+          {
+            "id": "actors-de-karoline-herfurth",
+            "text": "Karoline Herfurth",
+            "hint": "Fack ju Göhte"
+          },
+          {
+            "id": "actors-de-florian-david-fitz",
+            "text": "Florian David Fitz",
+            "hint": "Vincent will meer"
+          },
+          {
+            "id": "actors-de-christoph-maria-herbst",
+            "text": "Christoph Maria Herbst",
+            "hint": "Stromberg"
+          },
+          {
+            "id": "actors-de-anja-kling",
+            "text": "Anja Kling",
+            "hint": "Das fliegende Klassenzimmer"
+          },
+          {
+            "id": "actors-de-heike-makatsch",
+            "text": "Heike Makatsch",
+            "hint": "Tatsächlich… Liebe"
+          },
+          {
+            "id": "actors-de-franka-potente",
+            "text": "Franka Potente",
+            "hint": "Lola rennt"
+          },
+          {
+            "id": "actors-de-ulrich-muehe",
+            "text": "Ulrich Mühe",
+            "hint": "Das Leben der Anderen"
+          },
+          {
+            "id": "actors-de-sebastian-koch",
+            "text": "Sebastian Koch",
+            "hint": "Das Leben der Anderen"
+          },
+          {
+            "id": "actors-de-martina-gedeck",
+            "text": "Martina Gedeck",
+            "hint": "Das Leben der Anderen"
+          },
+          {
+            "id": "actors-de-nina-hoss",
+            "text": "Nina Hoss",
+            "hint": "Barbara"
+          },
+          {
+            "id": "actors-de-sandra-hueller",
+            "text": "Sandra Hüller",
+            "hint": "Toni Erdmann"
+          },
+          {
+            "id": "actors-de-august-diehl",
+            "text": "August Diehl",
+            "hint": "Inglourious Basterds"
+          },
+          {
+            "id": "actors-de-tom-schilling",
+            "text": "Tom Schilling",
+            "hint": "Oh Boy"
+          },
+          {
+            "id": "actors-de-moritz-bleibtreu",
+            "text": "Moritz Bleibtreu",
+            "hint": "Lola rennt"
+          },
+          {
+            "id": "actors-de-juergen-vogel",
+            "text": "Jürgen Vogel",
+            "hint": "Die Welle"
+          },
+          {
+            "id": "actors-de-alexandra-maria-lara",
+            "text": "Alexandra Maria Lara",
+            "hint": "Der Untergang"
+          },
+          {
+            "id": "actors-de-christian-ulmen",
+            "text": "Christian Ulmen",
+            "hint": "Jerks."
+          },
+          {
+            "id": "actors-de-fahri-yardim",
+            "text": "Fahri Yardım",
+            "hint": "Jerks."
+          },
+          {
+            "id": "actors-de-hannelore-elsner",
+            "text": "Hannelore Elsner",
+            "hint": "Die Kommissarin"
+          },
+          {
+            "id": "actors-de-armin-mueller-stahl",
+            "text": "Armin Mueller-Stahl",
+            "hint": "Film und Fernsehen"
+          }
+        ]
+      },
+      {
+        "id": "influencers-de",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "influencers-de-gronkh",
+            "text": "Gronkh",
+            "hint": "Let’s Plays und Livestreams"
+          },
+          {
+            "id": "influencers-de-rezo",
+            "text": "Rezo",
+            "hint": "Politische Videos"
+          },
+          {
+            "id": "influencers-de-julien-bam",
+            "text": "Julien Bam",
+            "hint": "Musik und aufwendige Videos"
+          },
+          {
+            "id": "influencers-de-bibi-classen",
+            "text": "Bibi Claßen",
+            "hint": "BibisBeautyPalace"
+          },
+          {
+            "id": "influencers-de-dagi-bee",
+            "text": "Dagi Bee",
+            "hint": "Lifestyle und Beauty"
+          },
+          {
+            "id": "influencers-de-paluten",
+            "text": "Paluten",
+            "hint": "Minecraft und Bücher"
+          },
+          {
+            "id": "influencers-de-montanablack",
+            "text": "MontanaBlack",
+            "hint": "Livestreams aus Buxtehude"
+          },
+          {
+            "id": "influencers-de-knossi",
+            "text": "Knossi",
+            "hint": "Unterhaltung und Livestreams"
+          },
+          {
+            "id": "influencers-de-papaplatte",
+            "text": "Papaplatte",
+            "hint": "Gaming und Livestreams"
+          },
+          {
+            "id": "influencers-de-trymacs",
+            "text": "Trymacs",
+            "hint": "Gaming und große Events"
+          },
+          {
+            "id": "influencers-de-handofblood",
+            "text": "HandOfBlood",
+            "hint": "Gaming und E-Sport"
+          },
+          {
+            "id": "influencers-de-unge",
+            "text": "Unge",
+            "hint": "Videos und Livestreams"
+          },
+          {
+            "id": "influencers-de-tanzverbot",
+            "text": "Tanzverbot",
+            "hint": "Gaming und Livestreams"
+          },
+          {
+            "id": "influencers-de-kuchentv",
+            "text": "KuchenTV",
+            "hint": "Kommentare und Videos"
+          },
+          {
+            "id": "influencers-de-lefloid",
+            "text": "LeFloid",
+            "hint": "Nachrichten auf YouTube"
+          },
+          {
+            "id": "influencers-de-peter-smits",
+            "text": "Peter Smits",
+            "hint": "PietSmiet"
+          },
+          {
+            "id": "influencers-de-shirin-david",
+            "text": "Shirin David",
+            "hint": "Musik und Beauty"
+          },
+          {
+            "id": "influencers-de-pamela-reif",
+            "text": "Pamela Reif",
+            "hint": "Fitnessübungen"
+          },
+          {
+            "id": "influencers-de-caro-daur",
+            "text": "Caro Daur",
+            "hint": "Mode und Lifestyle"
+          },
+          {
+            "id": "influencers-de-sally-oezcan",
+            "text": "Sally Özcan",
+            "hint": "Backrezepte"
+          },
+          {
+            "id": "influencers-de-dner",
+            "text": "Felix von der Laden",
+            "hint": "Dner und Motorsport"
+          },
+          {
+            "id": "influencers-de-alicia-joe",
+            "text": "Alicia Joe",
+            "hint": "Kritische Videoessays"
+          },
+          {
+            "id": "influencers-de-mai-thi-nguyen-kim",
+            "text": "Mai Thi Nguyen-Kim",
+            "hint": "Wissenschaft und Chemie"
+          },
+          {
+            "id": "influencers-de-mrwissen2go",
+            "text": "MrWissen2go",
+            "hint": "Geschichte und Politik"
+          },
+          {
+            "id": "influencers-de-coldmirror",
+            "text": "Coldmirror",
+            "hint": "Humorvolle Synchronisationen"
+          }
+        ]
+      }
+    ],
+    "tr": [
+      {
+        "id": "actors-tr",
+        "kind": "actors",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "actors-tr-kemal-sunal",
+            "text": "Kemal Sunal",
+            "hint": "Hababam Sınıfı"
+          },
+          {
+            "id": "actors-tr-sener-sen",
+            "text": "Şener Şen",
+            "hint": "Tosun Paşa"
+          },
+          {
+            "id": "actors-tr-tarik-akan",
+            "text": "Tarık Akan",
+            "hint": "Hababam Sınıfı"
+          },
+          {
+            "id": "actors-tr-turkan-soray",
+            "text": "Türkan Şoray",
+            "hint": "Yeşilçam’ın Sultan’ı"
+          },
+          {
+            "id": "actors-tr-kadir-inanir",
+            "text": "Kadir İnanır",
+            "hint": "Selvi Boylum Al Yazmalım"
+          },
+          {
+            "id": "actors-tr-cuneyt-arkin",
+            "text": "Cüneyt Arkın",
+            "hint": "Malkoçoğlu"
+          },
+          {
+            "id": "actors-tr-filiz-akin",
+            "text": "Filiz Akın",
+            "hint": "Yeşilçam filmleri"
+          },
+          {
+            "id": "actors-tr-hulya-kocyigit",
+            "text": "Hülya Koçyiğit",
+            "hint": "Yeşilçam filmleri"
+          },
+          {
+            "id": "actors-tr-munir-ozkul",
+            "text": "Münir Özkul",
+            "hint": "Hababam Sınıfı"
+          },
+          {
+            "id": "actors-tr-adile-nasit",
+            "text": "Adile Naşit",
+            "hint": "Hababam Sınıfı"
+          },
+          {
+            "id": "actors-tr-halit-ergenc",
+            "text": "Halit Ergenç",
+            "hint": "Muhteşem Yüzyıl"
+          },
+          {
+            "id": "actors-tr-berguzar-korel",
+            "text": "Bergüzar Korel",
+            "hint": "Binbir Gece"
+          },
+          {
+            "id": "actors-tr-kivanc-tatlitug",
+            "text": "Kıvanç Tatlıtuğ",
+            "hint": "Aşk-ı Memnu"
+          },
+          {
+            "id": "actors-tr-beren-saat",
+            "text": "Beren Saat",
+            "hint": "Aşk-ı Memnu"
+          },
+          {
+            "id": "actors-tr-kenan-imirzalioglu",
+            "text": "Kenan İmirzalıoğlu",
+            "hint": "Ezel"
+          },
+          {
+            "id": "actors-tr-cansu-dere",
+            "text": "Cansu Dere",
+            "hint": "Ezel"
+          },
+          {
+            "id": "actors-tr-engin-akyurek",
+            "text": "Engin Akyürek",
+            "hint": "Fatmagül’ün Suçu Ne?"
+          },
+          {
+            "id": "actors-tr-tuba-buyukustun",
+            "text": "Tuba Büyüküstün",
+            "hint": "Kara Para Aşk"
+          },
+          {
+            "id": "actors-tr-burak-ozcivit",
+            "text": "Burak Özçivit",
+            "hint": "Kuruluş Osman"
+          },
+          {
+            "id": "actors-tr-hande-ercel",
+            "text": "Hande Erçel",
+            "hint": "Sen Çal Kapımı"
+          },
+          {
+            "id": "actors-tr-kerem-bursin",
+            "text": "Kerem Bürsin",
+            "hint": "Sen Çal Kapımı"
+          },
+          {
+            "id": "actors-tr-demet-ozdemir",
+            "text": "Demet Özdemir",
+            "hint": "Erkenci Kuş"
+          },
+          {
+            "id": "actors-tr-can-yaman",
+            "text": "Can Yaman",
+            "hint": "Erkenci Kuş"
+          },
+          {
+            "id": "actors-tr-cem-yilmaz",
+            "text": "Cem Yılmaz",
+            "hint": "G.O.R.A."
+          },
+          {
+            "id": "actors-tr-ata-demirer",
+            "text": "Ata Demirer",
+            "hint": "Eyvah Eyvah"
+          }
+        ]
+      },
+      {
+        "id": "influencers-tr",
+        "kind": "influencers",
+        "iconKey": "sparkles",
+        "prompts": [
+          {
+            "id": "influencers-tr-enes-batur",
+            "text": "Enes Batur",
+            "hint": "Oyun ve eğlence videoları"
+          },
+          {
+            "id": "influencers-tr-orkun-isitmak",
+            "text": "Orkun Işıtmak",
+            "hint": "Meydan okuma videoları"
+          },
+          {
+            "id": "influencers-tr-baris-ozcan",
+            "text": "Barış Özcan",
+            "hint": "Sanat, tasarım ve teknoloji"
+          },
+          {
+            "id": "influencers-tr-danla-bilic",
+            "text": "Danla Bilic",
+            "hint": "Makyaj ve sohbet videoları"
+          },
+          {
+            "id": "influencers-tr-duygu-ozaslan",
+            "text": "Duygu Özaslan",
+            "hint": "Moda ve güzellik"
+          },
+          {
+            "id": "influencers-tr-reynmen",
+            "text": "Reynmen",
+            "hint": "Sosyal medya ve müzik"
+          },
+          {
+            "id": "influencers-tr-merve-ozkaynak",
+            "text": "Merve Özkaynak",
+            "hint": "Makyaj videoları"
+          },
+          {
+            "id": "influencers-tr-ruhi-cenet",
+            "text": "Ruhi Çenet",
+            "hint": "Belgesel ve keşif videoları"
+          },
+          {
+            "id": "influencers-tr-berkcan-guven",
+            "text": "Berkcan Güven",
+            "hint": "Eğlence ve müzik"
+          },
+          {
+            "id": "influencers-tr-oguzhan-ugur",
+            "text": "Oğuzhan Uğur",
+            "hint": "Babala TV"
+          },
+          {
+            "id": "influencers-tr-atakan-ozyurt",
+            "text": "Atakan Özyurt",
+            "hint": "Kafalar ekibi"
+          },
+          {
+            "id": "influencers-tr-bilal-hanci",
+            "text": "Bilal Hancı",
+            "hint": "Kafalar ekibi"
+          },
+          {
+            "id": "influencers-tr-fatih-yasin",
+            "text": "Fatih Yasin",
+            "hint": "Kafalar ekibi"
+          },
+          {
+            "id": "influencers-tr-halil-soyletmez",
+            "text": "Halil Söyletmez",
+            "hint": "Sosyal medya ve komedi"
+          },
+          {
+            "id": "influencers-tr-jahrein",
+            "text": "Jahrein",
+            "hint": "Oyun yayınları"
+          },
+          {
+            "id": "influencers-tr-elraenn",
+            "text": "Elraenn",
+            "hint": "Canlı oyun yayınları"
+          },
+          {
+            "id": "influencers-tr-pqueen",
+            "text": "Pqueen",
+            "hint": "Canlı oyun yayınları"
+          },
+          {
+            "id": "influencers-tr-berk-keklik",
+            "text": "Berk Keklik",
+            "hint": "Oyun yayınları"
+          },
+          {
+            "id": "influencers-tr-czn-burak",
+            "text": "CZN Burak",
+            "hint": "Büyük yemekler"
+          },
+          {
+            "id": "influencers-tr-arda-turkmen",
+            "text": "Arda Türkmen",
+            "hint": "Yemek tarifleri"
+          },
+          {
+            "id": "influencers-tr-seyma-subasi",
+            "text": "Şeyma Subaşı",
+            "hint": "Moda ve yaşam tarzı"
+          },
+          {
+            "id": "influencers-tr-ceyda-kasabali",
+            "text": "Ceyda Kasabalı",
+            "hint": "Fırat ile eğlence videoları"
+          },
+          {
+            "id": "influencers-tr-firat-albayram",
+            "text": "Fırat Albayram",
+            "hint": "Ceyda ile eğlence videoları"
+          },
+          {
+            "id": "influencers-tr-cansu-akin",
+            "text": "Cansu Akın",
+            "hint": "Yaşam tarzı videoları"
+          },
+          {
+            "id": "influencers-tr-seyda-erdogan",
+            "text": "Şeyda Erdoğan",
+            "hint": "Güzellik videoları"
+          }
+        ]
+      }
+    ]
+  }
+}

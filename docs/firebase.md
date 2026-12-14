@@ -26,7 +26,11 @@ The config files are ignored by Git. Do not paste their contents into logs, issu
 
 ## Remote prompt catalog
 
-The Polish and English bundled catalogs (`prompts-pl.json` and `prompts-en.json`) remain available offline and preserve identical category and prompt IDs. The English catalog contains translated prompt text and curated hints. An unavailable or invalid English bundle falls back to Polish. The data module contains a repository that can load a cached Firestore prompt snapshot and perform an explicit refresh, but the current app root uses `bundledCatalogRepository()` and does not wire that repository into startup. Therefore cached-first background refresh is a required integration, not current app behavior. When wired, it must load the selected bundle plus cached snapshot before gameplay, refresh asynchronously, keep the prior valid snapshot on failures, and use the latest valid active remote document for a repeated `(locale, document ID)` without replacing bundled prompts. The intended behavior is specified in [ADR-0006](adr/ADR-0006-firebase-prompt-catalog-sync.md).
+The app loads bundled language catalogs and the celebrity content assigned to each language
+offline, then combines them with a locally cached remote snapshot. Firestore refresh runs in the background;
+failure leaves the existing catalog usable. Bundled prompts remain authoritative over remote
+additions. See [ADR-0006](adr/ADR-0006-firebase-prompt-catalog-sync.md) and
+[ADR-0016](adr/ADR-0016-market-specific-celebrity-categories.md).
 
 Create a Firestore collection named `prompts`. Add one document per prompt using a stable document ID and these fields:
 
@@ -38,7 +42,15 @@ active: true
 locale: "pl"              # optional; missing locale means Polish
 ```
 
-The app only adds active documents with valid non-empty text and hint for a category present in the bundled catalog and matching the current app locale. Supported values are `pl`, `en` and `uk` (language tags with regions are accepted); unknown values are ignored. Untagged legacy documents are Polish and never appear in English mode. Use unique, stable Firestore document IDs; use distinct IDs for locale-specific variants. Publishing is read-only from the app: add or edit documents through Firebase Console or a trusted server/admin process. No Firebase write credential is included in the app.
+The app only adds active documents with valid non-empty text and hint and a supported category
+and locale. Supported languages are `pl`, `en`, `uk`, `ar`, `el`, `es`, `it`, `pt`, `ro`,
+`fr`, `de` and `tr`;
+language tags with regions are accepted. Missing `locale` means Polish. For a market-specific
+celebrity category, use its country-specific ID and set `market` to the corresponding lowercase
+country code, for example `categoryId: "actors-gr"` and `market: "gr"`. Use unique, stable
+Firestore document IDs and separate IDs for localized variants. Publishing is read-only from the
+app: add or edit documents through Firebase Console or a trusted server/admin process. No Firebase
+write credential is included in the app.
 
 ## Promo code migration
 

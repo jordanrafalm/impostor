@@ -130,6 +130,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.impostor.data.syncedCatalogRepository
+ import com.impostor.data.resolveAppLocale
 import com.impostor.data.analyticsService
 import com.impostor.data.SubscriptionRepositoryImpl
 import com.impostor.data.TrialRepositoryImpl
@@ -407,18 +408,20 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     var selectedCategories by rememberSaveable(stateSaver = stringSetSaver) {
         mutableStateOf(readSelectedCategoryIds() ?: setOf("animals"))
     }
-    var impostorCount by rememberSaveable { mutableStateOf(1) }
-    var hintsEnabled by rememberSaveable { mutableStateOf(false) }
-    var error by rememberSaveable(stateSaver = setupValidationReasonSaver) {
-        mutableStateOf<SetupValidation.Reason?>(null)
-    }
-    val repository = remember { syncedCatalogRepository() }
+    val appLanguage = stringResource(Res.string.app_language_code)
+    val appLocale = remember(appLanguage) { resolveAppLocale(listOf(appLanguage)) }
+    val repository = remember(appLocale) { syncedCatalogRepository(appLocale) }
     var catalogRevision by remember { mutableStateOf(0) }
     LaunchedEffect(repository) {
         repository.refresh().onFailure {
             println("Prompt catalog refresh failed: ${it.message ?: "unknown error"}")
         }
         catalogRevision += 1
+    }
+    var impostorCount by rememberSaveable { mutableStateOf(1) }
+    var hintsEnabled by rememberSaveable { mutableStateOf(false) }
+    var error by rememberSaveable(stateSaver = setupValidationReasonSaver) {
+        mutableStateOf<SetupValidation.Reason?>(null)
     }
     val subscriptionRepository = remember { SubscriptionRepositoryImpl() }
     val trialRepository = remember { TrialRepositoryImpl() }
@@ -516,7 +519,6 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     var startingGame by remember { mutableStateOf(false) }
     val analytics = remember { analyticsService() }
     val appLanguageStore = remember { platformPreferenceStore() }
-    val appLanguage = stringResource(Res.string.app_language_code)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var appInForeground by remember(lifecycle) {
         mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
@@ -610,10 +612,14 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             analytics.log(AnalyticsEvent.MONTHLY_PRICE_NOTICE_SHOWN)
         }
     }
-    val categories = remember { repository.categories() }
+    val categories = remember(repository) { repository.categories() }
+    val compatibilityCategories = remember(repository) { repository.compatibilityCategories() }
+    val sessionCategories = remember(categories, compatibilityCategories) {
+        categories + compatibilityCategories
+    }
     val allCategoryIds = remember(categories) { categories.map { it.id }.toSet() }
     val prompts = remember(repository, catalogRevision) {
-        repository.prompts(categories.map { it.id }.toSet())
+        repository.prompts(sessionCategories.map { it.id }.toSet())
     }
     val premiumUnlocked = entitlement.unlocksAllCategories()
     val unlockedCategories = if (allCategoriesAvailable(debugUnlockCategories, trialState, entitlement)) {
@@ -622,18 +628,16 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         allCategoryIds.intersect(com.impostor.domain.AlwaysFreeCategoryIds)
     }
 
-    LaunchedEffect(categories) {
-        val normalizedSelection = normalizeSelectedCategoryIds(
+    LaunchedEffect(categories, selectedCategories, appLocale) {
+        val normalizedSelection = normalizeAndPersistSelectedCategoryIds(
             selectedCategoryIds = selectedCategories,
             categoryIdsInCatalogOrder = categories.map { it.id },
+            locale = appLocale,
+            persist = ::writeSelectedCategoryIds,
         )
         if (normalizedSelection != selectedCategories) {
             selectedCategories = normalizedSelection
         }
-    }
-
-    LaunchedEffect(selectedCategories, allCategoryIds) {
-        writeSelectedCategoryIds(selectedCategories.intersect(allCategoryIds))
     }
 
     LaunchedEffect(route, appInForeground) {
@@ -896,7 +900,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                                 )
                                 val setupValidation = validateClassicDuelSetup(setup)
                                 val duelPrompts = prompts.mapNotNull { prompt ->
-                                    categories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
+                                    sessionCategories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
                                         ClassicDuelPrompt(prompt.id, prompt.categoryId, category.displayName, prompt.text)
                                     }
                                 }.filter {
@@ -998,7 +1002,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                     Route.Duel -> duelMatch?.let { match ->
                         val nextCategoryIds = match.nextCategoryId?.let { setOf(it) } ?: match.setup.selectedCategoryIds
                         val duelPrompts = prompts.mapNotNull { prompt ->
-                            categories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
+                            sessionCategories.firstOrNull { it.id == prompt.categoryId }?.let { category ->
                                 ClassicDuelPrompt(prompt.id, prompt.categoryId, category.displayName, prompt.text)
                             }
                         }
@@ -1013,8 +1017,8 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                         ClassicDuelScreen(
                             match = match,
                             selectedCategorySummary = (
-                                categories.filter { it.id in nextCategoryIds }.map { it.displayName } +
-                                    (nextCategoryIds - allCategoryIds).sorted()
+                                sessionCategories.filter { it.id in nextCategoryIds }.map { it.displayName } +
+                                    (nextCategoryIds - sessionCategories.mapTo(mutableSetOf()) { it.id }).sorted()
                                 ).joinToString(", "),
                             active = appInForeground && !duelExitDialog && !duelStorageError && !duelNoPrompts,
                             initiallyCovered = duelInitiallyCovered,
@@ -3059,9 +3063,7 @@ private fun CategoriesScreen(
         val categoryButtonHeight = 72.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
         val categoryButton: @Composable (Pair<String, String>, Modifier) -> Unit = { (name, id), modifier ->
             val isUnlocked = id in unlocked
-            val buttonName = if (id == "polish_influencers" && name == "Polscy influencerzy") {
-                "Polscy\ninfluencerzy"
-            } else name
+            val buttonName = name
             FrostButton(
                 text = when {
                     !isUnlocked && id in selected -> "🔒  ✓  $buttonName"
@@ -3079,23 +3081,23 @@ private fun CategoriesScreen(
                 onLongPress = if (!singleSelection && id == "adult") ({ showWalkingLady = true }) else null,
                 enabled = selectionEnabled,
                 modifier = modifier.height(categoryButtonHeight),
-                backgroundImage = when (id) {
-                    "christmas" -> painterResource(Res.drawable.christmas_category_background)
-                    "sex" -> painterResource(Res.drawable.sex_button_background)
-                    "adult" -> painterResource(Res.drawable.adult_button_background)
-                    "sports" -> painterResource(Res.drawable.sports_button_background)
-                    "technology" -> painterResource(Res.drawable.technology_button_background)
-                    "food" -> painterResource(Res.drawable.food_button_background)
-                    "polish_influencers" -> painterResource(Res.drawable.influencers_button_background)
-                    "animals" -> painterResource(Res.drawable.animals_button_background)
-                    "places" -> painterResource(Res.drawable.places_button_background)
-                    "international_stars" -> painterResource(Res.drawable.international_stars_button_background)
-                    "flirt" -> painterResource(Res.drawable.flirt_button_background)
-                    "professions" -> painterResource(Res.drawable.professions_button_background)
-                    "nature" -> painterResource(Res.drawable.nature_button_background)
-                    "music" -> painterResource(Res.drawable.music_button_background)
-                    "polish_actors" -> painterResource(Res.drawable.actors_button_background)
-                    "everyday" -> painterResource(Res.drawable.everyday_button_background)
+                backgroundImage = when {
+                    id == "influencers-pl" -> painterResource(Res.drawable.influencers_button_background)
+                    id == "actors-pl" -> painterResource(Res.drawable.actors_button_background)
+                    id == "christmas" -> painterResource(Res.drawable.christmas_category_background)
+                    id == "sex" -> painterResource(Res.drawable.sex_button_background)
+                    id == "adult" -> painterResource(Res.drawable.adult_button_background)
+                    id == "sports" -> painterResource(Res.drawable.sports_button_background)
+                    id == "technology" -> painterResource(Res.drawable.technology_button_background)
+                    id == "food" -> painterResource(Res.drawable.food_button_background)
+                    id == "animals" -> painterResource(Res.drawable.animals_button_background)
+                    id == "places" -> painterResource(Res.drawable.places_button_background)
+                    id == "international_stars" -> painterResource(Res.drawable.international_stars_button_background)
+                    id == "flirt" -> painterResource(Res.drawable.flirt_button_background)
+                    id == "professions" -> painterResource(Res.drawable.professions_button_background)
+                    id == "nature" -> painterResource(Res.drawable.nature_button_background)
+                    id == "music" -> painterResource(Res.drawable.music_button_background)
+                    id == "everyday" -> painterResource(Res.drawable.everyday_button_background)
                     else -> null
                 },
                 selected = id in selected,

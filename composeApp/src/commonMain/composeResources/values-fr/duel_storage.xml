@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="duel_storage_error">Impossible d’accéder au duel sauvegardé. Votre dernière action n’a peut-être pas été enregistrée.</string>
+    <string name="duel_storage_retry">RÉESSAYER</string>
+    <string name="duel_storage_discard">ABANDONNER LA PARTIE SAUVEGARDÉE</string>
+</resources>

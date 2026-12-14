@@ -19,6 +19,9 @@
 		<string>it</string>
 		<string>pt</string>
 		<string>ro</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>tr</string>
 	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>

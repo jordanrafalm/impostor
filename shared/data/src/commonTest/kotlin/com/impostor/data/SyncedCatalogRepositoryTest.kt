@@ -4,6 +4,9 @@ import com.impostor.domain.CatalogRepository
 import com.impostor.domain.Category
 import com.impostor.domain.Prompt
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -36,9 +39,24 @@ internal class SyncedCatalogRepositoryTest {
         hint: String? = "Rzeka",
         active: Boolean = true,
         locale: String? = null,
-    ) = RemotePrompt(id, category, text, hint, active, locale)
+        market: String? = null,
+    ) = RemotePrompt(id, category, text, hint, active, locale, market)
 
     private fun ids(repository: CatalogRepository) = repository.prompts(setOf("animals")).map { it.id }
+
+    private val legacyCelebrityCatalog = object : CatalogRepository {
+        override fun categories() = listOf(
+            Category("actors-us", "US actors", "sparkles"),
+            Category("actors-pl", "Polish actors", "sparkles"),
+            Category("actors-gr", "Greek actors", "sparkles"),
+            Category("polish_actors", "Legacy Polish actors", "sparkles"),
+            Category("polish_influencers", "Legacy Polish creators", "sparkles"),
+        )
+
+        override fun prompts(categoryIds: Set<String>) = categories().map { category ->
+            Prompt("${category.id}-bundled", category.id, "${category.id} bundled", "bundled clue")
+        }.filter { it.categoryId in categoryIds }
+    }
 
     @Test
     fun `should merge valid remote prompts after bundled prompts`() = runTest {
@@ -196,6 +214,35 @@ internal class SyncedCatalogRepositoryTest {
     }
 
     @Test
+    fun `new languages match remote records by language and reject unsupported locales`() = runTest {
+        val source = FakeSource {
+            listOf(
+                remote("fr-record", locale = "fr-CA"),
+                remote("de-record", locale = "de-AT"),
+                remote("tr-record", locale = "tr-CY"),
+                remote("unknown-record", locale = "ja-JP"),
+                remote("untagged"),
+            )
+        }
+        val store = FakeStore()
+        val cases = listOf(
+            AppLocale.FRENCH to "fr-record",
+            AppLocale.GERMAN to "de-record",
+            AppLocale.TURKISH to "tr-record",
+        )
+        cases.forEachIndexed { index, (locale, id) ->
+            val repository = SyncedCatalogRepository(bundled, source, store, locale)
+            assertEquals(if (index == 0) listOf("animals-001") else listOf("animals-001", id), ids(repository))
+            assertTrue(repository.refresh().isSuccess)
+            assertEquals(listOf("animals-001", id), ids(repository))
+            val offline = SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store, locale)
+            assertEquals(listOf("animals-001", id), ids(offline))
+        }
+        assertTrue(store.value.orEmpty().contains("fr-record"))
+        assertTrue(!store.value.orEmpty().contains("unknown-record"))
+    }
+
+    @Test
     fun `should preserve remote prompts for each locale in the shared snapshot`() = runTest {
         // Given
         val store = FakeStore()
@@ -266,5 +313,173 @@ internal class SyncedCatalogRepositoryTest {
         // Then
         assertEquals(listOf("animals-001", "legacy"), ids(polishRepository))
         assertEquals(listOf("animals-001"), ids(englishRepository))
+    }
+
+    @Test
+    fun `should isolate market scoped records and retain both markets in the shared cache`() = runTest {
+        val marketCatalog = object : CatalogRepository {
+            override fun categories() = listOf(
+                Category("animals", "Animals", "paw"),
+                Category("actors-us", "US actors", "sparkles"),
+                Category("actors-gb", "UK actors", "sparkles"),
+            )
+
+            override fun prompts(categoryIds: Set<String>) = listOf(
+                Prompt("animals-001", "animals", "Otter", "River"),
+                Prompt("actors-us-001", "actors-us", "US actor", "US film"),
+                Prompt("actors-gb-001", "actors-gb", "UK actor", "UK film"),
+            ).filter { it.categoryId in categoryIds }
+        }
+        val store = FakeStore()
+        val source = FakeSource {
+            listOf(
+                remote("us-remote", category = "actors-us", text = "US remote", locale = "en", market = "us"),
+                remote("gb-remote", category = "actors-gb", text = "UK remote", locale = "en", market = "gb"),
+                remote("shared-remote", text = "Common", locale = "en"),
+            )
+        }
+
+        val english = SyncedCatalogRepository(
+            marketCatalog,
+            source,
+            store,
+            AppLocale.ENGLISH,
+        )
+        english.refresh()
+
+        assertEquals(
+            setOf("us-remote", "shared-remote"),
+            english.prompts(setOf("actors-us", "animals")).map { it.id }.toSet() -
+                setOf("animals-001", "actors-us-001", "actors-gb-001"),
+        )
+        assertEquals(
+            setOf("gb-remote", "shared-remote"),
+            english.prompts(setOf("actors-gb", "animals")).map { it.id }.toSet() -
+                setOf("animals-001", "actors-us-001", "actors-gb-001"),
+        )
+    }
+
+    @Test
+    fun `should prefer US specific remote content over shared content with the same id`() = runTest {
+        val repository = SyncedCatalogRepository(
+            bundled,
+            FakeSource {
+                listOf(
+                    remote("same", text = "Shared", locale = "en"),
+                    remote("same", text = "US version", locale = "en", market = "us"),
+                )
+            },
+            FakeStore(),
+            AppLocale.ENGLISH,
+        )
+
+        repository.refresh()
+
+        assertEquals("US version", repository.prompts(setOf("animals")).last().text)
+    }
+
+    @Test
+    fun `should map legacy Polish celebrity records without exposing them to other markets`() = runTest {
+        val source = FakeSource {
+            listOf(
+                remote("legacy-actor", category = "polish_actors", text = "Polish actor", locale = "pl"),
+                remote(
+                    "wrong-market",
+                    category = "polish_actors",
+                    text = "Wrong market",
+                    locale = "pl",
+                    market = "us",
+                ),
+            )
+        }
+        val repository = SyncedCatalogRepository(
+            legacyCelebrityCatalog,
+            source,
+            FakeStore(),
+            AppLocale.POLISH,
+        )
+
+        assertTrue(repository.refresh().isSuccess)
+
+        val migrated = repository.prompts(setOf("actors-pl"))
+        assertTrue(migrated.any {
+            it.id == "actors-pl-legacy-legacy-actor" &&
+                it.categoryId == "actors-pl" &&
+                it.text == "Polish actor"
+        })
+        assertTrue(migrated.none { it.text == "Wrong market" })
+        assertTrue(repository.prompts(setOf("actors-us")).none { it.text == "Polish actor" })
+        assertTrue(repository.prompts(setOf("polish_actors")).any { it.id == "legacy-actor" })
+    }
+
+    @Test
+    fun `should upgrade v1 and v2 legacy celebrity snapshots on refresh`() = runTest {
+        val snapshots = listOf(
+            1 to """
+                {
+                  "schemaVersion": 1,
+                  "prompts": [
+                    {"id":"legacy-v1","categoryId":"polish_actors","text":"Polish actor","hint":"A film"}
+                  ]
+                }
+            """.trimIndent(),
+            2 to """
+                {
+                  "schemaVersion": 2,
+                  "prompts": [
+                    {"id":"legacy-v2","categoryId":"polish_actors","text":"Polish actor","hint":"A film","locale":"pl"}
+                  ]
+                }
+            """.trimIndent(),
+        )
+        for ((version, snapshot) in snapshots) {
+            val store = FakeStore(snapshot)
+            val locale = if (version == 1) AppLocale.POLISH else AppLocale.ENGLISH
+            val repository = SyncedCatalogRepository(
+                legacyCelebrityCatalog,
+                FakeSource { emptyList() },
+                store,
+                locale,
+            )
+
+            assertTrue(
+                repository.prompts(setOf("actors-pl")).any { it.text == "Polish actor" },
+                "schema $version migrated Polish category",
+            )
+            assertTrue(repository.refresh().isSuccess)
+
+            val upgraded = Json.parseToJsonElement(requireNotNull(store.value)).jsonObject
+            assertEquals(3, upgraded.getValue("schemaVersion").jsonPrimitive.content.toInt())
+            val restarted = SyncedCatalogRepository(
+                legacyCelebrityCatalog,
+                FakeSource { error("offline") },
+                store,
+                locale,
+            )
+            assertTrue(restarted.prompts(setOf("actors-pl")).any { it.text == "Polish actor" })
+            assertTrue(restarted.prompts(setOf("actors-us")).none { it.text == "Polish actor" })
+        }
+    }
+
+    @Test
+    fun `should retain market remote prompts for a restored duel category`() = runTest {
+        val store = FakeStore()
+        val source = FakeSource {
+            listOf(
+                remote("greek-duel", category = "actors-gr", text = "Έλληνας ηθοποιός", hint = "Σινεμά", locale = "el", market = "gr"),
+            )
+        }
+        val repository = SyncedCatalogRepository(
+            legacyCelebrityCatalog,
+            source,
+            store,
+            AppLocale.ENGLISH,
+        )
+
+        assertTrue(repository.refresh().isSuccess)
+        assertEquals(
+            "Έλληνας ηθοποιός",
+            repository.prompts(setOf("actors-gr")).single { it.id == "greek-duel" }.text,
+        )
     }
 }

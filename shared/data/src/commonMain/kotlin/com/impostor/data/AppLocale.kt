@@ -11,6 +11,9 @@ enum class AppLocale(val languageTag: String) {
     ITALIAN("it"),
     PORTUGUESE("pt"),
     ROMANIAN("ro"),
+    FRENCH("fr"),
+    GERMAN("de"),
+    TURKISH("tr"),
 }
 
 /**
@@ -29,6 +32,9 @@ fun resolveAppLocale(preferredTags: List<String>): AppLocale =
             "it" -> AppLocale.ITALIAN
             "pt" -> AppLocale.PORTUGUESE
             "ro" -> AppLocale.ROMANIAN
+            "fr" -> AppLocale.FRENCH
+            "de" -> AppLocale.GERMAN
+            "tr" -> AppLocale.TURKISH
             else -> null
         }
     } ?: AppLocale.ENGLISH

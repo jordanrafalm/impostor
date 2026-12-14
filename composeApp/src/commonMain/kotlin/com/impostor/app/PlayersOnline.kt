@@ -17,11 +17,22 @@ fun playersOnlineRange(moment: LocalMoment): IntRange = when (moment.isoDayOfWee
 fun playersOnline(moment: LocalMoment, random: Random = Random): Int = playersOnlineRange(moment).random(random)
 
 private val categoryPopularity = listOf(
-    "adult", "animals", "flirt", "polish_influencers", "places", "international_stars", "professions",
+    "adult", "animals", "flirt", "places", "international_stars", "professions",
 )
 
 fun <T> sortByPopularity(items: List<T>, id: (T) -> String): List<T> =
-    items.sortedBy { categoryPopularity.indexOf(id(it)).let { i -> if (i < 0) Int.MAX_VALUE else i } }
+    items.sortedBy {
+        when {
+            id(it).startsWith("influencers-") -> 3
+            else -> categoryPopularity.indexOf(id(it)).let { index ->
+                when {
+                    index < 0 -> Int.MAX_VALUE
+                    index >= 3 -> index + 1
+                    else -> index
+                }
+            }
+        }
+    }
 
 internal fun <T> categorySections(items: List<T>, id: (T) -> String): Pair<List<T>, List<T>> {
     val christmas = items.filter { id(it) == "christmas" }

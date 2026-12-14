@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="duel_promo_badge">NOUVEAU MODE DE JEU</string>
+    <string name="duel_promo_subtitle">Un duel pour deux joueurs</string>
+    <string name="duel_promo_f1_title">2 joueurs</string>
+    <string name="duel_promo_f1_text">Face à face sur un téléphone</string>
+    <string name="duel_promo_f2_title">Bluff et déduction</string>
+    <string name="duel_promo_f2_text">Convainquez votre adversaire que vous connaissez le mot</string>
+    <string name="duel_promo_f3_title">Jouez jusqu’à %1$d points</string>
+    <string name="duel_promo_f3_text">Un duel plein d’émotions et de rebondissements</string>
+    <string name="duel_promo_try">ESSAYER LE DUEL</string>
+    <string name="duel_promo_later">PLUS TARD</string>
+</resources>

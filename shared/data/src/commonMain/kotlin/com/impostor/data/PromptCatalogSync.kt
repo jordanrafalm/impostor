@@ -16,6 +16,7 @@ data class RemotePrompt(
     val hint: String?,
     val active: Boolean,
     val locale: String? = null,
+    val market: String? = null,
 )
 
 interface RemotePromptSource {
@@ -41,12 +42,16 @@ private data class SnapshotPrompt(
     val text: String,
     val hint: String,
     val locale: String = AppLocale.POLISH.languageTag,
+    val market: String? = null,
 )
 
-private const val SNAPSHOT_VERSION = 2
-private const val PREVIOUS_SNAPSHOT_VERSION = 1
+private const val SNAPSHOT_VERSION = 3
+private val SUPPORTED_SNAPSHOT_VERSIONS = setOf(1, 2, SNAPSHOT_VERSION)
 private const val MAX_FIELD_LENGTH = 200
-private val snapshotJson = Json { ignoreUnknownKeys = true }
+private val snapshotJson = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+}
 
 /**
  * Bundled catalog plus additive remote prompts. Reads always see an immutable snapshot, so a
@@ -58,21 +63,33 @@ class SyncedCatalogRepository(
     private val store: PromptSnapshotStore,
     private val locale: AppLocale = currentAppLocale(),
 ) : CatalogRepository {
+    private val market = marketForAppLocale(locale)
     private val categories = bundled.categories()
     private val categoryIds = categories.map { it.id }.toSet()
-    private val bundledPrompts = bundled.prompts(categoryIds)
-    private val bundledPromptKeys = bundledPrompts.mapTo(mutableSetOf()) { locale.languageTag to it.id }
+    private val compatibilityCategories = (bundled as? SeedCatalogRepository)
+        ?.legacySessionCategories()
+        .orEmpty()
+    private val compatibilityCategoryIds = compatibilityCategories.map { it.id }.toSet()
+    private val promptCategoryIds = categoryIds + compatibilityCategoryIds
+    private val knownCategoryIds = promptCategoryIds + AppMarket.entries.flatMap { market ->
+        listOf("actors-${market.code}", "influencers-${market.code}")
+    }
+    private val bundledPrompts = bundled.prompts(promptCategoryIds)
+    private val bundledPromptIds = bundledPrompts.mapTo(mutableSetOf()) { it.id }
+
+    private var snapshotNeedsUpgrade = false
 
     @Volatile
     private var cachedRemotePrompts: List<RemotePrompt> = loadCachedPrompts()
 
-    @Volatile
-    private var remotePrompts: List<Prompt> = validatePrompts(cachedRemotePrompts, categoryIds, locale)
-
     override fun categories(): List<Category> = categories
 
+    /** Hidden legacy categories remain readable only for restored sessions, not new setup. */
+    fun compatibilityCategories(): List<Category> = compatibilityCategories
+
     override fun prompts(categoryIds: Set<String>): List<Prompt> =
-        mergePrompts(bundledPrompts, remotePrompts).filter { it.categoryId in categoryIds }
+        mergePrompts(bundledPrompts, promptsForCategories(cachedRemotePrompts, categoryIds))
+            .filter { it.categoryId in categoryIds }
 
     /** Refreshes asynchronously for callers; failures retain the previous valid snapshot. */
     suspend fun refresh(): Result<Unit> {
@@ -83,14 +100,20 @@ class SyncedCatalogRepository(
         } catch (exception: Exception) {
             return Result.failure(exception)
         }
-        val valid = validateRemotePrompts(records, categoryIds)
-        if (valid.isEmpty()) return Result.success(Unit)
+        val valid = withLegacyPolishCategoryCopies(validateRemotePrompts(records, knownCategoryIds))
         val merged = mergeRemotePrompts(cachedRemotePrompts, valid)
-            .filter { (normalizedRemoteLocale(it.locale) to it.id) !in bundledPromptKeys }
-        if (merged == cachedRemotePrompts) return Result.success(Unit)
+            .filterNot { normalizedRemoteLocale(it.locale) == locale.languageTag && it.id in bundledPromptIds }
+        if (merged == cachedRemotePrompts && !snapshotNeedsUpgrade) return Result.success(Unit)
         try {
             store.write(snapshotJson.encodeToString(PromptSnapshot(prompts = merged.map {
-                SnapshotPrompt(it.id, it.categoryId.orEmpty(), it.text.orEmpty(), it.hint.orEmpty(), it.locale ?: "pl")
+                SnapshotPrompt(
+                    it.id,
+                    it.categoryId.orEmpty(),
+                    it.text.orEmpty(),
+                    it.hint.orEmpty(),
+                    it.locale ?: AppLocale.POLISH.languageTag,
+                    it.market,
+                )
             })))
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -99,28 +122,96 @@ class SyncedCatalogRepository(
         }
         // Keep the in-memory view consistent with what a restart would load only when persisted.
         cachedRemotePrompts = merged
-        remotePrompts = validatePrompts(cachedRemotePrompts, categoryIds, locale)
+        snapshotNeedsUpgrade = false
         return Result.success(Unit)
     }
 
     private fun loadCachedPrompts(): List<RemotePrompt> = try {
         store.read()?.let { raw ->
             val snapshot = snapshotJson.decodeFromString<PromptSnapshot>(raw)
-            if (snapshot.schemaVersion != SNAPSHOT_VERSION &&
-                snapshot.schemaVersion != PREVIOUS_SNAPSHOT_VERSION
-            ) {
+            if (snapshot.schemaVersion !in SUPPORTED_SNAPSHOT_VERSIONS) {
                 return emptyList()
             }
-            validateRemotePrompts(snapshot.prompts.map {
-                RemotePrompt(it.id, it.categoryId, it.text, it.hint, active = true, locale = it.locale)
-            }, categoryIds)
+            snapshotNeedsUpgrade = snapshot.schemaVersion != SNAPSHOT_VERSION
+            withLegacyPolishCategoryCopies(validateRemotePrompts(snapshot.prompts.map {
+                RemotePrompt(
+                    it.id,
+                    it.categoryId,
+                    it.text,
+                    it.hint,
+                    active = true,
+                    locale = it.locale,
+                    market = it.market,
+                )
+            }, knownCategoryIds))
         }.orEmpty()
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (_: Exception) {
         emptyList()
     }
+
+    private fun promptsForCategories(
+        records: List<RemotePrompt>,
+        requestedCategoryIds: Set<String>,
+    ): List<Prompt> {
+        val matching = validateRemotePrompts(records, knownCategoryIds).filter { record ->
+            val categoryId = record.categoryId.orEmpty()
+            val categoryMarket = marketCodeForCategory(categoryId)
+            val categoryLocale = categoryMarket
+                ?.let { AppMarket.fromCode(it) }
+                ?.locale
+                ?.languageTag
+                ?: locale.languageTag
+            normalizedRemoteLocale(record.locale) == categoryLocale &&
+                categoryId in requestedCategoryIds &&
+                if (categoryMarket != null) {
+                    record.market == categoryMarket
+                } else {
+                    record.market == null || record.market == market.code
+                }
+        }
+        return matching.groupBy { it.categoryId.orEmpty() to it.id }.values.map { sameId ->
+            val categoryMarket = marketCodeForCategory(sameId.first().categoryId.orEmpty())
+            sameId.firstOrNull { it.market == (categoryMarket ?: market.code) }
+                ?: sameId.firstOrNull { it.market == market.code }
+                ?: sameId.first { it.market == null }
+        }.map { Prompt(it.id, it.categoryId.orEmpty(), it.text.orEmpty(), it.hint.orEmpty()) }
+    }
 }
+
+private fun marketCodeForCategory(categoryId: String): String? {
+    val oldPolishCategory = when (categoryId) {
+        "polish_actors" -> "pl"
+        "polish_influencers" -> "pl"
+        else -> null
+    }
+    if (oldPolishCategory != null) return oldPolishCategory
+    return AppMarket.entries.firstNotNullOfOrNull { market ->
+        if (categoryId == "actors-${market.code}" || categoryId == "influencers-${market.code}") {
+            market.code
+        } else {
+            null
+        }
+    }
+}
+
+private fun withLegacyPolishCategoryCopies(records: List<RemotePrompt>): List<RemotePrompt> =
+    mergeRemotePrompts(emptyList(), buildList {
+        records.forEach { record ->
+            add(record)
+            val legacyCategory = record.categoryId.orEmpty()
+            val targetCategory = when (legacyCategory) {
+                "polish_actors" -> "actors-pl"
+                "polish_influencers" -> "influencers-pl"
+                else -> null
+            } ?: return@forEach
+            if (record.market != null && record.market != AppMarket.POLAND.code) return@forEach
+            val prefix = "$targetCategory-legacy-"
+            val mappedId = prefix + record.id.take(MAX_FIELD_LENGTH - prefix.length)
+            add(record.copy(id = mappedId, categoryId = targetCategory, market = AppMarket.POLAND.code))
+        }
+    })
 
 private fun validateRemotePrompts(
     records: List<RemotePrompt>,
@@ -134,9 +225,16 @@ private fun validateRemotePrompts(
             val hint = record.hint?.trim().orEmpty()
             val categoryId = record.categoryId?.trim().orEmpty()
             val locale = normalizedRemoteLocale(record.locale)
+            val rawMarket = record.market?.trim()?.lowercase()
+            val market = if (rawMarket == null) {
+                marketCodeForCategory(categoryId)
+            } else {
+                AppMarket.fromCode(rawMarket)?.code
+            }
             if (id.isEmpty() || id.length > MAX_FIELD_LENGTH || categoryId !in knownCategoryIds ||
                 text.isEmpty() || text.length > MAX_FIELD_LENGTH ||
-                hint.isEmpty() || hint.length > MAX_FIELD_LENGTH || locale == null
+                hint.isEmpty() || hint.length > MAX_FIELD_LENGTH || locale == null ||
+                (rawMarket != null && market == null)
             ) {
                 null
             } else {
@@ -146,11 +244,12 @@ private fun validateRemotePrompts(
                     text = text,
                     hint = hint,
                     locale = locale,
+                    market = market,
                 )
             }
         }
         .toList()
-        .associateBy { it.locale to it.id }
+        .associateBy { Triple(it.locale, it.market, it.id) }
         .values
         .sortedWith(compareBy<RemotePrompt> { it.locale }.thenBy { it.id })
         .toList()
@@ -161,22 +260,14 @@ private fun normalizedRemoteLocale(locale: String?): String? {
     return language.takeIf { code -> AppLocale.entries.any { it.languageTag == code } }
 }
 
-private fun validatePrompts(
-    records: List<RemotePrompt>,
-    knownCategoryIds: Set<String>,
-    locale: AppLocale,
-): List<Prompt> = validateRemotePrompts(records, knownCategoryIds)
-    .filter { normalizedRemoteLocale(it.locale) == locale.languageTag }
-    .map { Prompt(it.id, it.categoryId.orEmpty(), it.text.orEmpty(), it.hint.orEmpty()) }
-
 private fun mergeRemotePrompts(
     previous: List<RemotePrompt>,
     incoming: List<RemotePrompt>,
 ): List<RemotePrompt> {
-    val merged = linkedMapOf<Pair<String, String>, RemotePrompt>()
+    val merged = linkedMapOf<Triple<String, String?, String>, RemotePrompt>()
     (previous + incoming).forEach { record ->
         val locale = normalizedRemoteLocale(record.locale) ?: return@forEach
-        val key = locale to record.id
+        val key = Triple(locale, record.market, record.id)
         merged[key] = record
     }
     return merged.values.toList()

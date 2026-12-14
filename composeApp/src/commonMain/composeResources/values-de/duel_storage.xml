@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="duel_storage_error">Auf das gespeicherte Duell konnte nicht zugegriffen werden. Deine letzte Aktion wurde möglicherweise nicht gespeichert.</string>
+    <string name="duel_storage_retry">ERNEUT VERSUCHEN</string>
+    <string name="duel_storage_discard">GESPEICHERTES SPIEL ABBRECHEN</string>
+</resources>

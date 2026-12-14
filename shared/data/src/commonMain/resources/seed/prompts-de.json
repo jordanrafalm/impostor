@@ -1,0 +1,4988 @@
+{
+  "schemaVersion": 1,
+  "activeCategoryIds": [
+    "animals",
+    "places",
+    "food",
+    "sports",
+    "professions",
+    "nature",
+    "music",
+    "technology",
+    "everyday",
+    "adult",
+    "flirt",
+    "sex",
+    "polish_influencers",
+    "polish_actors",
+    "international_stars",
+    "christmas"
+  ],
+  "categories": [
+    {
+      "id": "animals",
+      "name": "Tiere",
+      "iconKey": "paw",
+      "prompts": [
+        {
+          "text": "Pinguin",
+          "hint": "Antarktis"
+        },
+        {
+          "text": "Robbe",
+          "hint": "Flossen"
+        },
+        {
+          "text": "Rentier",
+          "hint": "Schlitten"
+        },
+        {
+          "text": "Polarfuchs",
+          "hint": "Tundra"
+        },
+        {
+          "text": "Schnee-Eule",
+          "hint": "Nachtjäger"
+        },
+        {
+          "text": "Eisbär",
+          "hint": "Arktis"
+        },
+        {
+          "text": "Wolf",
+          "hint": "Rudel"
+        },
+        {
+          "text": "Luchs",
+          "hint": "Ohrpinsel"
+        },
+        {
+          "text": "Fuchs",
+          "hint": "Den"
+        },
+        {
+          "text": "Badger",
+          "hint": "Burrow"
+        },
+        {
+          "text": "Igel",
+          "hint": "Stacheln"
+        },
+        {
+          "text": "Eichhörnchen",
+          "hint": "Eichel"
+        },
+        {
+          "text": "Hase",
+          "hint": "Lange Ohren"
+        },
+        {
+          "text": "Mol",
+          "hint": "Untergrund"
+        },
+        {
+          "text": "Bat",
+          "hint": "Echo"
+        },
+        {
+          "text": "Otter",
+          "hint": "Fluss"
+        },
+        {
+          "text": "Biber",
+          "hint": "Damm"
+        },
+        {
+          "text": "Elche",
+          "hint": "Geweihe"
+        },
+        {
+          "text": "Hirsch",
+          "hint": "Wald"
+        },
+        {
+          "text": "Rehe",
+          "hint": "Doe"
+        },
+        {
+          "text": "Wildschweine",
+          "hint": "Tusks"
+        },
+        {
+          "text": "Europäischer Bison",
+          "hint": "Plains"
+        },
+        {
+          "text": "Pferd",
+          "hint": "Mane"
+        },
+        {
+          "text": "Esel",
+          "hint": "Braying"
+        },
+        {
+          "text": "Kuh",
+          "hint": "Milch"
+        },
+        {
+          "text": "Schafe",
+          "hint": "Wolle"
+        },
+        {
+          "text": "Ziege",
+          "hint": "Hörner"
+        },
+        {
+          "text": "Schwein",
+          "hint": "Schnauze"
+        },
+        {
+          "text": "Hund",
+          "hint": "Rinde"
+        },
+        {
+          "text": "Katze",
+          "hint": "Purr"
+        },
+        {
+          "text": "Hamster",
+          "hint": "Rad"
+        },
+        {
+          "text": "Kaninchen",
+          "hint": "Karotten"
+        },
+        {
+          "text": "Papagei",
+          "hint": "Mimikry"
+        },
+        {
+          "text": "Kanarisch",
+          "hint": "Singvögel"
+        },
+        {
+          "text": "Taube",
+          "hint": "Stadtplatz"
+        },
+        {
+          "text": "Storch",
+          "hint": "Nest"
+        },
+        {
+          "text": "Adler",
+          "hint": "Talonen"
+        },
+        {
+          "text": "Hawk",
+          "hint": "Scharfe Vision"
+        },
+        {
+          "text": "Falcon",
+          "hint": "Tauchen"
+        },
+        {
+          "text": "Raben",
+          "hint": "schwarze Federn"
+        },
+        {
+          "text": "Krähe",
+          "hint": "Caw"
+        },
+        {
+          "text": "Magpie",
+          "hint": "Glänzende Objekte"
+        },
+        {
+          "text": "Specht",
+          "hint": "Baumstamm"
+        },
+        {
+          "text": "Flamingo",
+          "hint": "Rosa Federn"
+        },
+        {
+          "text": "Pfau",
+          "hint": "Fächerförmiger Schwanz"
+        },
+        {
+          "text": "Strauß",
+          "hint": "lange Beine"
+        },
+        {
+          "text": "Ente",
+          "hint": "Quacksalber"
+        },
+        {
+          "text": "Gans",
+          "hint": "Gaggle"
+        },
+        {
+          "text": "Schwan",
+          "hint": "Anmutiger Hals"
+        },
+        {
+          "text": "Hühner",
+          "hint": "Eier"
+        },
+        {
+          "text": "Frosch",
+          "hint": "Lily Pad"
+        },
+        {
+          "text": "Kröte",
+          "hint": "Warzende Haut"
+        },
+        {
+          "text": "Salamander",
+          "hint": "Amphibie"
+        },
+        {
+          "text": "Lizard",
+          "hint": "Waage"
+        },
+        {
+          "text": "Chamäleon",
+          "hint": "Farbwechsel"
+        },
+        {
+          "text": "Schildkröte",
+          "hint": "Schale"
+        },
+        {
+          "text": "Krokodil",
+          "hint": "Flussufer"
+        },
+        {
+          "text": "Alligator",
+          "hint": "Sumpf"
+        },
+        {
+          "text": "Schlange",
+          "hint": "Schuppenhaut"
+        },
+        {
+          "text": "Leguan",
+          "hint": "Dewlap"
+        },
+        {
+          "text": "Haifisch",
+          "hint": "Finnen"
+        },
+        {
+          "text": "Delfine",
+          "hint": "Echolokation"
+        },
+        {
+          "text": "Wal",
+          "hint": "Blasloch"
+        },
+        {
+          "text": "Orca",
+          "hint": "Pod"
+        },
+        {
+          "text": "Oktopus",
+          "hint": "Acht Arme"
+        },
+        {
+          "text": "Quallen",
+          "hint": "Stechende Tentakeln"
+        },
+        {
+          "text": "Seepferdchen",
+          "hint": "Curled tail"
+        },
+        {
+          "text": "Krabben",
+          "hint": "Krallen"
+        },
+        {
+          "text": "Hummer",
+          "hint": "Rote Schale"
+        },
+        {
+          "text": "Garnelen",
+          "hint": "Meeresfrüchte"
+        },
+        {
+          "text": "Forellen",
+          "hint": "Süßwasser"
+        },
+        {
+          "text": "Lachs",
+          "hint": "Upstream"
+        },
+        {
+          "text": "Karpfen",
+          "hint": "Teich"
+        },
+        {
+          "text": "Pike",
+          "hint": "Ambush Raubtier"
+        },
+        {
+          "text": "Wels",
+          "hint": "Whiskers"
+        },
+        {
+          "text": "Thunfisch",
+          "hint": "Dosen"
+        },
+        {
+          "text": "Makrele",
+          "hint": "Streifen"
+        },
+        {
+          "text": "Sardinen",
+          "hint": "Zinn"
+        },
+        {
+          "text": "Seehecht",
+          "hint": "Weißer Fisch"
+        },
+        {
+          "text": "Schmetterling",
+          "hint": "Raupe"
+        },
+        {
+          "text": "Bienen",
+          "hint": "Honig"
+        },
+        {
+          "text": "Hummel",
+          "hint": "Buzz"
+        },
+        {
+          "text": "Wespe",
+          "hint": "Sting"
+        },
+        {
+          "text": "Ameise",
+          "hint": "Kolonie"
+        },
+        {
+          "text": "Ladybug",
+          "hint": "Spots"
+        },
+        {
+          "text": "Libelle",
+          "hint": "Flügel"
+        },
+        {
+          "text": "Grasshopper",
+          "hint": "Sprung"
+        },
+        {
+          "text": "Cricket",
+          "hint": "Chirp"
+        },
+        {
+          "text": "Käfer",
+          "hint": "Hartschale"
+        },
+        {
+          "text": "Spinne",
+          "hint": "Web"
+        },
+        {
+          "text": "Skorpion",
+          "hint": "Stinger"
+        },
+        {
+          "text": "Schnecken",
+          "hint": "Schale"
+        },
+        {
+          "text": "Regenwürmer",
+          "hint": "Boden"
+        },
+        {
+          "text": "Centipede",
+          "hint": "Viele Beine"
+        },
+        {
+          "text": "Gebetsanbeterin",
+          "hint": "Gefaltete Vorderbeine"
+        },
+        {
+          "text": "Kakerlake",
+          "hint": "Nachtaktiv"
+        },
+        {
+          "text": "Moskito",
+          "hint": "Biss"
+        },
+        {
+          "text": "Fliegen",
+          "hint": "Buzz"
+        },
+        {
+          "text": "Zeck",
+          "hint": "Parasit"
+        },
+        {
+          "text": "Walross",
+          "hint": "Tusks"
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Orte",
+      "iconKey": "map",
+      "prompts": [
+        {
+          "text": "Flughafen",
+          "hint": "Abflüge"
+        },
+        {
+          "text": "Bibliothek",
+          "hint": "Bücherregale"
+        },
+        {
+          "text": "Museum",
+          "hint": "Exponate"
+        },
+        {
+          "text": "Strand",
+          "hint": "Sand"
+        },
+        {
+          "text": "Skipiste",
+          "hint": "Abfahrt"
+        },
+        {
+          "text": "Park",
+          "hint": "Picknick"
+        },
+        {
+          "text": "Wald",
+          "hint": "Bäume"
+        },
+        {
+          "text": "Berge",
+          "hint": "Spitzen"
+        },
+        {
+          "text": "See",
+          "hint": "Ufer"
+        },
+        {
+          "text": "Fluss",
+          "hint": "Aktuell"
+        },
+        {
+          "text": "Insel",
+          "hint": "Umgeben von Wasser"
+        },
+        {
+          "text": "Wüste",
+          "hint": "Dünen"
+        },
+        {
+          "text": "Höhle",
+          "hint": "Stalaktiten"
+        },
+        {
+          "text": "Wasserfall",
+          "hint": "Kaskade"
+        },
+        {
+          "text": "Vulkan",
+          "hint": "Lava"
+        },
+        {
+          "text": "Leuchtturm",
+          "hint": "Leuchtfeuer"
+        },
+        {
+          "text": "Hafen",
+          "hint": "Schiffe"
+        },
+        {
+          "text": "Bahnhof",
+          "hint": "Bahnsteig"
+        },
+        {
+          "text": "Bushaltestelle",
+          "hint": "Zeitplan"
+        },
+        {
+          "text": "Subway",
+          "hint": "Untergrund"
+        },
+        {
+          "text": "Stadion",
+          "hint": "Bleichanlagen"
+        },
+        {
+          "text": "Sporthalle",
+          "hint": "Gericht"
+        },
+        {
+          "text": "Schwimmbad",
+          "hint": "Schwimmspuren"
+        },
+        {
+          "text": "Gym",
+          "hint": "Gewichte"
+        },
+        {
+          "text": "Tennisplatz",
+          "hint": "Netto"
+        },
+        {
+          "text": "Golfplatz",
+          "hint": "Löcher"
+        },
+        {
+          "text": "Theater",
+          "hint": "Bühne"
+        },
+        {
+          "text": "Kino",
+          "hint": "Bildschirm"
+        },
+        {
+          "text": "Opernhaus",
+          "hint": "Aria"
+        },
+        {
+          "text": "Kunstgalerie",
+          "hint": "Gemälde"
+        },
+        {
+          "text": "Kirche",
+          "hint": "Steeple"
+        },
+        {
+          "text": "Schloss",
+          "hint": "Wassergraben"
+        },
+        {
+          "text": "Palast",
+          "hint": "Monarch"
+        },
+        {
+          "text": "Stadtplatz",
+          "hint": "Marktstände"
+        },
+        {
+          "text": "Rathaus",
+          "hint": "Bürgermeister"
+        },
+        {
+          "text": "Brücke",
+          "hint": "Kreuzung"
+        },
+        {
+          "text": "Tunnel",
+          "hint": "Untergrund"
+        },
+        {
+          "text": "Turm",
+          "hint": "Höhe"
+        },
+        {
+          "text": "Denkmal",
+          "hint": "Gedenkstätte"
+        },
+        {
+          "text": "Friedhof",
+          "hint": "Grabsteine"
+        },
+        {
+          "text": "Krankenhaus",
+          "hint": "Patienten"
+        },
+        {
+          "text": "Apotheke",
+          "hint": "Verschreibungen"
+        },
+        {
+          "text": "Schule",
+          "hint": "Klassenzimmer"
+        },
+        {
+          "text": "Universität",
+          "hint": "Campus"
+        },
+        {
+          "text": "Kindergarten",
+          "hint": "Kleinkinder"
+        },
+        {
+          "text": "Polizeistation",
+          "hint": "Abzeichen"
+        },
+        {
+          "text": "Feuerwache",
+          "hint": "Feuerwehrfahrzeug"
+        },
+        {
+          "text": "Postamt",
+          "hint": "Briefe"
+        },
+        {
+          "text": "Bank",
+          "hint": "Vault"
+        },
+        {
+          "text": "Regierungsbüro",
+          "hint": "Papierkram"
+        },
+        {
+          "text": "Shop",
+          "hint": "Checkout"
+        },
+        {
+          "text": "Supermarkt",
+          "hint": "Lebensmittel"
+        },
+        {
+          "text": "Markt",
+          "hint": "Stalls"
+        },
+        {
+          "text": "Bäckerei",
+          "hint": "Ofen"
+        },
+        {
+          "text": "Café",
+          "hint": "Espresso"
+        },
+        {
+          "text": "Restaurant",
+          "hint": "Menü"
+        },
+        {
+          "text": "Stange",
+          "hint": "Cocktails"
+        },
+        {
+          "text": "Hotel",
+          "hint": "Empfang"
+        },
+        {
+          "text": "Bergschutz",
+          "hint": "Wanderer"
+        },
+        {
+          "text": "Campingplatz",
+          "hint": "Zelte"
+        },
+        {
+          "text": "Zuchtbetrieb",
+          "hint": "Kulturen"
+        },
+        {
+          "text": "Obstgarten",
+          "hint": "Obstbäume"
+        },
+        {
+          "text": "Rebfläche",
+          "hint": "Trauben"
+        },
+        {
+          "text": "Botanischer Garten",
+          "hint": "Treibhaus"
+        },
+        {
+          "text": "Zoo,",
+          "hint": "Anlagen"
+        },
+        {
+          "text": "Aquarium",
+          "hint": "Tanks"
+        },
+        {
+          "text": "Naturschutzgebiet",
+          "hint": "Wildtiere"
+        },
+        {
+          "text": "Freizeitpark",
+          "hint": "Achterbahn"
+        },
+        {
+          "text": "Messegelände",
+          "hint": "Riesenrad"
+        },
+        {
+          "text": "Wasserpark",
+          "hint": "Rutschen"
+        },
+        {
+          "text": "Büro",
+          "hint": "Schreibtische"
+        },
+        {
+          "text": "Fabrik",
+          "hint": "Produktionslinie"
+        },
+        {
+          "text": "Lagerhaus",
+          "hint": "Paletten"
+        },
+        {
+          "text": "Baustelle",
+          "hint": "Harthüte"
+        },
+        {
+          "text": "Meine",
+          "hint": "Untergrund"
+        },
+        {
+          "text": "Tankstelle",
+          "hint": "Kraftstoff"
+        },
+        {
+          "text": "Autowäsche",
+          "hint": "Suds"
+        },
+        {
+          "text": "Workshop",
+          "hint": "Werkzeuge"
+        },
+        {
+          "text": "Garage",
+          "hint": "Fahrzeug"
+        },
+        {
+          "text": "Parkplatz",
+          "hint": "Parkplätze"
+        },
+        {
+          "text": "Haus",
+          "hint": "Zuhause"
+        },
+        {
+          "text": "Wohnung",
+          "hint": "Nachbarn"
+        },
+        {
+          "text": "Küche",
+          "hint": "Kochen"
+        },
+        {
+          "text": "Badezimmer",
+          "hint": "Badewanne"
+        },
+        {
+          "text": "Schlafzimmer",
+          "hint": "Schlaf"
+        },
+        {
+          "text": "Balkon",
+          "hint": "Geländer"
+        },
+        {
+          "text": "Garten",
+          "hint": "Blumen"
+        },
+        {
+          "text": "Keller",
+          "hint": "Unterirdisch"
+        },
+        {
+          "text": "Dachboden",
+          "hint": "Rafters"
+        },
+        {
+          "text": "Waschraum",
+          "hint": "Waschmaschine"
+        },
+        {
+          "text": "Raum",
+          "hint": "Sterne"
+        },
+        {
+          "text": "Raumstation",
+          "hint": "Orbit"
+        },
+        {
+          "text": "Mond",
+          "hint": "Krater"
+        },
+        {
+          "text": "Mars",
+          "hint": "Roter Planet"
+        },
+        {
+          "text": "Meeresboden",
+          "hint": "Tiefsee"
+        },
+        {
+          "text": "Korallenriff",
+          "hint": "Meeresleben"
+        },
+        {
+          "text": "Nordpol",
+          "hint": "Arktis"
+        },
+        {
+          "text": "Südpol",
+          "hint": "Antarktis"
+        },
+        {
+          "text": "Dschungel",
+          "hint": "Regenwald"
+        },
+        {
+          "text": "Savanne",
+          "hint": "Grünland"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "name": "Lebensmittel",
+      "iconKey": "bowl",
+      "prompts": [
+        {
+          "text": "Pizza",
+          "hint": "Mozzarella"
+        },
+        {
+          "text": "Sushi",
+          "hint": "Reis"
+        },
+        {
+          "text": "Hühnersuppe",
+          "hint": "Brühe"
+        },
+        {
+          "text": "Pancakes",
+          "hint": "Sirup"
+        },
+        {
+          "text": "Pierogi",
+          "hint": "Füllung"
+        },
+        {
+          "text": "Bigos",
+          "hint": "Sauerkraut"
+        },
+        {
+          "text": "Sauere Roggensuppe",
+          "hint": "Roggenstarter"
+        },
+        {
+          "text": "Borscht",
+          "hint": "Rote Bete"
+        },
+        {
+          "text": "Kartoffelpfannkuchen",
+          "hint": "geriebene Kartoffeln"
+        },
+        {
+          "text": "Kartoffelknödel",
+          "hint": "Kartoffelpüree"
+        },
+        {
+          "text": "Gebrochenes Schweinefleisch",
+          "hint": "Brotkrumen"
+        },
+        {
+          "text": "Gulasch",
+          "hint": "Paprika"
+        },
+        {
+          "text": "Kohlrollen",
+          "hint": "gefüllter Kohl"
+        },
+        {
+          "text": "Polnische Bohnen",
+          "hint": "Wurst"
+        },
+        {
+          "text": "Apfelküchlein",
+          "hint": "Backteig"
+        },
+        {
+          "text": "Schlesische Knödel",
+          "hint": "Kartoffeln"
+        },
+        {
+          "text": "Polnischer Gurkensalat",
+          "hint": "Dill"
+        },
+        {
+          "text": "Polnischer Gemüsesalat",
+          "hint": "Mayonnaise"
+        },
+        {
+          "text": "Steak tartare",
+          "hint": "Rohes Rindfleisch"
+        },
+        {
+          "text": "Husten",
+          "hint": "Jam"
+        },
+        {
+          "text": "Käsekuchen",
+          "hint": "Rahmkäse"
+        },
+        {
+          "text": "Apfelkuchen",
+          "hint": "Zimt"
+        },
+        {
+          "text": "Mohn-Saatrolle",
+          "hint": "Mohnsamen"
+        },
+        {
+          "text": "Babka Kuchen",
+          "hint": "Ostern"
+        },
+        {
+          "text": "Brownie",
+          "hint": "Schokolade"
+        },
+        {
+          "text": "Tiramisu",
+          "hint": "Kaffee"
+        },
+        {
+          "text": "Eiscreme",
+          "hint": "Kegel"
+        },
+        {
+          "text": "Sorbet",
+          "hint": "Obst"
+        },
+        {
+          "text": "Pudding",
+          "hint": "Custard"
+        },
+        {
+          "text": "Gelee",
+          "hint": "Gelatine"
+        },
+        {
+          "text": "Hamburger",
+          "hint": "Bun"
+        },
+        {
+          "text": "Hot Dog",
+          "hint": "Senf"
+        },
+        {
+          "text": "Pommes frites",
+          "hint": "Ketchup"
+        },
+        {
+          "text": "Toast",
+          "hint": "Toaster"
+        },
+        {
+          "text": "Sandwich",
+          "hint": "Füllung"
+        },
+        {
+          "text": "Umwicklung",
+          "hint": "Tortilla"
+        },
+        {
+          "text": "Taco",
+          "hint": "Schale"
+        },
+        {
+          "text": "Burrito",
+          "hint": "Bohnen"
+        },
+        {
+          "text": "Quesadilla",
+          "hint": "Schmelzkäse"
+        },
+        {
+          "text": "Nachos",
+          "hint": "Salsa"
+        },
+        {
+          "text": "Curry",
+          "hint": "Gewürze"
+        },
+        {
+          "text": "Ramen",
+          "hint": "Nudeln"
+        },
+        {
+          "text": "Pad Thai",
+          "hint": "Erdnüsse"
+        },
+        {
+          "text": "Pho",
+          "hint": "Brühe"
+        },
+        {
+          "text": "Kimchi",
+          "hint": "Fermentierter Kohl"
+        },
+        {
+          "text": "Falafel",
+          "hint": "Kichererbsen"
+        },
+        {
+          "text": "Hummus",
+          "hint": "Tahini"
+        },
+        {
+          "text": "Kebab",
+          "hint": "Spit"
+        },
+        {
+          "text": "Moussaka",
+          "hint": "Auberginen"
+        },
+        {
+          "text": "Paella",
+          "hint": "Safran"
+        },
+        {
+          "text": "Risotto",
+          "hint": "Arborio-Reis"
+        },
+        {
+          "text": "Lasagne",
+          "hint": "Schichten"
+        },
+        {
+          "text": "Spaghetti",
+          "hint": "Tomatensauce"
+        },
+        {
+          "text": "Ravioli",
+          "hint": "Füllung"
+        },
+        {
+          "text": "Gnocchi",
+          "hint": "Kartoffeln"
+        },
+        {
+          "text": "Bruschetta",
+          "hint": "Tomaten"
+        },
+        {
+          "text": "Focaccia",
+          "hint": "Olivenöl"
+        },
+        {
+          "text": "Baguette",
+          "hint": "Crust"
+        },
+        {
+          "text": "Croissant",
+          "hint": "Schichten"
+        },
+        {
+          "text": "Bagel",
+          "hint": "Loch"
+        },
+        {
+          "text": "Apple",
+          "hint": "Obstgarten"
+        },
+        {
+          "text": "Birne",
+          "hint": "Saft"
+        },
+        {
+          "text": "Bananen",
+          "hint": "Schälen"
+        },
+        {
+          "text": "Orange",
+          "hint": "Zitrusfrüchte"
+        },
+        {
+          "text": "Mandarin",
+          "hint": "Segmente"
+        },
+        {
+          "text": "Zitronen",
+          "hint": "Sauer"
+        },
+        {
+          "text": "Erdbeeren",
+          "hint": "Samen"
+        },
+        {
+          "text": "Himbeere",
+          "hint": "Beere"
+        },
+        {
+          "text": "Blaubeeren",
+          "hint": "Muffin"
+        },
+        {
+          "text": "Wassermelone",
+          "hint": "Rinde"
+        },
+        {
+          "text": "Tomaten",
+          "hint": "Salat"
+        },
+        {
+          "text": "Gurke",
+          "hint": "Einlegen"
+        },
+        {
+          "text": "Karotten",
+          "hint": "Orange"
+        },
+        {
+          "text": "Kartoffeln",
+          "hint": "Frites"
+        },
+        {
+          "text": "Zwiebel",
+          "hint": "Schichten"
+        },
+        {
+          "text": "Knoblauch",
+          "hint": "Nelken"
+        },
+        {
+          "text": "Glockenpfeffer",
+          "hint": "Samen"
+        },
+        {
+          "text": "Brokkoli",
+          "hint": "Blumen"
+        },
+        {
+          "text": "Blumenkohl",
+          "hint": "Kopf"
+        },
+        {
+          "text": "Kürbis",
+          "hint": "Herbst"
+        },
+        {
+          "text": "Schokolade",
+          "hint": "Kakao"
+        },
+        {
+          "text": "Honig",
+          "hint": "Bienen"
+        },
+        {
+          "text": "Jam",
+          "hint": "Obst"
+        },
+        {
+          "text": "Erdnussbutter",
+          "hint": "Ausbreitung"
+        },
+        {
+          "text": "Käse",
+          "hint": "Milch"
+        },
+        {
+          "text": "Joghurt",
+          "hint": "Kulturen"
+        },
+        {
+          "text": "Hüttenkäse",
+          "hint": "Quark"
+        },
+        {
+          "text": "Eier",
+          "hint": "Schale"
+        },
+        {
+          "text": "Speck",
+          "hint": "Streifen"
+        },
+        {
+          "text": "Wurst",
+          "hint": "Gehäuse"
+        },
+        {
+          "text": "Brot",
+          "hint": "Laib"
+        },
+        {
+          "text": "Brotrolle",
+          "hint": "Bäckerei"
+        },
+        {
+          "text": "Reis",
+          "hint": "Körner"
+        },
+        {
+          "text": "Pasta",
+          "hint": "Nudeln"
+        },
+        {
+          "text": "Groben",
+          "hint": "Porridge"
+        },
+        {
+          "text": "Haferflocken",
+          "hint": "Frühstück"
+        },
+        {
+          "text": "Frühstückszerealien",
+          "hint": "Milch"
+        },
+        {
+          "text": "Muttern",
+          "hint": "Schale"
+        },
+        {
+          "text": "Popcorn",
+          "hint": "Kernel"
+        },
+        {
+          "text": "Kartoffelchips",
+          "hint": "Crunch"
+        }
+      ]
+    },
+    {
+      "id": "sports",
+      "name": "Sport",
+      "iconKey": "trophy",
+      "prompts": [
+        {
+          "text": "Fußball",
+          "hint": "Tor"
+        },
+        {
+          "text": "Basketball",
+          "hint": "Korb"
+        },
+        {
+          "text": "Volleyball",
+          "hint": "Netz"
+        },
+        {
+          "text": "Handball",
+          "hint": "Torwart"
+        },
+        {
+          "text": "Tennis",
+          "hint": "Schläger"
+        },
+        {
+          "text": "Tischtennis",
+          "hint": "Schläger"
+        },
+        {
+          "text": "Badminton",
+          "hint": "Federball"
+        },
+        {
+          "text": "Squash",
+          "hint": "Spielfeld"
+        },
+        {
+          "text": "Golf",
+          "hint": "Grün setzen"
+        },
+        {
+          "text": "Baseball",
+          "hint": "Diamant"
+        },
+        {
+          "text": "Eishockey",
+          "hint": "Puck"
+        },
+        {
+          "text": "Feldhockey",
+          "hint": "Stick"
+        },
+        {
+          "text": "Rugby",
+          "hint": "Scrum"
+        },
+        {
+          "text": "American Football",
+          "hint": "Touchdown"
+        },
+        {
+          "text": "Cricket",
+          "hint": "Wicket"
+        },
+        {
+          "text": "Boxen",
+          "hint": "Handschuhe"
+        },
+        {
+          "text": "Kickboxen",
+          "hint": "Tritte"
+        },
+        {
+          "text": "Karate",
+          "hint": "Dojo"
+        },
+        {
+          "text": "Judo",
+          "hint": "Werfen"
+        },
+        {
+          "text": "Taekwondo",
+          "hint": "Kicks"
+        },
+        {
+          "text": "Wrestling",
+          "hint": "Mat"
+        },
+        {
+          "text": "Zaun",
+          "hint": "Folie"
+        },
+        {
+          "text": "Bogenschießen",
+          "hint": "Bogen"
+        },
+        {
+          "text": "Schießen",
+          "hint": "Ziel"
+        },
+        {
+          "text": "Gewichtheben",
+          "hint": "Langhantel"
+        },
+        {
+          "text": "Powerlifting",
+          "hint": "Deadlift"
+        },
+        {
+          "text": "Gymnastik",
+          "hint": "Waagebalken"
+        },
+        {
+          "text": "Akrobatik",
+          "hint": "Tumbling"
+        },
+        {
+          "text": "Calisthenik",
+          "hint": "Körpergewicht"
+        },
+        {
+          "text": "CrossFit",
+          "hint": "Workout"
+        },
+        {
+          "text": "Laufen",
+          "hint": "Ausdauer"
+        },
+        {
+          "text": "Sprint",
+          "hint": "Startblöcke"
+        },
+        {
+          "text": "Marathon",
+          "hint": "42 Kilometer"
+        },
+        {
+          "text": "Halbmarathon",
+          "hint": "21 Kilometer"
+        },
+        {
+          "text": "Race Walking",
+          "hint": "Olympische Spiele"
+        },
+        {
+          "text": "Hochsprung",
+          "hint": "Stange"
+        },
+        {
+          "text": "Weitsprung",
+          "hint": "Sandkiste"
+        },
+        {
+          "text": "Javelin werfen",
+          "hint": "Speer"
+        },
+        {
+          "text": "Diskuswurf",
+          "hint": "Kreis"
+        },
+        {
+          "text": "Geschossen",
+          "hint": "Schwerer Ball"
+        },
+        {
+          "text": "Schwimmen",
+          "hint": "Runden"
+        },
+        {
+          "text": "Wasserspringen",
+          "hint": "Sprungbrett"
+        },
+        {
+          "text": "Wasserpolo",
+          "hint": "Pool"
+        },
+        {
+          "text": "Surfen",
+          "hint": "Wellen"
+        },
+        {
+          "text": "Rudern",
+          "hint": "Ruder"
+        },
+        {
+          "text": "Kanufahren",
+          "hint": "Paddle"
+        },
+        {
+          "text": "Segeln",
+          "hint": "Segel"
+        },
+        {
+          "text": "Tauchen",
+          "hint": "Tauchausrüstung"
+        },
+        {
+          "text": "Rafting",
+          "hint": "Stromschnellen"
+        },
+        {
+          "text": "Fischerei",
+          "hint": "Rod"
+        },
+        {
+          "text": "Skifahren",
+          "hint": "Steigungen"
+        },
+        {
+          "text": "Snowboarden",
+          "hint": "Halfpipe"
+        },
+        {
+          "text": "Biathlon",
+          "hint": "Gewehr"
+        },
+        {
+          "text": "Eiskunstlauf",
+          "hint": "Eisbahn"
+        },
+        {
+          "text": "Eisschnelllauf",
+          "hint": "Gleis"
+        },
+        {
+          "text": "Rodeln",
+          "hint": "Schlitten"
+        },
+        {
+          "text": "Bobsleigh",
+          "hint": "Teamschlitten"
+        },
+        {
+          "text": "Curling",
+          "hint": "Steine"
+        },
+        {
+          "text": "Skisprung",
+          "hint": "Rampe"
+        },
+        {
+          "text": "Alpinskifahren",
+          "hint": "Slalom"
+        },
+        {
+          "text": "Straßenradfahren",
+          "hint": "Peloton"
+        },
+        {
+          "text": "Mountainbiken",
+          "hint": "Trails"
+        },
+        {
+          "text": "BMX",
+          "hint": "Fahrrad"
+        },
+        {
+          "text": "Autorennen",
+          "hint": "Kontrollierte Flagge"
+        },
+        {
+          "text": "Kartierung",
+          "hint": "Kleine Strecke"
+        },
+        {
+          "text": "Motocross",
+          "hint": "Schmutzspur"
+        },
+        {
+          "text": "Rallyerennen",
+          "hint": "Rallyeauto"
+        },
+        {
+          "text": "Reiten",
+          "hint": "Sattel"
+        },
+        {
+          "text": "Polo",
+          "hint": "Mallet"
+        },
+        {
+          "text": "Skateboarding",
+          "hint": "Vorstand"
+        },
+        {
+          "text": "Tanzen",
+          "hint": "Choreografie"
+        },
+        {
+          "text": "Ballett",
+          "hint": "Spitzenschuhe"
+        },
+        {
+          "text": "Breakdance",
+          "hint": "Street Dance"
+        },
+        {
+          "text": "Cheerleading",
+          "hint": "Pom-poms"
+        },
+        {
+          "text": "Yoga",
+          "hint": "Mat"
+        },
+        {
+          "text": "Pilates",
+          "hint": "Kernfestigkeit"
+        },
+        {
+          "text": "Aerobic",
+          "hint": "Musik"
+        },
+        {
+          "text": "Fitnesstraining",
+          "hint": "Workout"
+        },
+        {
+          "text": "Klettern",
+          "hint": "Klippe"
+        },
+        {
+          "text": "Parkour",
+          "hint": "Hindernisse"
+        },
+        {
+          "text": "Billard",
+          "hint": "Stichwort"
+        },
+        {
+          "text": "Bowling",
+          "hint": "Pins"
+        },
+        {
+          "text": "Darts",
+          "hint": "Bullseye"
+        },
+        {
+          "text": "Tischfußball",
+          "hint": "Foosball"
+        },
+        {
+          "text": "Paintball",
+          "hint": "Splatter"
+        },
+        {
+          "text": "Laser-Tag",
+          "hint": "Sensor"
+        },
+        {
+          "text": "Frisbee",
+          "hint": "Fliegende Scheibe"
+        },
+        {
+          "text": "Bocce",
+          "hint": "Zielball"
+        },
+        {
+          "text": "Hula hoop",
+          "hint": "Taille"
+        },
+        {
+          "text": "Relaisrennen",
+          "hint": "Baton"
+        },
+        {
+          "text": "Rennen",
+          "hint": "Ziellinie"
+        },
+        {
+          "text": "Match",
+          "hint": "Anzeiger"
+        },
+        {
+          "text": "Turnier",
+          "hint": "Bremse"
+        },
+        {
+          "text": "Ausbildung",
+          "hint": "Praxis"
+        },
+        {
+          "text": "Medaille",
+          "hint": "Podium"
+        },
+        {
+          "text": "Trophäe",
+          "hint": "Becher"
+        },
+        {
+          "text": "Schiedsrichter",
+          "hint": "Pfeife"
+        },
+        {
+          "text": "Team",
+          "hint": "Spieler"
+        },
+        {
+          "text": "Stadion",
+          "hint": "Stand"
+        },
+        {
+          "text": "Triathlon",
+          "hint": "Drei Ereignisse"
+        }
+      ]
+    },
+    {
+      "id": "professions",
+      "name": "Berufe",
+      "iconKey": "briefcase",
+      "prompts": [
+        {
+          "text": "Arzt",
+          "hint": "Klinik"
+        },
+        {
+          "text": "Krankenschwester",
+          "hint": "Patientenversorgung"
+        },
+        {
+          "text": "Sanitäter",
+          "hint": "Krankenwagen"
+        },
+        {
+          "text": "Zahnarzt",
+          "hint": "Zähne"
+        },
+        {
+          "text": "Tierarzt",
+          "hint": "Tiere"
+        },
+        {
+          "text": "Apotheker",
+          "hint": "Verschreibungen"
+        },
+        {
+          "text": "Psychologe",
+          "hint": "Verstand"
+        },
+        {
+          "text": "Physiotherapeut",
+          "hint": "Rehabilitation"
+        },
+        {
+          "text": "Chirurg",
+          "hint": "Operationssaal"
+        },
+        {
+          "text": "Hebamme",
+          "hint": "Geburt"
+        },
+        {
+          "text": "Lehrer",
+          "hint": "Klassenzimmer"
+        },
+        {
+          "text": "Lehrer im Heimzimmer",
+          "hint": "Teilnahme"
+        },
+        {
+          "text": "Professor",
+          "hint": "Universität"
+        },
+        {
+          "text": "Bibliothekar",
+          "hint": "Bücher"
+        },
+        {
+          "text": "Reisezugwagen",
+          "hint": "Team"
+        },
+        {
+          "text": "Fahrlehrer",
+          "hint": "Lernender Fahrer"
+        },
+        {
+          "text": "Übersetzer",
+          "hint": "Sprachen"
+        },
+        {
+          "text": "Schriftsteller",
+          "hint": "Handschrift"
+        },
+        {
+          "text": "Journalist",
+          "hint": "Nachrichten"
+        },
+        {
+          "text": "Herausgeber",
+          "hint": "Rote Feder"
+        },
+        {
+          "text": "Softwareentwickler",
+          "hint": "Code"
+        },
+        {
+          "text": "UX Designer",
+          "hint": "Usability"
+        },
+        {
+          "text": "Softwaretester",
+          "hint": "Bugs"
+        },
+        {
+          "text": "Netzwerkadministrator",
+          "hint": "Server"
+        },
+        {
+          "text": "Datenanalytiker",
+          "hint": "Karten"
+        },
+        {
+          "text": "Fotograf",
+          "hint": "Objektiv"
+        },
+        {
+          "text": "Kameramann",
+          "hint": "Filmen"
+        },
+        {
+          "text": "Schauspieler",
+          "hint": "Rollen"
+        },
+        {
+          "text": "Regisseur",
+          "hint": "Und Action!"
+        },
+        {
+          "text": "Musiker",
+          "hint": "Instrument"
+        },
+        {
+          "text": "Architekt",
+          "hint": "Blaupause"
+        },
+        {
+          "text": "Ingenieur",
+          "hint": "Design"
+        },
+        {
+          "text": "Landvermesser",
+          "hint": "Theodolit"
+        },
+        {
+          "text": "Elektriker",
+          "hint": "Kabel"
+        },
+        {
+          "text": "Klempner",
+          "hint": "Rohrleitungen"
+        },
+        {
+          "text": "Ziegelleger",
+          "hint": "Ziegel"
+        },
+        {
+          "text": "Carpenter",
+          "hint": "Holz"
+        },
+        {
+          "text": "Schweißer",
+          "hint": "Funken"
+        },
+        {
+          "text": "Mechanik",
+          "hint": "Motor"
+        },
+        {
+          "text": "Dachdecker",
+          "hint": "Schindeln"
+        },
+        {
+          "text": "Chef",
+          "hint": "Küche"
+        },
+        {
+          "text": "Kellner",
+          "hint": "Menü"
+        },
+        {
+          "text": "Barista",
+          "hint": "Espresso"
+        },
+        {
+          "text": "Bäcker",
+          "hint": "Brot"
+        },
+        {
+          "text": "Konditor",
+          "hint": "Frost"
+        },
+        {
+          "text": "Metzger",
+          "hint": "Fleisch"
+        },
+        {
+          "text": "Sommelier",
+          "hint": "Wein"
+        },
+        {
+          "text": "Diätassistent",
+          "hint": "Ernährung"
+        },
+        {
+          "text": "Betriebsinhaber",
+          "hint": "Kulturen"
+        },
+        {
+          "text": "Gärtner",
+          "hint": "Pflanzen"
+        },
+        {
+          "text": "Feuerwehrmann",
+          "hint": "Schlauch"
+        },
+        {
+          "text": "Polizist",
+          "hint": "Patrouille"
+        },
+        {
+          "text": "Soldat",
+          "hint": "einheitlich"
+        },
+        {
+          "text": "Bergretter",
+          "hint": "Rettungsseil"
+        },
+        {
+          "text": "Wachmann",
+          "hint": "Patrouille"
+        },
+        {
+          "text": "Detektiv",
+          "hint": "Hinweise"
+        },
+        {
+          "text": "Richter",
+          "hint": "Gerichtssaal"
+        },
+        {
+          "text": "Rechtsanwalt",
+          "hint": "Rechtsstreit"
+        },
+        {
+          "text": "Staatsanwalt",
+          "hint": "Gerichtsverfahren"
+        },
+        {
+          "text": "Notar",
+          "hint": "Siegel"
+        },
+        {
+          "text": "Fahrer",
+          "hint": "Fahrzeug"
+        },
+        {
+          "text": "Pilot",
+          "hint": "Cockpit"
+        },
+        {
+          "text": "Seemann",
+          "hint": "Schiff"
+        },
+        {
+          "text": "Zugführer",
+          "hint": "Fahrkarten"
+        },
+        {
+          "text": "Kurier",
+          "hint": "Paket"
+        },
+        {
+          "text": "Postbeförderer",
+          "hint": "Briefe"
+        },
+        {
+          "text": "Taxifahrer",
+          "hint": "Fahrerhaus"
+        },
+        {
+          "text": "Triebfahrzeugführer",
+          "hint": "Lokomotive"
+        },
+        {
+          "text": "Absender",
+          "hint": "Funk"
+        },
+        {
+          "text": "Fluglotse",
+          "hint": "Radar"
+        },
+        {
+          "text": "Verkaufsassistent",
+          "hint": "Shopfloor"
+        },
+        {
+          "text": "Kassierer",
+          "hint": "Register"
+        },
+        {
+          "text": "Buchhalter",
+          "hint": "Ledger"
+        },
+        {
+          "text": "Bankier",
+          "hint": "Darlehen"
+        },
+        {
+          "text": "Börsenmakler",
+          "hint": "Aktien"
+        },
+        {
+          "text": "Finanzberater",
+          "hint": "Haushalt"
+        },
+        {
+          "text": "Handelsvertreter",
+          "hint": "Kunden"
+        },
+        {
+          "text": "Betriebsleiter",
+          "hint": "Personal"
+        },
+        {
+          "text": "Personalvermittler",
+          "hint": "Lebensläufe"
+        },
+        {
+          "text": "Unternehmer",
+          "hint": "Start"
+        },
+        {
+          "text": "Friseur",
+          "hint": "Schere"
+        },
+        {
+          "text": "Kosmetikerin",
+          "hint": "Hautpflege"
+        },
+        {
+          "text": "Stylist",
+          "hint": "Kleiderschrank"
+        },
+        {
+          "text": "Schneider",
+          "hint": "Nähmaschine"
+        },
+        {
+          "text": "Uhrmacher",
+          "hint": "Getriebe"
+        },
+        {
+          "text": "Tätowierer",
+          "hint": "Tinte"
+        },
+        {
+          "text": "Massagetherapeutin",
+          "hint": "Muskeln"
+        },
+        {
+          "text": "Florist",
+          "hint": "Bouquet"
+        },
+        {
+          "text": "Pet-Sitter",
+          "hint": "Leine"
+        },
+        {
+          "text": "Reiseführer",
+          "hint": "Karten"
+        },
+        {
+          "text": "Wissenschaftler",
+          "hint": "Laboratorium"
+        },
+        {
+          "text": "Astronaut",
+          "hint": "Raumfahrt"
+        },
+        {
+          "text": "Archäologe",
+          "hint": "Artefakte"
+        },
+        {
+          "text": "Historiker",
+          "hint": "Archiv"
+        },
+        {
+          "text": "Biologe",
+          "hint": "Zellen"
+        },
+        {
+          "text": "Chemiker",
+          "hint": "Reaktionen"
+        },
+        {
+          "text": "Physiker",
+          "hint": "Partikel"
+        },
+        {
+          "text": "Meteorologen",
+          "hint": "Prognose"
+        },
+        {
+          "text": "Ozeanographen",
+          "hint": "Wellen"
+        },
+        {
+          "text": "Förster",
+          "hint": "Wald"
+        }
+      ]
+    },
+    {
+      "id": "nature",
+      "name": "Natur",
+      "iconKey": "leaf",
+      "prompts": [
+        {
+          "text": "Baum",
+          "hint": "Wald"
+        },
+        {
+          "text": "Kiefer",
+          "hint": "Nadeln"
+        },
+        {
+          "text": "Fichte",
+          "hint": "Zapfen"
+        },
+        {
+          "text": "Eiche",
+          "hint": "Eicheln"
+        },
+        {
+          "text": "Birke",
+          "hint": "Weiße Rinde"
+        },
+        {
+          "text": "Ahorn",
+          "hint": "Blätter"
+        },
+        {
+          "text": "Buche",
+          "hint": "Buchennüsse"
+        },
+        {
+          "text": "Willow",
+          "hint": "Flussufer"
+        },
+        {
+          "text": "Tanne",
+          "hint": "Evergreen"
+        },
+        {
+          "text": "Lärche",
+          "hint": "Nadeln"
+        },
+        {
+          "text": "Kaktus",
+          "hint": "Wüste"
+        },
+        {
+          "text": "Fern",
+          "hint": "Fronds"
+        },
+        {
+          "text": "Moos",
+          "hint": "Grüner Teppich"
+        },
+        {
+          "text": "Lichen",
+          "hint": "Symbiose"
+        },
+        {
+          "text": "Ivy",
+          "hint": "Kletterrebe"
+        },
+        {
+          "text": "Bambus",
+          "hint": "Pandas"
+        },
+        {
+          "text": "Palme",
+          "hint": "Tropisch"
+        },
+        {
+          "text": "Baobab",
+          "hint": "Afrikanischer Baum"
+        },
+        {
+          "text": "Redwood",
+          "hint": "Riese"
+        },
+        {
+          "text": "Bonsai",
+          "hint": "Miniatur"
+        },
+        {
+          "text": "Rose",
+          "hint": "Dornen"
+        },
+        {
+          "text": "Tulpen",
+          "hint": "Glühbirne"
+        },
+        {
+          "text": "Daisy",
+          "hint": "Blätter"
+        },
+        {
+          "text": "Sonnenblumen",
+          "hint": "Samen"
+        },
+        {
+          "text": "Mohn",
+          "hint": "Rote Blätter"
+        },
+        {
+          "text": "Lavendel",
+          "hint": "Sachets"
+        },
+        {
+          "text": "Kamille",
+          "hint": "Tee"
+        },
+        {
+          "text": "Löwenzahn",
+          "hint": "Gelbe Blüte"
+        },
+        {
+          "text": "Lilie des Tales",
+          "hint": "Weiße Glocken"
+        },
+        {
+          "text": "Hyazinth",
+          "hint": "Duftstoff"
+        },
+        {
+          "text": "Lotus",
+          "hint": "Seerosen"
+        },
+        {
+          "text": "Orchidee",
+          "hint": "Tropische Blüte"
+        },
+        {
+          "text": "Violett",
+          "hint": "Purpur"
+        },
+        {
+          "text": "Pansy",
+          "hint": "Gartenblume"
+        },
+        {
+          "text": "Marigold",
+          "hint": "Orangenblätter"
+        },
+        {
+          "text": "Nessel",
+          "hint": "Sting"
+        },
+        {
+          "text": "Minze",
+          "hint": "Tee"
+        },
+        {
+          "text": "Basilikum",
+          "hint": "Pesto"
+        },
+        {
+          "text": "Rosmarin",
+          "hint": "Kraut"
+        },
+        {
+          "text": "Thymian",
+          "hint": "Würze"
+        },
+        {
+          "text": "Cloud",
+          "hint": "Wetter"
+        },
+        {
+          "text": "Regen",
+          "hint": "Cloudburst"
+        },
+        {
+          "text": "Schnee",
+          "hint": "Flocken"
+        },
+        {
+          "text": "Hagel",
+          "hint": "Eispellets"
+        },
+        {
+          "text": "Nebel",
+          "hint": "geringe Sicht"
+        },
+        {
+          "text": "Regenbogen",
+          "hint": "Farben"
+        },
+        {
+          "text": "Gewitter",
+          "hint": "Donner"
+        },
+        {
+          "text": "Blitze",
+          "hint": "Sturm"
+        },
+        {
+          "text": "Wind",
+          "hint": "Breeze"
+        },
+        {
+          "text": "Hurrikan",
+          "hint": "Zyklon"
+        },
+        {
+          "text": "Sonne",
+          "hint": "Tageslicht"
+        },
+        {
+          "text": "Mond",
+          "hint": "Phasen"
+        },
+        {
+          "text": "Stern",
+          "hint": "Twinkle"
+        },
+        {
+          "text": "Komet",
+          "hint": "Schwanz"
+        },
+        {
+          "text": "Finsternis",
+          "hint": "Schatten"
+        },
+        {
+          "text": "Milchstraße",
+          "hint": "Spiralgalaxie"
+        },
+        {
+          "text": "Himmel",
+          "hint": "Atmosphäre"
+        },
+        {
+          "text": "Horizont",
+          "hint": "Fernsicht"
+        },
+        {
+          "text": "Sonnenaufgang",
+          "hint": "Morgens"
+        },
+        {
+          "text": "Sonnenuntergang",
+          "hint": "Abends"
+        },
+        {
+          "text": "Berg",
+          "hint": "Peak"
+        },
+        {
+          "text": "Hügel",
+          "hint": "Steigung"
+        },
+        {
+          "text": "Tal",
+          "hint": "Tiefland"
+        },
+        {
+          "text": "Canyon",
+          "hint": "Geschnitzter Felsen"
+        },
+        {
+          "text": "Höhle",
+          "hint": "Dunkelheit"
+        },
+        {
+          "text": "Dune",
+          "hint": "Wüste"
+        },
+        {
+          "text": "Gletscher",
+          "hint": "Eis"
+        },
+        {
+          "text": "Klippe",
+          "hint": "Überhang"
+        },
+        {
+          "text": "Schlucht",
+          "hint": "Enge Schlucht"
+        },
+        {
+          "text": "Clearing",
+          "hint": "Wildblumen"
+        },
+        {
+          "text": "Ozean",
+          "hint": "Salzwasser"
+        },
+        {
+          "text": "Meer",
+          "hint": "Wellen"
+        },
+        {
+          "text": "See",
+          "hint": "Süßwasser"
+        },
+        {
+          "text": "Teich",
+          "hint": "Stilles Wasser"
+        },
+        {
+          "text": "Bach",
+          "hint": "Strömung"
+        },
+        {
+          "text": "Fluss",
+          "hint": "Nebenfluss"
+        },
+        {
+          "text": "Frühjahr",
+          "hint": "Wasserquelle"
+        },
+        {
+          "text": "Sumpf",
+          "hint": "Feuchtgebiete"
+        },
+        {
+          "text": "Riff",
+          "hint": "Korallen"
+        },
+        {
+          "text": "Bay",
+          "hint": "Küste"
+        },
+        {
+          "text": "Frühlingszeit",
+          "hint": "März"
+        },
+        {
+          "text": "Sommer",
+          "hint": "Wärme"
+        },
+        {
+          "text": "Herbst",
+          "hint": "Fallende Blätter"
+        },
+        {
+          "text": "Winter",
+          "hint": "Frost"
+        },
+        {
+          "text": "Morgens",
+          "hint": "Sonnenaufgang"
+        },
+        {
+          "text": "Mittag",
+          "hint": "12.00 Uhr"
+        },
+        {
+          "text": "Abends",
+          "hint": "Sonnenuntergang"
+        },
+        {
+          "text": "Nacht",
+          "hint": "Sterne"
+        },
+        {
+          "text": "Morgengrauen",
+          "hint": "Erstes Licht"
+        },
+        {
+          "text": "Abenddämmerung",
+          "hint": "Sonnenuntergang"
+        },
+        {
+          "text": "Stein",
+          "hint": "Geologie"
+        },
+        {
+          "text": "Boulder",
+          "hint": "Großer Felsen"
+        },
+        {
+          "text": "Sand",
+          "hint": "Strand"
+        },
+        {
+          "text": "Kies",
+          "hint": "Weg"
+        },
+        {
+          "text": "Ton",
+          "hint": "Keramik"
+        },
+        {
+          "text": "Erde",
+          "hint": "Garten"
+        },
+        {
+          "text": "Schlamm",
+          "hint": "Regen"
+        },
+        {
+          "text": "Kristall",
+          "hint": "Gem"
+        },
+        {
+          "text": "Seashell",
+          "hint": "Ozean"
+        },
+        {
+          "text": "Bernstein",
+          "hint": "Fossiles Harz"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "name": "Musik",
+      "iconKey": "music",
+      "prompts": [
+        {
+          "text": "Gitarre",
+          "hint": "Saiten"
+        },
+        {
+          "text": "Bassgitarre",
+          "hint": "Niedrige Noten"
+        },
+        {
+          "text": "Ukulele",
+          "hint": "Vier Saiten"
+        },
+        {
+          "text": "Violine",
+          "hint": "Bogen"
+        },
+        {
+          "text": "Bratsche",
+          "hint": "Streichinstrument"
+        },
+        {
+          "text": "Cello",
+          "hint": "Bogen"
+        },
+        {
+          "text": "Kontrabass",
+          "hint": "niedrigste Saiten"
+        },
+        {
+          "text": "Harfe",
+          "hint": "gerupfte Saiten"
+        },
+        {
+          "text": "Mandoline",
+          "hint": "Volksmusik"
+        },
+        {
+          "text": "Banjo",
+          "hint": "Blaugras"
+        },
+        {
+          "text": "Flügel",
+          "hint": "88 Tasten"
+        },
+        {
+          "text": "Klavier",
+          "hint": "Tasten"
+        },
+        {
+          "text": "Tastatur",
+          "hint": "Klaviertasten"
+        },
+        {
+          "text": "Organ",
+          "hint": "Kirche"
+        },
+        {
+          "text": "Akkordion",
+          "hint": "Balg"
+        },
+        {
+          "text": "Synthesizer",
+          "hint": "Elektronisch"
+        },
+        {
+          "text": "Celesta",
+          "hint": "Tastatur"
+        },
+        {
+          "text": "Xylophon",
+          "hint": "Holzstäbe"
+        },
+        {
+          "text": "Marimba",
+          "hint": "Resonanz"
+        },
+        {
+          "text": "Flute",
+          "hint": "Windinstrument"
+        },
+        {
+          "text": "Konzertflöte",
+          "hint": "Orchester"
+        },
+        {
+          "text": "Aufzeichnungsgerät",
+          "hint": "Klassenzimmer"
+        },
+        {
+          "text": "Klarinette",
+          "hint": "Schilf"
+        },
+        {
+          "text": "Oboe",
+          "hint": "Schilf"
+        },
+        {
+          "text": "Fagott",
+          "hint": "Doppelrohr"
+        },
+        {
+          "text": "Saxofon",
+          "hint": "Schilf"
+        },
+        {
+          "text": "Trompete",
+          "hint": "Messing"
+        },
+        {
+          "text": "Posaune",
+          "hint": "Schlitten"
+        },
+        {
+          "text": "Französisches Horn",
+          "hint": "Messing"
+        },
+        {
+          "text": "Tuba",
+          "hint": "Messing"
+        },
+        {
+          "text": "Harmonika",
+          "hint": "Freirohr"
+        },
+        {
+          "text": "Dudelsäcke",
+          "hint": "Schottland"
+        },
+        {
+          "text": "Didgeridoo",
+          "hint": "Australien"
+        },
+        {
+          "text": "Tamburin",
+          "hint": "Jingle"
+        },
+        {
+          "text": "Trommel",
+          "hint": "Percussion"
+        },
+        {
+          "text": "Snare Trommel",
+          "hint": "Backbeat"
+        },
+        {
+          "text": "Timpani",
+          "hint": "Kesselfässer"
+        },
+        {
+          "text": "Maracas",
+          "hint": "Schütteln"
+        },
+        {
+          "text": "Kastagnetten",
+          "hint": "Klacken"
+        },
+        {
+          "text": "Trommelsatz",
+          "hint": "Percussion"
+        },
+        {
+          "text": "Cymbals",
+          "hint": "Metall"
+        },
+        {
+          "text": "Cowbell",
+          "hint": "Percussion"
+        },
+        {
+          "text": "Bongos",
+          "hint": "Handtrommeln"
+        },
+        {
+          "text": "Conga Trommeln",
+          "hint": "Handtrommeln"
+        },
+        {
+          "text": "Cajón",
+          "hint": "Box Trommel"
+        },
+        {
+          "text": "Djembe",
+          "hint": "Westafrika"
+        },
+        {
+          "text": "Stäbchen",
+          "hint": "Beat"
+        },
+        {
+          "text": "Metronom",
+          "hint": "Tempo"
+        },
+        {
+          "text": "Melody",
+          "hint": "Tune"
+        },
+        {
+          "text": "Rhythmus",
+          "hint": "Beat"
+        },
+        {
+          "text": "Refrain",
+          "hint": "Wiederholte Liedzeile"
+        },
+        {
+          "text": "Strophe",
+          "hint": "Liedtext"
+        },
+        {
+          "text": "Chor",
+          "hint": "Stimmen"
+        },
+        {
+          "text": "Harmonie",
+          "hint": "Akkord"
+        },
+        {
+          "text": "Akkord",
+          "hint": "Harmonie"
+        },
+        {
+          "text": "Note",
+          "hint": "Tonhöhe"
+        },
+        {
+          "text": "Tonleiter",
+          "hint": "Noten"
+        },
+        {
+          "text": "Schlüssel",
+          "hint": "Major oder Minor"
+        },
+        {
+          "text": "Konzert",
+          "hint": "Live-Musik"
+        },
+        {
+          "text": "Probe",
+          "hint": "Übung"
+        },
+        {
+          "text": "Orchester",
+          "hint": "Musiker"
+        },
+        {
+          "text": "Band",
+          "hint": "Ensemble"
+        },
+        {
+          "text": "Solist",
+          "hint": "Ein Performer"
+        },
+        {
+          "text": "Leiter",
+          "hint": "Baton"
+        },
+        {
+          "text": "Komponist",
+          "hint": "Score"
+        },
+        {
+          "text": "Sänger",
+          "hint": "Singen"
+        },
+        {
+          "text": "DJ",
+          "hint": "Drehteller"
+        },
+        {
+          "text": "Hersteller",
+          "hint": "Aufzeichnung"
+        },
+        {
+          "text": "Mikrofon",
+          "hint": "Stimme"
+        },
+        {
+          "text": "Kabel",
+          "hint": "Sound"
+        },
+        {
+          "text": "Verstärker",
+          "hint": "Lautstärke"
+        },
+        {
+          "text": "Studio",
+          "hint": "Aufzeichnung"
+        },
+        {
+          "text": "Bühne",
+          "hint": "Auftritt"
+        },
+        {
+          "text": "Scheinwerfer",
+          "hint": "Lichtstrahl"
+        },
+        {
+          "text": "Schallplatte",
+          "hint": "Album"
+        },
+        {
+          "text": "Kassette",
+          "hint": "Band"
+        },
+        {
+          "text": "Vinylplatte",
+          "hint": "Plattenspieler"
+        },
+        {
+          "text": "Streaming",
+          "hint": "Online"
+        },
+        {
+          "text": "Playlist",
+          "hint": "Schlange"
+        },
+        {
+          "text": "Musikvideo",
+          "hint": "Auf dem Bildschirm"
+        },
+        {
+          "text": "Single",
+          "hint": "Ein Gleis"
+        },
+        {
+          "text": "Album",
+          "hint": "Sammlung"
+        },
+        {
+          "text": "Demo",
+          "hint": "Erste Aufnahme"
+        },
+        {
+          "text": "Remix",
+          "hint": "Neue Version"
+        },
+        {
+          "text": "Sample",
+          "hint": "Kurzer Ausschnitt"
+        },
+        {
+          "text": "Aufzeichnung",
+          "hint": "Studio"
+        },
+        {
+          "text": "Rock",
+          "hint": "Elektrische Gitarren"
+        },
+        {
+          "text": "Pop",
+          "hint": "Funk"
+        },
+        {
+          "text": "Jazz",
+          "hint": "Improvisation"
+        },
+        {
+          "text": "Blues",
+          "hint": "Gitarrenriff"
+        },
+        {
+          "text": "Funk",
+          "hint": "Rillen"
+        },
+        {
+          "text": "Reggae",
+          "hint": "Offbeat"
+        },
+        {
+          "text": "Raps",
+          "hint": "Wordplay"
+        },
+        {
+          "text": "Metall",
+          "hint": "Heavy Riffs"
+        },
+        {
+          "text": "Disco",
+          "hint": "Tanzfläche"
+        },
+        {
+          "text": "Oper",
+          "hint": "Arias"
+        },
+        {
+          "text": "Musikalisch",
+          "hint": "Stufenproduktion"
+        },
+        {
+          "text": "Ballade",
+          "hint": "Liebeslied"
+        },
+        {
+          "text": "Improvisation",
+          "hint": "Es zu erfinden"
+        },
+        {
+          "text": "Sopran",
+          "hint": "Hohe Stimme"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technologie",
+      "iconKey": "cpu",
+      "prompts": [
+        {
+          "text": "App",
+          "hint": "Smartphone"
+        },
+        {
+          "text": "Website",
+          "hint": "Browser"
+        },
+        {
+          "text": "Passwort",
+          "hint": "Login"
+        },
+        {
+          "text": "Benutzername",
+          "hint": "Konto"
+        },
+        {
+          "text": "Profil",
+          "hint": "Bio"
+        },
+        {
+          "text": "Avatar",
+          "hint": "Profilbild"
+        },
+        {
+          "text": "Benachrichtigung",
+          "hint": "Alarm"
+        },
+        {
+          "text": "Nachricht",
+          "hint": "Chat"
+        },
+        {
+          "text": "Emoji",
+          "hint": "Smiley"
+        },
+        {
+          "text": "QR-Code",
+          "hint": "Scancode"
+        },
+        {
+          "text": "Algorithmus",
+          "hint": "Anweisungen"
+        },
+        {
+          "text": "Datenbank",
+          "hint": "Tabellen"
+        },
+        {
+          "text": "Server",
+          "hint": "Hosting"
+        },
+        {
+          "text": "Cloud Computing",
+          "hint": "Online-Speicherung"
+        },
+        {
+          "text": "Netz",
+          "hint": "Verbundene Geräte"
+        },
+        {
+          "text": "Router",
+          "hint": "Internet"
+        },
+        {
+          "text": "Wi-Fi",
+          "hint": "Drahtlos"
+        },
+        {
+          "text": "Bluetooth",
+          "hint": "Paarung"
+        },
+        {
+          "text": "GPS",
+          "hint": "Navigation"
+        },
+        {
+          "text": "Satelliten",
+          "hint": "Orbit"
+        },
+        {
+          "text": "Prozessor",
+          "hint": "Gehirn"
+        },
+        {
+          "text": "RAM",
+          "hint": "Arbeitsspeicher"
+        },
+        {
+          "text": "Festplatte",
+          "hint": "Speicher"
+        },
+        {
+          "text": "Grafikkarte",
+          "hint": "Pixel"
+        },
+        {
+          "text": "Motherboard",
+          "hint": "Komponenten"
+        },
+        {
+          "text": "USB-Kabel",
+          "hint": "Datenübertragung"
+        },
+        {
+          "text": "Bildschirm",
+          "hint": "Anzeige"
+        },
+        {
+          "text": "Tastatur",
+          "hint": "Typisierung"
+        },
+        {
+          "text": "Maus",
+          "hint": "Cursor"
+        },
+        {
+          "text": "Drucker",
+          "hint": "Papier"
+        },
+        {
+          "text": "Roboter",
+          "hint": "Automatisierung"
+        },
+        {
+          "text": "Drohne",
+          "hint": "Luftbilder"
+        },
+        {
+          "text": "Selbstfahrendes Auto",
+          "hint": "Fahrerlos"
+        },
+        {
+          "text": "Smartwatch",
+          "hint": "Handgelenk"
+        },
+        {
+          "text": "E-Reader",
+          "hint": "E-Books"
+        },
+        {
+          "text": "Spielkonsole",
+          "hint": "Gaming"
+        },
+        {
+          "text": "Game Controller",
+          "hint": "Knöpfe"
+        },
+        {
+          "text": "VR Headset",
+          "hint": "Eintauchen"
+        },
+        {
+          "text": "3D-Drucker",
+          "hint": "Prototyp"
+        },
+        {
+          "text": "Gegensprechanlage",
+          "hint": "Entry Buzzer"
+        },
+        {
+          "text": "Künstliche Intelligenz",
+          "hint": "Machine Learning"
+        },
+        {
+          "text": "Chatbot",
+          "hint": "Automatisierte Antworten"
+        },
+        {
+          "text": "Gesichtserkennung",
+          "hint": "Identität"
+        },
+        {
+          "text": "Maschinelle Übersetzung",
+          "hint": "Sprachen"
+        },
+        {
+          "text": "Sprachassistent",
+          "hint": "Siri"
+        },
+        {
+          "text": "Suchmaschine",
+          "hint": "Google"
+        },
+        {
+          "text": "Digitale Karte",
+          "hint": "Richtung"
+        },
+        {
+          "text": "Videoanruf",
+          "hint": "Webcam"
+        },
+        {
+          "text": "Rundfunk",
+          "hint": "Live-Video"
+        },
+        {
+          "text": "Podcast",
+          "hint": "Audioserien"
+        },
+        {
+          "text": "Aktualisierung",
+          "hint": "Neue Features"
+        },
+        {
+          "text": "Backup",
+          "hint": "Wiederherstellung"
+        },
+        {
+          "text": "Datei",
+          "hint": "Dokument"
+        },
+        {
+          "text": "Ordner",
+          "hint": "Verzeichnis"
+        },
+        {
+          "text": "Dokument",
+          "hint": "Textverarbeitung"
+        },
+        {
+          "text": "Tabellenkalkulation",
+          "hint": "Zellen"
+        },
+        {
+          "text": "Präsentation",
+          "hint": "Rutschen"
+        },
+        {
+          "text": "Herausgeber",
+          "hint": "Software"
+        },
+        {
+          "text": "Browser",
+          "hint": "Webseiten"
+        },
+        {
+          "text": "Digitaler Kalender",
+          "hint": "Erinnerungen"
+        },
+        {
+          "text": "Firewall",
+          "hint": "Netzwerksicherheit"
+        },
+        {
+          "text": "Antivirus",
+          "hint": "Malware"
+        },
+        {
+          "text": "Verschlüsselung",
+          "hint": "Scrambled-Daten"
+        },
+        {
+          "text": "Computervirus",
+          "hint": "Infektion"
+        },
+        {
+          "text": "Phishing",
+          "hint": "Betrug"
+        },
+        {
+          "text": "Spam",
+          "hint": "Unerwünschte E-Mail"
+        },
+        {
+          "text": "CAPTCHA",
+          "hint": "Roboterkontrolle"
+        },
+        {
+          "text": "Überprüfung",
+          "hint": "Nämlichkeitsprüfung"
+        },
+        {
+          "text": "Token",
+          "hint": "Authentifizierung"
+        },
+        {
+          "text": "Biometrie",
+          "hint": "Fingerabdruck"
+        },
+        {
+          "text": "Batterie",
+          "hint": "Stromquelle"
+        },
+        {
+          "text": "Drahtloses Laden",
+          "hint": "Induktion"
+        },
+        {
+          "text": "Solarpanel",
+          "hint": "Erneuerbare Energien"
+        },
+        {
+          "text": "Sensor",
+          "hint": "Bewegung"
+        },
+        {
+          "text": "Kamera",
+          "hint": "Aufzeichnung"
+        },
+        {
+          "text": "Mikrofon",
+          "hint": "Spracheingabe"
+        },
+        {
+          "text": "Thermometer",
+          "hint": "Temperatur"
+        },
+        {
+          "text": "Digitaler Maßstab",
+          "hint": "Küche"
+        },
+        {
+          "text": "Automatische Tür",
+          "hint": "Händefrei"
+        },
+        {
+          "text": "LED-Licht",
+          "hint": "Diode"
+        },
+        {
+          "text": "Quellcode",
+          "hint": "Programmtext"
+        },
+        {
+          "text": "Programmierung",
+          "hint": "Code"
+        },
+        {
+          "text": "Einheitstest",
+          "hint": "Qualitätssicherung"
+        },
+        {
+          "text": "Bug",
+          "hint": "Defekt"
+        },
+        {
+          "text": "Debugging",
+          "hint": "Fehlerbehebung"
+        },
+        {
+          "text": "Version",
+          "hint": "Freigabe"
+        },
+        {
+          "text": "Repository",
+          "hint": "Quellenkontrolle"
+        },
+        {
+          "text": "Commit",
+          "hint": "Check-in"
+        },
+        {
+          "text": "Schnittstelle",
+          "hint": "User Experience"
+        },
+        {
+          "text": "Einstellungen",
+          "hint": "Präferenzen"
+        },
+        {
+          "text": "Internet",
+          "hint": "Web"
+        },
+        {
+          "text": "E-Mail",
+          "hint": "Posteingang"
+        },
+        {
+          "text": "Social Media",
+          "hint": "Bahnsteige"
+        },
+        {
+          "text": "Online-Shop",
+          "hint": "Einkaufswagen"
+        },
+        {
+          "text": "Mobiles Bezahlen",
+          "hint": "Tap zum Bezahlen"
+        },
+        {
+          "text": "Online Banking",
+          "hint": "Digitales Konto"
+        },
+        {
+          "text": "Videokonferenz",
+          "hint": "Remote Meeting"
+        },
+        {
+          "text": "Videospiel",
+          "hint": "Unterhaltung"
+        },
+        {
+          "text": "Leaderboard",
+          "hint": "Rangfolge"
+        },
+        {
+          "text": "Virtuelle Realität",
+          "hint": "Simulation"
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "name": "Alltagssituationen",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Verspätet sein",
+          "hint": "Wecker"
+        },
+        {
+          "text": "Aufwachen",
+          "hint": "Morgens"
+        },
+        {
+          "text": "Frühstück",
+          "hint": "Erste Mahlzeit"
+        },
+        {
+          "text": "Zähne putzen",
+          "hint": "Zahnpasta"
+        },
+        {
+          "text": "Duschen",
+          "hint": "Heißes Wasser"
+        },
+        {
+          "text": "Anziehen",
+          "hint": "Schrank"
+        },
+        {
+          "text": "Kämmen Sie Ihre Haare",
+          "hint": "Bürsten"
+        },
+        {
+          "text": "Verpackung",
+          "hint": "Koffer"
+        },
+        {
+          "text": "Das Haus verlassen",
+          "hint": "Türöffnung"
+        },
+        {
+          "text": "Nach Hause kommen",
+          "hint": "Heimkehr"
+        },
+        {
+          "text": "Einkaufen",
+          "hint": "Besorgungen"
+        },
+        {
+          "text": "Warten in der Schlange",
+          "hint": "Checkout"
+        },
+        {
+          "text": "Empfang",
+          "hint": "Einkaufen"
+        },
+        {
+          "text": "Verkauf",
+          "hint": "Rabatt"
+        },
+        {
+          "text": "Bezahlen mit Karte",
+          "hint": "Kartenleser"
+        },
+        {
+          "text": "Schlüssel verloren",
+          "hint": "Schlüsselring"
+        },
+        {
+          "text": "Die Tür öffnen",
+          "hint": "Schleuse"
+        },
+        {
+          "text": "Aufzug",
+          "hint": "Knöpfe"
+        },
+        {
+          "text": "Treppen",
+          "hint": "Stufen"
+        },
+        {
+          "text": "Hausrenovierung",
+          "hint": "Auftragnehmer"
+        },
+        {
+          "text": "Kochen",
+          "hint": "Rezept"
+        },
+        {
+          "text": "Backen",
+          "hint": "Ofen"
+        },
+        {
+          "text": "Das Geschirr machen",
+          "hint": "Platten"
+        },
+        {
+          "text": "Reinigung",
+          "hint": "Entstaubung"
+        },
+        {
+          "text": "Staubsaugen",
+          "hint": "Teppich"
+        },
+        {
+          "text": "Wäsche waschen",
+          "hint": "Wäschekorb"
+        },
+        {
+          "text": "Wäsche aufhängen",
+          "hint": "Wäscheleine"
+        },
+        {
+          "text": "Kleidung falten",
+          "hint": "Kleiderschrank"
+        },
+        {
+          "text": "Den Müll wegnehmen",
+          "hint": "Behälter"
+        },
+        {
+          "text": "Bewässerung der Pflanzen",
+          "hint": "Gießkanne"
+        },
+        {
+          "text": "Telefonieren",
+          "hint": "Klingeln"
+        },
+        {
+          "text": "Eine Nachricht schreiben",
+          "hint": "Tastatur"
+        },
+        {
+          "text": "Eine Nachricht lesen",
+          "hint": "Posteingang"
+        },
+        {
+          "text": "Ein Foto machen",
+          "hint": "Kamera"
+        },
+        {
+          "text": "Ein Paket abholen",
+          "hint": "Lieferung"
+        },
+        {
+          "text": "Mailing einen Brief",
+          "hint": "Mailbox"
+        },
+        {
+          "text": "Drucken",
+          "hint": "Drucker"
+        },
+        {
+          "text": "Auf der Suche nach einer Adresse",
+          "hint": "Navigation"
+        },
+        {
+          "text": "Eine Reservierung vornehmen",
+          "hint": "Hotelzimmer"
+        },
+        {
+          "text": "Stornierung",
+          "hint": "Planänderung"
+        },
+        {
+          "text": "Sitzung",
+          "hint": "Kalender"
+        },
+        {
+          "text": "Gespräch",
+          "hint": "Small Talk"
+        },
+        {
+          "text": "Stellen Sie sich vor",
+          "hint": "Name"
+        },
+        {
+          "text": "Sich entschuldigen",
+          "hint": "Es tut mir leid"
+        },
+        {
+          "text": "Kompliment",
+          "hint": "Freundliche Worte"
+        },
+        {
+          "text": "Argument",
+          "hint": "Uneinigkeit"
+        },
+        {
+          "text": "Vereinbarung",
+          "hint": "Handshake"
+        },
+        {
+          "text": "Witz",
+          "hint": "Punchline"
+        },
+        {
+          "text": "Geheim",
+          "hint": "Vertraulich"
+        },
+        {
+          "text": "Klatsch",
+          "hint": "Flüstern"
+        },
+        {
+          "text": "Arbeit",
+          "hint": "Büro"
+        },
+        {
+          "text": "Lektion",
+          "hint": "Schule"
+        },
+        {
+          "text": "Prüfung",
+          "hint": "Fragen"
+        },
+        {
+          "text": "Hausaufgaben",
+          "hint": "Zuweisung"
+        },
+        {
+          "text": "Präsentation",
+          "hint": "Rutschen"
+        },
+        {
+          "text": "Bruch",
+          "hint": "Kaffeepause"
+        },
+        {
+          "text": "Verlassen Sie die Arbeit",
+          "hint": "Auszeit"
+        },
+        {
+          "text": "Urlaub",
+          "hint": "Reisen"
+        },
+        {
+          "text": "Wochenende",
+          "hint": "Samstag"
+        },
+        {
+          "text": "Tag frei",
+          "hint": "Entspannung"
+        },
+        {
+          "text": "Reise",
+          "hint": "Koffer"
+        },
+        {
+          "text": "Fahrkarte",
+          "hint": "Bordkarte"
+        },
+        {
+          "text": "Fahrkartenkontrolle",
+          "hint": "Inspektor"
+        },
+        {
+          "text": "Eine Verbindung herstellen",
+          "hint": "Zug"
+        },
+        {
+          "text": "Warten",
+          "hint": "Bahnsteig"
+        },
+        {
+          "text": "Gepäck verloren",
+          "hint": "Gepäckkarussell"
+        },
+        {
+          "text": "Check-in",
+          "hint": "Flughafen"
+        },
+        {
+          "text": "Karte",
+          "hint": "Richtung"
+        },
+        {
+          "text": "Sightseeing",
+          "hint": "Postkarte"
+        },
+        {
+          "text": "Andenken",
+          "hint": "Musik"
+        },
+        {
+          "text": "Partei",
+          "hint": "Kerzen"
+        },
+        {
+          "text": "Geburtstag",
+          "hint": "Frost"
+        },
+        {
+          "text": "Kuchen",
+          "hint": "Umschlagpapier"
+        },
+        {
+          "text": "Geschenk",
+          "hint": "Choreografie"
+        },
+        {
+          "text": "Tanzen",
+          "hint": "Mikrofon"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Würfel"
+        },
+        {
+          "text": "Brettspiel",
+          "hint": "Würfel"
+        },
+        {
+          "text": "Gruppenfoto",
+          "hint": "Kamera"
+        },
+        {
+          "text": "Anstoßen",
+          "hint": "Erhobene Gläser"
+        },
+        {
+          "text": "Überraschung",
+          "hint": "Geheimplan"
+        },
+        {
+          "text": "Vom Regen überrascht werden",
+          "hint": "Nasse Kleidung"
+        },
+        {
+          "text": "Handy mit leerem Akku",
+          "hint": "Ladegerät"
+        },
+        {
+          "text": "Kein Internet",
+          "hint": "Router"
+        },
+        {
+          "text": "Kalter Kaffee",
+          "hint": "Tasse"
+        },
+        {
+          "text": "Verbranntes Abendessen",
+          "hint": "Rauchmelder"
+        },
+        {
+          "text": "Leerer Kühlschrank",
+          "hint": "Einkaufsliste"
+        },
+        {
+          "text": "Gebrochener Absatz",
+          "hint": "Schuhreparatur"
+        },
+        {
+          "text": "Fleck auf der Kleidung",
+          "hint": "Wäsche"
+        },
+        {
+          "text": "Lärmender Nachbar",
+          "hint": "Dünne Wände"
+        },
+        {
+          "text": "Schläfriger Morgen",
+          "hint": "Kaffee"
+        },
+        {
+          "text": "Einschlafen",
+          "hint": "Schlafenszeit"
+        },
+        {
+          "text": "Traum",
+          "hint": "Unterbewusst"
+        },
+        {
+          "text": "Albtraum",
+          "hint": "Schrecklicher Traum"
+        },
+        {
+          "text": "Nap",
+          "hint": "Power Nap"
+        },
+        {
+          "text": "Ein Buch lesen",
+          "hint": "Seiten"
+        },
+        {
+          "text": "Einen Film anschauen",
+          "hint": "Popcorn"
+        },
+        {
+          "text": "Musik hören",
+          "hint": "Kopfhörer"
+        },
+        {
+          "text": "Spazierengehen",
+          "hint": "Frischluft"
+        },
+        {
+          "text": "Entspannen",
+          "hint": "Abwickeln"
+        },
+        {
+          "text": "Den Schrank ausräumen",
+          "hint": "Aufhänger"
+        }
+      ]
+    },
+    {
+      "id": "fantasy",
+      "name": "Fantasie",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Drachen",
+          "hint": "Feueratmung"
+        },
+        {
+          "text": "Einhorn",
+          "hint": "Horn"
+        },
+        {
+          "text": "Meerjungfrau",
+          "hint": "Unterwasser"
+        },
+        {
+          "text": "Fee",
+          "hint": "Flügel"
+        },
+        {
+          "text": "Zauberer",
+          "hint": "Spellcasting"
+        },
+        {
+          "text": "Hexe",
+          "hint": "Kessel"
+        },
+        {
+          "text": "Ritter",
+          "hint": "Rüstung"
+        },
+        {
+          "text": "Prinzessin",
+          "hint": "Glasschuh"
+        },
+        {
+          "text": "König",
+          "hint": "Krone"
+        },
+        {
+          "text": "Königin",
+          "hint": "Zepter"
+        },
+        {
+          "text": "Kobold",
+          "hint": "Höhle"
+        },
+        {
+          "text": "Troll",
+          "hint": "Brücke"
+        },
+        {
+          "text": "Elf",
+          "hint": "Wald"
+        },
+        {
+          "text": "Zwerg",
+          "hint": "Minen"
+        },
+        {
+          "text": "Riese",
+          "hint": "Märchen"
+        },
+        {
+          "text": "Phoenix",
+          "hint": "Wiedergeburt"
+        },
+        {
+          "text": "Basilisk",
+          "hint": "Blick"
+        },
+        {
+          "text": "Griffin",
+          "hint": "Löwen"
+        },
+        {
+          "text": "Centaur",
+          "hint": "Pferd"
+        },
+        {
+          "text": "Minotaurus",
+          "hint": "Labyrinth"
+        },
+        {
+          "text": "Vampir",
+          "hint": "Fische"
+        },
+        {
+          "text": "Werwolf",
+          "hint": "Vollmond"
+        },
+        {
+          "text": "Geist",
+          "hint": "Eindringlich"
+        },
+        {
+          "text": "Mumie",
+          "hint": "Bandagen"
+        },
+        {
+          "text": "Zombie",
+          "hint": "Untote"
+        },
+        {
+          "text": "Monster",
+          "hint": "Erschreckend"
+        },
+        {
+          "text": "Dämon",
+          "hint": "Unterwelt"
+        },
+        {
+          "text": "Engel",
+          "hint": "Halo"
+        },
+        {
+          "text": "Alien",
+          "hint": "UFO"
+        },
+        {
+          "text": "Kampfroboter",
+          "hint": "Battlefield"
+        },
+        {
+          "text": "Zauberstab",
+          "hint": "Zauberspruch"
+        },
+        {
+          "text": "Trank",
+          "hint": "Brew"
+        },
+        {
+          "text": "Kristallkugel",
+          "hint": "Wahrsagerei"
+        },
+        {
+          "text": "Fliegender Teppich",
+          "hint": "Genie"
+        },
+        {
+          "text": "Tarnkappe",
+          "hint": "Unsichtbarkeit"
+        },
+        {
+          "text": "Lichtschwert",
+          "hint": "Weltraumsaga"
+        },
+        {
+          "text": "Schatzkarte",
+          "hint": "X markiert den Punkt"
+        },
+        {
+          "text": "Schatztruhe",
+          "hint": "Gold"
+        },
+        {
+          "text": "Verzauberter Wald",
+          "hint": "Magie"
+        },
+        {
+          "text": "Burg in den Wolken",
+          "hint": "Märchen"
+        },
+        {
+          "text": "Unterirdische Stadt",
+          "hint": "Unterirdisch"
+        },
+        {
+          "text": "Mysteriöse Insel",
+          "hint": "Abenteuer"
+        },
+        {
+          "text": "Portal",
+          "hint": "Gateway"
+        },
+        {
+          "text": "Zeitmaschine",
+          "hint": "DeLorean"
+        },
+        {
+          "text": "Drachenei",
+          "hint": "Schlüpfen"
+        },
+        {
+          "text": "Zauberring",
+          "hint": "Finger"
+        },
+        {
+          "text": "Zauberbuch",
+          "hint": "Zauberer"
+        },
+        {
+          "text": "Zauber",
+          "hint": "Brandstiftung"
+        },
+        {
+          "text": "Fluch",
+          "hint": "Pech"
+        },
+        {
+          "text": "Prophezeiung",
+          "hint": "Zukunft"
+        },
+        {
+          "text": "Quest",
+          "hint": "Heldenhafte Aufgabe"
+        },
+        {
+          "text": "Held",
+          "hint": "Meister"
+        },
+        {
+          "text": "Antihelden",
+          "hint": "Bösewicht"
+        },
+        {
+          "text": "Reisebegleiter",
+          "hint": "Sidekick"
+        },
+        {
+          "text": "Dark Lord",
+          "hint": "Böse"
+        },
+        {
+          "text": "Versteckte Kammer",
+          "hint": "Versteckte Tür"
+        },
+        {
+          "text": "Labyrinth",
+          "hint": "Drehungen"
+        },
+        {
+          "text": "Fallen",
+          "hint": "Snare"
+        },
+        {
+          "text": "Schatz",
+          "hint": "Gold"
+        },
+        {
+          "text": "Amulett",
+          "hint": "Schutz"
+        },
+        {
+          "text": "Krone",
+          "hint": "Lizenzgebühren"
+        },
+        {
+          "text": "Thron",
+          "hint": "Königlicher Sitz"
+        },
+        {
+          "text": "Arena",
+          "hint": "Gladiatoren"
+        },
+        {
+          "text": "Wizard Turnier",
+          "hint": "Spellcasting"
+        },
+        {
+          "text": "Schule der Magie",
+          "hint": "Schule"
+        },
+        {
+          "text": "Heldenakademie",
+          "hint": "Ausbildung"
+        },
+        {
+          "text": "Weltraumschlacht",
+          "hint": "Galaxie"
+        },
+        {
+          "text": "Außerirdischer Planet",
+          "hint": "Außerirdische"
+        },
+        {
+          "text": "Raumschiff",
+          "hint": "Start"
+        },
+        {
+          "text": "Orbitalstation",
+          "hint": "Satelliten"
+        },
+        {
+          "text": "Helferroboter",
+          "hint": "künstlich"
+        },
+        {
+          "text": "Schwert",
+          "hint": "Blatt"
+        },
+        {
+          "text": "Schild",
+          "hint": "Verteidigung"
+        },
+        {
+          "text": "Bogen",
+          "hint": "Pfeile"
+        },
+        {
+          "text": "Rüstung",
+          "hint": "Schutz"
+        },
+        {
+          "text": "Helm",
+          "hint": "Schutz"
+        },
+        {
+          "text": "Elixir",
+          "hint": "Brew"
+        },
+        {
+          "text": "Magisches Portal",
+          "hint": "Gateway"
+        },
+        {
+          "text": "Verzaubertes Objekt",
+          "hint": "Verzauberung"
+        },
+        {
+          "text": "Alte Ruinen",
+          "hint": "Lost City"
+        },
+        {
+          "text": "Tempel",
+          "hint": "Anbetung"
+        },
+        {
+          "text": "Verfluchtes Schiff",
+          "hint": "Geister"
+        },
+        {
+          "text": "Land aus Eis",
+          "hint": "Frost"
+        },
+        {
+          "text": "Land des Feuers",
+          "hint": "Lava"
+        },
+        {
+          "text": "Land der Träume",
+          "hint": "Slumber"
+        },
+        {
+          "text": "Land der Schatten",
+          "hint": "Dunkelheit"
+        },
+        {
+          "text": "Land des Lichts",
+          "hint": "Strahlung"
+        },
+        {
+          "text": "Großer Krieg",
+          "hint": "Schlachten"
+        },
+        {
+          "text": "Allianz",
+          "hint": "Partnerschaft"
+        },
+        {
+          "text": "Verrat",
+          "hint": "Loyalität"
+        },
+        {
+          "text": "Duell",
+          "hint": "Schwerter"
+        },
+        {
+          "text": "Flucht",
+          "hint": "Ausweg"
+        },
+        {
+          "text": "Chase",
+          "hint": "Verfolgung"
+        },
+        {
+          "text": "Entdeckung",
+          "hint": "Offenbarung"
+        },
+        {
+          "text": "Geheimnis",
+          "hint": "Geheim"
+        },
+        {
+          "text": "Legende",
+          "hint": "Folklore"
+        },
+        {
+          "text": "Abenteuer",
+          "hint": "Quest"
+        },
+        {
+          "text": "Finale",
+          "hint": "Ende"
+        },
+        {
+          "text": "Drachenturm",
+          "hint": "Drachenhöhle"
+        },
+        {
+          "text": "Sternenportal",
+          "hint": "Gateway zum Weltraum"
+        }
+      ]
+    },
+    {
+      "id": "adult",
+      "name": "18+",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Kuss",
+          "hint": "Erstens"
+        },
+        {
+          "text": "Flirten",
+          "hint": "Augenkontakt"
+        },
+        {
+          "text": "Leidenschaft",
+          "hint": "Nacht"
+        },
+        {
+          "text": "Wunsch",
+          "hint": "Blick"
+        },
+        {
+          "text": "Zärtlichkeit",
+          "hint": "Hand"
+        },
+        {
+          "text": "Flüstern",
+          "hint": "Ohr"
+        },
+        {
+          "text": "Intimität",
+          "hint": "Atem"
+        },
+        {
+          "text": "Hotel",
+          "hint": "Empfang"
+        },
+        {
+          "text": "Massage",
+          "hint": "Öle"
+        },
+        {
+          "text": "Bad",
+          "hint": "Blasen"
+        },
+        {
+          "text": "Kerzen",
+          "hint": "Schatten"
+        },
+        {
+          "text": "Lingerie",
+          "hint": "Schublade"
+        },
+        {
+          "text": "Strümpfe",
+          "hint": "Gurtband"
+        },
+        {
+          "text": "High Heels",
+          "hint": "Stufe"
+        },
+        {
+          "text": "Duft",
+          "hint": "Hals"
+        },
+        {
+          "text": "Haut",
+          "hint": "Wärme"
+        },
+        {
+          "text": "Hals",
+          "hint": "Kuss"
+        },
+        {
+          "text": "Zurück",
+          "hint": "Shiver"
+        },
+        {
+          "text": "Hüften",
+          "hint": "Rhythmus"
+        },
+        {
+          "text": "Oberschenkel",
+          "hint": "Weichheit"
+        },
+        {
+          "text": "Verführung",
+          "hint": "Spiel"
+        },
+        {
+          "text": "Versuchung",
+          "hint": "Lächeln"
+        },
+        {
+          "text": "Geheim",
+          "hint": "Schreiben"
+        },
+        {
+          "text": "Verboten",
+          "hint": "Obst"
+        },
+        {
+          "text": "Affäre",
+          "hint": "Ehemann"
+        },
+        {
+          "text": "Betrug",
+          "hint": "Telefon"
+        },
+        {
+          "text": "Shiver",
+          "hint": "Wirbelsäule"
+        },
+        {
+          "text": "Aufregung",
+          "hint": "Adrenalin"
+        },
+        {
+          "text": "Erregung",
+          "hint": "Puls"
+        },
+        {
+          "text": "Freude",
+          "hint": "Seufzer"
+        },
+        {
+          "text": "Küssen",
+          "hint": "Langsam"
+        },
+        {
+          "text": "Kuschen",
+          "hint": "Waffen"
+        },
+        {
+          "text": "Streicheln",
+          "hint": "Finger"
+        },
+        {
+          "text": "Beißen",
+          "hint": "Zähne"
+        },
+        {
+          "text": "Kratzen",
+          "hint": "Fingernägel"
+        },
+        {
+          "text": "Anziehung",
+          "hint": "Chemie"
+        },
+        {
+          "text": "Magnetismus",
+          "hint": "Blick"
+        },
+        {
+          "text": "Funken",
+          "hint": "Erstens"
+        },
+        {
+          "text": "Wärme",
+          "hint": "Haut"
+        },
+        {
+          "text": "Feuchtigkeit",
+          "hint": "Atem"
+        },
+        {
+          "text": "Heiß",
+          "hint": "Wangen"
+        },
+        {
+          "text": "Schatten",
+          "hint": "Wand"
+        },
+        {
+          "text": "Balkon",
+          "hint": "Nacht"
+        },
+        {
+          "text": "Regen",
+          "hint": "Fensterscheibe"
+        },
+        {
+          "text": "Samt",
+          "hint": "Berührung"
+        },
+        {
+          "text": "Spitze",
+          "hint": "Kante"
+        },
+        {
+          "text": "Seide",
+          "hint": "Bettwäsche"
+        },
+        {
+          "text": "Parfüm",
+          "hint": "Handgelenk"
+        },
+        {
+          "text": "Lippenstift",
+          "hint": "Spuren"
+        },
+        {
+          "text": "Ohrring",
+          "hint": "Ohr"
+        }
+      ]
+    },
+    {
+      "id": "flirt",
+      "name": "Flirten",
+      "iconKey": "heart",
+      "prompts": [
+        {
+          "text": "Flirten",
+          "hint": "Telefonnummer"
+        },
+        {
+          "text": "Koketterie",
+          "hint": "Lächeln"
+        },
+        {
+          "text": "Zurückhaltung",
+          "hint": "Wimpern"
+        },
+        {
+          "text": "Verführung",
+          "hint": "Blick"
+        },
+        {
+          "text": "Wunsch",
+          "hint": "Leidenschaft"
+        },
+        {
+          "text": "Leidenschaft",
+          "hint": "Kuss"
+        },
+        {
+          "text": "Chemie",
+          "hint": "Funken"
+        },
+        {
+          "text": "Funken",
+          "hint": "Spannung"
+        },
+        {
+          "text": "Spannung",
+          "hint": "Shiver"
+        },
+        {
+          "text": "Thrill",
+          "hint": "Adrenalin"
+        },
+        {
+          "text": "Adrenalin",
+          "hint": "Risiko"
+        },
+        {
+          "text": "Provokation",
+          "hint": "Wette"
+        },
+        {
+          "text": "Anspielungen",
+          "hint": "Witz"
+        },
+        {
+          "text": "Doppelte Bedeutung",
+          "hint": "Anmerkung"
+        },
+        {
+          "text": "Subtext",
+          "hint": "Gespräch"
+        },
+        {
+          "text": "Intrigen",
+          "hint": "Klatsch"
+        },
+        {
+          "text": "Geheim",
+          "hint": "Geheimnis"
+        },
+        {
+          "text": "Geheimnis",
+          "hint": "Riddle"
+        },
+        {
+          "text": "Erröten",
+          "hint": "Verlegenheit"
+        },
+        {
+          "text": "Wink",
+          "hint": "Auge"
+        },
+        {
+          "text": "Freude",
+          "hint": "Kompliment"
+        },
+        {
+          "text": "Nähe",
+          "hint": "Berührung"
+        },
+        {
+          "text": "Charm",
+          "hint": "Allure"
+        },
+        {
+          "text": "Faszination",
+          "hint": "Neugier"
+        },
+        {
+          "text": "Allure",
+          "hint": "Charisma"
+        },
+        {
+          "text": "Vertrauen",
+          "hint": "Mut"
+        },
+        {
+          "text": "Scheuheit",
+          "hint": "Erröten"
+        },
+        {
+          "text": "Mut",
+          "hint": "Risiko"
+        },
+        {
+          "text": "Risiko",
+          "hint": "Gamble"
+        },
+        {
+          "text": "Stakes",
+          "hint": "Wette"
+        },
+        {
+          "text": "Versuchung",
+          "hint": "Sin"
+        },
+        {
+          "text": "Emotionen",
+          "hint": "Spannung"
+        },
+        {
+          "text": "Rivalen",
+          "hint": "Eifersucht"
+        },
+        {
+          "text": "Riddle",
+          "hint": "Geheimnis"
+        },
+        {
+          "text": "Chase",
+          "hint": "Adrenalin"
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "name": "SEX",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Heißes mädchen",
+          "hint": "Knie"
+        },
+        {
+          "text": "Hals",
+          "hint": "Tränen"
+        },
+        {
+          "text": "Analsex",
+          "hint": "Kopf"
+        },
+        {
+          "text": "Doppelte Penetration",
+          "hint": "Drei"
+        },
+        {
+          "text": "Creampie",
+          "hint": "Innen"
+        },
+        {
+          "text": "Gesichtsbesamung",
+          "hint": "Gesicht"
+        },
+        {
+          "text": "Spritzen",
+          "hint": "Brunnen"
+        },
+        {
+          "text": "Bondage",
+          "hint": "Seile"
+        },
+        {
+          "text": "BDSM",
+          "hint": "Handschellen"
+        },
+        {
+          "text": "Spanking",
+          "hint": "Gesäß"
+        },
+        {
+          "text": "Pegging",
+          "hint": "Strap-on"
+        },
+        {
+          "text": "Rollenspiel",
+          "hint": "Kostüm"
+        },
+        {
+          "text": "Daddy",
+          "hint": "Dominante Rolle"
+        },
+        {
+          "text": "Pet play",
+          "hint": "Halskragen"
+        },
+        {
+          "text": "Cuckolding",
+          "hint": "Eifersucht"
+        },
+        {
+          "text": "Hotwife",
+          "hint": "Ehefrau"
+        },
+        {
+          "text": "Dreier",
+          "hint": "Drei Personen"
+        },
+        {
+          "text": "Gangbang",
+          "hint": "Schlange"
+        },
+        {
+          "text": "Öffentlicher Sex",
+          "hint": "Risiko"
+        },
+        {
+          "text": "Quickie",
+          "hint": "Toilette"
+        },
+        {
+          "text": "Fahrzeug",
+          "hint": "Parkplatz"
+        },
+        {
+          "text": "Büro",
+          "hint": "Schreibtisch"
+        },
+        {
+          "text": "Dusche",
+          "hint": "Seife"
+        },
+        {
+          "text": "Spiegel",
+          "hint": "Reflexion"
+        },
+        {
+          "text": "Augenbinde",
+          "hint": "Dunkelheit"
+        },
+        {
+          "text": "Handschellen",
+          "hint": "Metall"
+        },
+        {
+          "text": "Peitsche",
+          "hint": "Weiche"
+        },
+        {
+          "text": "Klemmen",
+          "hint": "Nippel"
+        },
+        {
+          "text": "Vibrator",
+          "hint": "Vibration"
+        },
+        {
+          "text": "Dildo",
+          "hint": "Silikon"
+        },
+        {
+          "text": "Stößel",
+          "hint": "Kopf"
+        },
+        {
+          "text": "Perlen",
+          "hint": "String"
+        },
+        {
+          "text": "Hahnenring",
+          "hint": "Druck"
+        },
+        {
+          "text": "Kanten",
+          "hint": "Kante"
+        },
+        {
+          "text": "Kontrolle",
+          "hint": "Verbot"
+        },
+        {
+          "text": "Zwang",
+          "hint": "Barmherzigkeit"
+        },
+        {
+          "text": "Ruinierter Orgasmus",
+          "hint": "unterbrochen"
+        },
+        {
+          "text": "Prostata",
+          "hint": "Drüse"
+        },
+        {
+          "text": "G-Punkt",
+          "hint": "Zentrum"
+        },
+        {
+          "text": "Ausbildung",
+          "hint": "Reflex"
+        },
+        {
+          "text": "Nass",
+          "hint": "Speichel"
+        },
+        {
+          "text": "Bälle",
+          "hint": "Saugen"
+        },
+        {
+          "text": "Rimmen",
+          "hint": "Kopf"
+        },
+        {
+          "text": "Facesitting",
+          "hint": "Thron"
+        },
+        {
+          "text": "Neunundsechzig",
+          "hint": "Gegenüber"
+        },
+        {
+          "text": "Doggy Style",
+          "hint": "Von hinten"
+        },
+        {
+          "text": "Missionarsstellung",
+          "hint": "Von Angesicht zu Angesicht"
+        },
+        {
+          "text": "Reiten",
+          "hint": "Oben"
+        },
+        {
+          "text": "Reverse Cowgirl",
+          "hint": "Hinten"
+        },
+        {
+          "text": "Neigungslage",
+          "hint": "Bauch"
+        }
+      ]
+    },
+    {
+      "id": "international_stars",
+      "name": "Internationale Stars",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Taylor Swift",
+          "hint": "Gitarre"
+        },
+        {
+          "text": "Beyoncé",
+          "hint": "Destiny's Child"
+        },
+        {
+          "text": "Rihanna",
+          "hint": "Barbados"
+        },
+        {
+          "text": "Lady Gaga",
+          "hint": "Poker Face"
+        },
+        {
+          "text": "Adele",
+          "hint": "London"
+        },
+        {
+          "text": "Justin Bieber",
+          "hint": "Kanada"
+        },
+        {
+          "text": "Leonardo DiCaprio",
+          "hint": "Titanic"
+        },
+        {
+          "text": "Brad Pitt",
+          "hint": "Hollywood"
+        },
+        {
+          "text": "Angelina Jolie",
+          "hint": "Maleficent"
+        },
+        {
+          "text": "Tom Cruise",
+          "hint": "Mission: Impossible"
+        },
+        {
+          "text": "Dwayne Johnson",
+          "hint": "The Rock"
+        },
+        {
+          "text": "Will Smith",
+          "hint": "Bel-Air"
+        },
+        {
+          "text": "Jennifer Aniston",
+          "hint": "Friends"
+        },
+        {
+          "text": "Keanu Reeves",
+          "hint": "The Matrix"
+        },
+        {
+          "text": "Emma Watson",
+          "hint": "Hermione"
+        },
+        {
+          "text": "Cristiano Ronaldo",
+          "hint": "Portugal"
+        },
+        {
+          "text": "Lionel Messi",
+          "hint": "Argentinien"
+        },
+        {
+          "text": "Michael Jordan",
+          "hint": "Basketball"
+        },
+        {
+          "text": "Oprah Winfrey",
+          "hint": "Talkshow"
+        },
+        {
+          "text": "Kim Kardashian",
+          "hint": "Reality TV"
+        },
+        {
+          "text": "Johnny Depp",
+          "hint": "Jack Sparrow"
+        },
+        {
+          "text": "Scarlett Johansson",
+          "hint": "Black Widow"
+        },
+        {
+          "text": "Robert Downey Jr.",
+          "hint": "Iron Man"
+        },
+        {
+          "text": "Meryl Streep",
+          "hint": "The Devil Wears Prada"
+        },
+        {
+          "text": "Zendaya",
+          "hint": "Euphoria"
+        },
+        {
+          "text": "Chris Hemsworth",
+          "hint": "Thor"
+        },
+        {
+          "text": "Billie Eilish",
+          "hint": "Bad Guy"
+        },
+        {
+          "text": "Ed Sheeran",
+          "hint": "Shape of You"
+        },
+        {
+          "text": "Serena Williams",
+          "hint": "Tennis"
+        },
+        {
+          "text": "Novak Djokovic",
+          "hint": "Serbien"
+        }
+      ]
+    },
+    {
+      "id": "christmas",
+      "name": "Weihnachten",
+      "iconKey": "tree",
+      "prompts": [
+        {
+          "text": "Weihnachtsbaum",
+          "hint": "Wohnzimmer"
+        },
+        {
+          "text": "Christbaumkugel",
+          "hint": "Zerbrechlich"
+        },
+        {
+          "text": "Girlande",
+          "hint": "Länge"
+        },
+        {
+          "text": "Lichterkette",
+          "hint": "Strom"
+        },
+        {
+          "text": "Weihnachtsstern",
+          "hint": "Fensterbank"
+        },
+        {
+          "text": "Baumspitze",
+          "hint": "Höhe"
+        },
+        {
+          "text": "Geschenk",
+          "hint": "Überraschung"
+        },
+        {
+          "text": "Geschenkband",
+          "hint": "Verzierung"
+        },
+        {
+          "text": "Geschenkpapier",
+          "hint": "Schere"
+        },
+        {
+          "text": "Weihnachtsmann",
+          "hint": "Nacht"
+        },
+        {
+          "text": "Rentier",
+          "hint": "Kälte"
+        },
+        {
+          "text": "Schlitten",
+          "hint": "Reise"
+        },
+        {
+          "text": "Weihnachtswichtel",
+          "hint": "Werkstatt"
+        },
+        {
+          "text": "Kamin",
+          "hint": "Ruß"
+        },
+        {
+          "text": "Weihnachtsstrumpf",
+          "hint": "Leer"
+        },
+        {
+          "text": "Lebkuchen",
+          "hint": "Backen"
+        },
+        {
+          "text": "Lebkuchenhaus",
+          "hint": "Bauen"
+        },
+        {
+          "text": "Zuckerstange",
+          "hint": "Süßigkeit"
+        },
+        {
+          "text": "Mandarine",
+          "hint": "Duft"
+        },
+        {
+          "text": "Heiße Schokolade",
+          "hint": "Wärme"
+        },
+        {
+          "text": "Rote-Bete-Suppe",
+          "hint": "Rot"
+        },
+        {
+          "text": "Kleine Teigtaschen",
+          "hint": "Winzig"
+        },
+        {
+          "text": "Pierogi",
+          "hint": "Formen"
+        },
+        {
+          "text": "Karpfen",
+          "hint": "Wasser"
+        },
+        {
+          "text": "Mohnrolle",
+          "hint": "Nachtisch"
+        },
+        {
+          "text": "Trockenobstkompott",
+          "hint": "Krug"
+        },
+        {
+          "text": "Weihnachtsoblate",
+          "hint": "Teilen"
+        },
+        {
+          "text": "Heiligabend",
+          "hint": "Zusammenkunft"
+        },
+        {
+          "text": "Erster Stern",
+          "hint": "Beobachten"
+        },
+        {
+          "text": "Gedeck für einen Gast",
+          "hint": "Tisch"
+        },
+        {
+          "text": "Weihnachtslied",
+          "hint": "Tradition"
+        },
+        {
+          "text": "Hirtenlied",
+          "hint": "Freude"
+        },
+        {
+          "text": "Krippenspiel",
+          "hint": "Schule"
+        },
+        {
+          "text": "Weihnachtskrippe",
+          "hint": "Figuren"
+        },
+        {
+          "text": "Engel",
+          "hint": "Schutz"
+        },
+        {
+          "text": "Adventskranz",
+          "hint": "Vorfreude"
+        },
+        {
+          "text": "Adventskalender",
+          "hint": "Dezember"
+        },
+        {
+          "text": "Schneemann",
+          "hint": "Garten"
+        },
+        {
+          "text": "Schneeball",
+          "hint": "Spiel"
+        },
+        {
+          "text": "Schneeflocke",
+          "hint": "Feinheit"
+        },
+        {
+          "text": "Eiszapfen",
+          "hint": "Tropfen"
+        },
+        {
+          "text": "Handschuhe",
+          "hint": "Paar"
+        },
+        {
+          "text": "Schal",
+          "hint": "Einwickeln"
+        },
+        {
+          "text": "Glocke",
+          "hint": "Metall"
+        },
+        {
+          "text": "Mistelzweig",
+          "hint": "Brauch"
+        },
+        {
+          "text": "Filmabend",
+          "hint": "Entspannung"
+        },
+        {
+          "text": "Weihnachtspullover",
+          "hint": "Strick"
+        },
+        {
+          "text": "Weihnachtskarte",
+          "hint": "Papier"
+        },
+        {
+          "text": "Wünsche",
+          "hint": "Herzlichkeit"
+        },
+        {
+          "text": "Schlittenfahrt",
+          "hint": "Ausflug"
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ flowchart LR
     UI[composeApp<br/>Compose Multiplatform UI] --> Domain[shared:domain<br/>czyste reguły gry]
     Data[shared:data<br/>repozytoria] --> Domain
     UI --> Platform[Adaptery Android / iOS<br/>preferencje, haptyka, powiadomienia]
-    Data --> Seed[Katalog haseł<br/>prompts-pl.json / prompts-en.json, offline]
+    Data --> Seed[Katalogi języków i rynków<br/>offline]
     Data -. opcjonalnie .-> Firebase[Firebase<br/>Firestore / Analytics]
     Data -. opcjonalnie .-> Store[Google Play Billing /<br/>StoreKit 2]
 ```
@@ -48,7 +48,7 @@ flowchart LR
 - `RemoteCode.kt`, `PlayerNamesCodec.kt` — walidacja kodów promocyjnych i kodowanie lokalnej listy graczy.
 
 **`shared:data`** — implementacje repozytoriów za interfejsami z domeny, z adapterami `expect`/`actual` dla Android, iOS i JVM (testy):
-- `SeedCatalogRepository` — wczytuje i paruje osadzony katalog haseł zależny od języka (`prompts-pl.json` / `prompts-en.json`), buduje mapę podpowiedzi.
+- `SeedCatalogRepository` — wczytuje osadzony katalog języka oraz przypisane do niego kategorie aktorów i influencerów.
 - `BundledCatalogRepository.*.kt` — platformowe ładowanie zasobu JSON (Android assets, iOS bundle, JVM classpath).
 - `TrialRepository`, `SubscriptionRepository`, `SubscriptionPlatform.*.kt` — lokalny licznik prób oraz adaptery zakupów (Google Play Billing na Androidzie, StoreKit 2 przez most Swift na iOS).
 - `FirebaseCodeServices.kt`, `RemoteCodeServices.kt`, `FirebasePlatformServices.*.kt` — opcjonalna warstwa zdalnych kodów promocyjnych i telemetrii Firebase; aplikacja działa w pełni offline bez tych plików konfiguracyjnych.
@@ -64,11 +64,13 @@ flowchart LR
 
 ### Dane gry
 
-The app follows the first supported system language (`pl`, `en` or `uk`); unsupported-only preferences use English. The bundled catalogs are `shared/data/src/commonMain/resources/seed/prompts-pl.json` and `prompts-en.json`, with stable category and prompt IDs across languages. The English catalog includes translated prompt text and curated hints; the loader safely falls back to Polish if it is missing or invalid. The data module contains a locale-aware Firestore snapshot repository, but the current `ImpostorApp` is wired to `bundledCatalogRepository()` and does not yet load the cached remote snapshot or launch a background refresh. Treat cached-first refresh and same-ID remote-content replacement as pending integration requirements in [ADR-0006](docs/adr/ADR-0006-firebase-prompt-catalog-sync.md), not current runtime behavior. Remote prompt documents without `locale` are intended to remain Polish for compatibility. See [docs/firebase.md](docs/firebase.md).
+The app supports Polish, English, Ukrainian, Arabic, Greek, Spanish, Italian, Portuguese, Romanian, French, German and Turkish. Each language determines its actors and influencers: Poland, the USA, Ukraine, Egypt, Greece, Spain, Italy, Portugal, Romania, France, Germany and Turkey respectively. No location access or separate country selection is needed. Bundled catalogs work offline; optional Firestore additions are loaded from cache and refreshed in the background. See [ADR-0016](docs/adr/ADR-0016-market-specific-celebrity-categories.md) and [docs/firebase.md](docs/firebase.md).
+
+The French, German and Turkish prompt translations are machine-generated drafts and require native-speaker review before release. Their celebrity lists also need editorial verification.
 
 ### Firebase i płatności (opcjonalne)
 
-Firebase jest przeznaczony wyłącznie do opcjonalnej dystrybucji treści i telemetrii — nigdy do rozgrywki offline ani logiki uprawnień. Repozytorium zdalnego katalogu istnieje, ale nie jest podłączone do uruchamiania aplikacji; zob. [ADR-0006](docs/adr/ADR-0006-firebase-prompt-catalog-sync.md). Jedynym źródłem prawdy dla subskrypcji premium jest zweryfikowana transakcja sklepu (Google Play Billing / StoreKit 2); lokalny cache sam nie odblokowuje kategorii. Reconciliation przy starcie/wznowieniu i aktualizacje StoreKit pozostają do wdrożenia zgodnie z [ADR-0003](docs/adr/ADR-0003-store-subscription-entitlements.md).
+Firebase jest przeznaczony wyłącznie do opcjonalnej dystrybucji treści i telemetrii — nigdy do rozgrywki offline ani logiki uprawnień. Zob. [ADR-0006](docs/adr/ADR-0006-firebase-prompt-catalog-sync.md). Jedynym źródłem prawdy dla subskrypcji premium jest zweryfikowana transakcja sklepu (Google Play Billing / StoreKit 2); lokalny cache sam nie odblokowuje kategorii. Zasady uprawnień opisuje [ADR-0003](docs/adr/ADR-0003-store-subscription-entitlements.md).
 
 Więcej szczegółów architektonicznych, w tym decyzje projektowe, znajduje się w [docs/adr](docs/adr) oraz [docs/architecture.md](docs/architecture.md).
 

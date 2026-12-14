@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="duel_storage_error">Kayıtlı düelloya erişilemedi. Son işlemin kaydedilmemiş olabilir.</string>
+    <string name="duel_storage_retry">TEKRAR DENE</string>
+    <string name="duel_storage_discard">KAYITLI MAÇI TERK ET</string>
+</resources>

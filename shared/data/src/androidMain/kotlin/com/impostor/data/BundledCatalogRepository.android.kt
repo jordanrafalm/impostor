@@ -9,11 +9,11 @@ fun initializeBundledCatalog(context: Context) {
     catalogContext = context.applicationContext
 }
 
-actual fun bundledCatalogRepository(): CatalogRepository {
+actual fun bundledCatalogRepository(locale: AppLocale): CatalogRepository {
     val context = requireNotNull(catalogContext) {
         "Bundled catalog must be initialized before use"
     }
-    return localizedCatalogRepository(currentAppLocale()) { fileName ->
+    return localizedCatalogRepository(locale, marketForAppLocale(locale)) { fileName ->
         runCatching {
             context.assets.open("seed/$fileName").bufferedReader().use { it.readText() }
         }.getOrNull()
