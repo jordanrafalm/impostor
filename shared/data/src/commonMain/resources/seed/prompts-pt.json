@@ -1293,6 +1293,206 @@
         {
           "text": "Brinco",
           "hint": "Orelha"
+        },
+        {
+          "text": "Champanhe",
+          "hint": "Bolhas"
+        },
+        {
+          "text": "Jacuzzi",
+          "hint": "Bolhas"
+        },
+        {
+          "text": "Sauna",
+          "hint": "Vapor"
+        },
+        {
+          "text": "Quarto",
+          "hint": "Cama"
+        },
+        {
+          "text": "Roupa de cama",
+          "hint": "Lençol"
+        },
+        {
+          "text": "Travesseiro",
+          "hint": "Penas"
+        },
+        {
+          "text": "Penumbra",
+          "hint": "Abajur"
+        },
+        {
+          "text": "Lareira",
+          "hint": "Fogo"
+        },
+        {
+          "text": "Vinho",
+          "hint": "Taça"
+        },
+        {
+          "text": "Morangos",
+          "hint": "Creme"
+        },
+        {
+          "text": "Chocolate",
+          "hint": "Calda"
+        },
+        {
+          "text": "Espartilho",
+          "hint": "Cordões"
+        },
+        {
+          "text": "Roupão",
+          "hint": "Cinto"
+        },
+        {
+          "text": "Camisa",
+          "hint": "Botões"
+        },
+        {
+          "text": "Gravata",
+          "hint": "Nó"
+        },
+        {
+          "text": "Zíper",
+          "hint": "Cursor"
+        },
+        {
+          "text": "Clavícula",
+          "hint": "Ombro"
+        },
+        {
+          "text": "Cintura",
+          "hint": "Mãos"
+        },
+        {
+          "text": "Lábios",
+          "hint": "Brilho"
+        },
+        {
+          "text": "Língua",
+          "hint": "Sabor"
+        },
+        {
+          "text": "Chupão",
+          "hint": "Marca"
+        },
+        {
+          "text": "Striptease",
+          "hint": "Música"
+        },
+        {
+          "text": "Dança",
+          "hint": "Pista"
+        },
+        {
+          "text": "Boate",
+          "hint": "Segurança"
+        },
+        {
+          "text": "Afterparty",
+          "hint": "Amanhecer"
+        },
+        {
+          "text": "Ressaca",
+          "hint": "Água"
+        },
+        {
+          "text": "Tequila",
+          "hint": "Limão"
+        },
+        {
+          "text": "Coquetel",
+          "hint": "Barman"
+        },
+        {
+          "text": "Verdade ou desafio",
+          "hint": "Garrafa"
+        },
+        {
+          "text": "Strip poker",
+          "hint": "Cartas"
+        },
+        {
+          "text": "Despedida de solteira",
+          "hint": "Véu"
+        },
+        {
+          "text": "Despedida de solteiro",
+          "hint": "Limusine"
+        },
+        {
+          "text": "Noite de núpcias",
+          "hint": "Suíte"
+        },
+        {
+          "text": "Lua de mel",
+          "hint": "Malas"
+        },
+        {
+          "text": "Praia de nudismo",
+          "hint": "Areia"
+        },
+        {
+          "text": "Piscina à noite",
+          "hint": "Lua"
+        },
+        {
+          "text": "Elevador",
+          "hint": "Botão parar"
+        },
+        {
+          "text": "Provador",
+          "hint": "Cortina"
+        },
+        {
+          "text": "Banco traseiro",
+          "hint": "Vidros"
+        },
+        {
+          "text": "Cinema",
+          "hint": "Última fileira"
+        },
+        {
+          "text": "Tatuagem",
+          "hint": "Agulha"
+        },
+        {
+          "text": "Piercing",
+          "hint": "Joia"
+        },
+        {
+          "text": "Máscara",
+          "hint": "Baile"
+        },
+        {
+          "text": "Pena",
+          "hint": "Cócegas"
+        },
+        {
+          "text": "Cubo de gelo",
+          "hint": "Frio"
+        },
+        {
+          "text": "Óleo corporal",
+          "hint": "Frasco"
+        },
+        {
+          "text": "Meia-noite",
+          "hint": "Relógio"
+        },
+        {
+          "text": "Manhã seguinte",
+          "hint": "Café"
+        },
+        {
+          "text": "Ciúme",
+          "hint": "Olhar"
+        },
+        {
+          "text": "Fantasia",
+          "hint": "Imaginação"
         }
       ]
     },
@@ -1440,6 +1640,206 @@
         {
           "text": "Buscar",
           "hint": "Adrenalina"
+        },
+        {
+          "text": "Encontro",
+          "hint": "Jantar"
+        },
+        {
+          "text": "Elogio",
+          "hint": "Cortesia"
+        },
+        {
+          "text": "Sorriso",
+          "hint": "Alegria"
+        },
+        {
+          "text": "Olhar",
+          "hint": "Olhos"
+        },
+        {
+          "text": "Mensagem noturna",
+          "hint": "Celular"
+        },
+        {
+          "text": "Match",
+          "hint": "Deslizar"
+        },
+        {
+          "text": "App de namoro",
+          "hint": "Perfil"
+        },
+        {
+          "text": "Ghosting",
+          "hint": "Silêncio"
+        },
+        {
+          "text": "Friendzone",
+          "hint": "Amizade"
+        },
+        {
+          "text": "Crush",
+          "hint": "Paixonite"
+        },
+        {
+          "text": "Borboletas no estômago",
+          "hint": "Nervosismo"
+        },
+        {
+          "text": "Batimento",
+          "hint": "Pulso"
+        },
+        {
+          "text": "Primeiro passo",
+          "hint": "Coragem"
+        },
+        {
+          "text": "Cantada",
+          "hint": "Piada"
+        },
+        {
+          "text": "Número de telefone",
+          "hint": "Guardanapo"
+        },
+        {
+          "text": "Drink por minha conta",
+          "hint": "Bar"
+        },
+        {
+          "text": "Caminhada noturna",
+          "hint": "Postes"
+        },
+        {
+          "text": "Pôr do sol",
+          "hint": "Horizonte"
+        },
+        {
+          "text": "Buquê de rosas",
+          "hint": "Floricultura"
+        },
+        {
+          "text": "Jantar à luz de velas",
+          "hint": "Mesa"
+        },
+        {
+          "text": "Guarda-chuva dividido",
+          "hint": "Chuva"
+        },
+        {
+          "text": "Dar as mãos",
+          "hint": "Dedos"
+        },
+        {
+          "text": "Toque casual",
+          "hint": "Braço"
+        },
+        {
+          "text": "Convite para café",
+          "hint": "Cafeteria"
+        },
+        {
+          "text": "Beijo no rosto",
+          "hint": "Despedida"
+        },
+        {
+          "text": "Levar até casa",
+          "hint": "Portão"
+        },
+        {
+          "text": "Apelido carinhoso",
+          "hint": "Diminutivo"
+        },
+        {
+          "text": "Coração no chat",
+          "hint": "Emoji"
+        },
+        {
+          "text": "Fogo no story",
+          "hint": "Instagram"
+        },
+        {
+          "text": "Stalkear perfil",
+          "hint": "Fotos"
+        },
+        {
+          "text": "Bandeira vermelha",
+          "hint": "Alerta"
+        },
+        {
+          "text": "Bandeira verde",
+          "hint": "Bom sinal"
+        },
+        {
+          "text": "Encontro rápido",
+          "hint": "Cronômetro"
+        },
+        {
+          "text": "Encontro às cegas",
+          "hint": "Surpresa"
+        },
+        {
+          "text": "Biografia",
+          "hint": "Texto"
+        },
+        {
+          "text": "Sem nome salvo",
+          "hint": "Contatos"
+        },
+        {
+          "text": "Três pontinhos",
+          "hint": "Digitando"
+        },
+        {
+          "text": "Visualizado sem resposta",
+          "hint": "Setinhas"
+        },
+        {
+          "text": "Playlist romântica",
+          "hint": "Músicas"
+        },
+        {
+          "text": "Moletom emprestado",
+          "hint": "Cheiro"
+        },
+        {
+          "text": "Selfie juntos",
+          "hint": "Câmera"
+        },
+        {
+          "text": "Dança lenta",
+          "hint": "Abraço"
+        },
+        {
+          "text": "Sussurro no ouvido",
+          "hint": "Barulho"
+        },
+        {
+          "text": "Contato visual",
+          "hint": "Olhos"
+        },
+        {
+          "text": "Amor à primeira vista",
+          "hint": "Instante"
+        },
+        {
+          "text": "Ex-parceiro",
+          "hint": "Lembrança"
+        },
+        {
+          "text": "Admirador secreto",
+          "hint": "Bilhete"
+        },
+        {
+          "text": "Dia dos Namorados",
+          "hint": "Fevereiro"
+        },
+        {
+          "text": "Pedido de casamento",
+          "hint": "Anel"
+        },
+        {
+          "text": "Fora",
+          "hint": "Recusa"
         }
       ]
     },
@@ -1647,6 +2047,206 @@
         {
           "text": "Prona",
           "hint": "Abdómen"
+        },
+        {
+          "text": "Preliminares",
+          "hint": "Aquecimento"
+        },
+        {
+          "text": "Orgasmo",
+          "hint": "Clímax"
+        },
+        {
+          "text": "Lubrificante",
+          "hint": "Deslize"
+        },
+        {
+          "text": "Camisinha",
+          "hint": "Látex"
+        },
+        {
+          "text": "Kama Sutra",
+          "hint": "Livro"
+        },
+        {
+          "text": "Conchinha",
+          "hint": "De lado"
+        },
+        {
+          "text": "Lótus",
+          "hint": "Frente a frente"
+        },
+        {
+          "text": "Em pé",
+          "hint": "Parede"
+        },
+        {
+          "text": "Bancada",
+          "hint": "Cozinha"
+        },
+        {
+          "text": "Sofá",
+          "hint": "Sala"
+        },
+        {
+          "text": "Máquina de lavar",
+          "hint": "Centrífuga"
+        },
+        {
+          "text": "Banheira",
+          "hint": "Espuma"
+        },
+        {
+          "text": "Sexo por telefone",
+          "hint": "Voz"
+        },
+        {
+          "text": "Sexting",
+          "hint": "Chat"
+        },
+        {
+          "text": "Nudes",
+          "hint": "Galeria"
+        },
+        {
+          "text": "Vídeo caseiro",
+          "hint": "Câmera"
+        },
+        {
+          "text": "Palavras picantes",
+          "hint": "Frases"
+        },
+        {
+          "text": "Palavra de segurança",
+          "hint": "Parar"
+        },
+        {
+          "text": "Dominação",
+          "hint": "Poder"
+        },
+        {
+          "text": "Submissão",
+          "hint": "Obediência"
+        },
+        {
+          "text": "Mordaça",
+          "hint": "Silêncio"
+        },
+        {
+          "text": "Chicote curto",
+          "hint": "Couro"
+        },
+        {
+          "text": "Cera quente",
+          "hint": "Vela"
+        },
+        {
+          "text": "Látex",
+          "hint": "Brilho"
+        },
+        {
+          "text": "Fetiche",
+          "hint": "Obsessão"
+        },
+        {
+          "text": "Fetiche de pés",
+          "hint": "Dedos"
+        },
+        {
+          "text": "Voyeurismo",
+          "hint": "Espiar"
+        },
+        {
+          "text": "Exibicionismo",
+          "hint": "Mostrar"
+        },
+        {
+          "text": "Swingers",
+          "hint": "Troca"
+        },
+        {
+          "text": "Menage a quatre",
+          "hint": "Quatro"
+        },
+        {
+          "text": "Orgia",
+          "hint": "Multidão"
+        },
+        {
+          "text": "Caso de uma noite",
+          "hint": "Manhã"
+        },
+        {
+          "text": "Amizade colorida",
+          "hint": "Acordo"
+        },
+        {
+          "text": "Sexo de reconciliação",
+          "hint": "Briga"
+        },
+        {
+          "text": "Sexo matinal",
+          "hint": "Despertador"
+        },
+        {
+          "text": "Clube Mile High",
+          "hint": "Avião"
+        },
+        {
+          "text": "Barraca",
+          "hint": "Acampamento"
+        },
+        {
+          "text": "Floresta",
+          "hint": "Árvores"
+        },
+        {
+          "text": "Praia à noite",
+          "hint": "Ondas"
+        },
+        {
+          "text": "Sex shop",
+          "hint": "Loja"
+        },
+        {
+          "text": "Dados eróticos",
+          "hint": "Jogada"
+        },
+        {
+          "text": "Massagem erótica",
+          "hint": "Óleo"
+        },
+        {
+          "text": "Tantra",
+          "hint": "Respiração"
+        },
+        {
+          "text": "Zonas erógenas",
+          "hint": "Sensível"
+        },
+        {
+          "text": "Múltiplo",
+          "hint": "Série"
+        },
+        {
+          "text": "Oral",
+          "hint": "Boca"
+        },
+        {
+          "text": "Manual",
+          "hint": "Mão"
+        },
+        {
+          "text": "Controle remoto",
+          "hint": "Botão"
+        },
+        {
+          "text": "Bolsa de brinquedos",
+          "hint": "Gaveta"
+        },
+        {
+          "text": "Aftercare",
+          "hint": "Cobertor"
         }
       ]
     },

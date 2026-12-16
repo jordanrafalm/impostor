@@ -1293,6 +1293,206 @@
         {
           "text": "Cercel",
           "hint": "Ureche"
+        },
+        {
+          "text": "Șampanie",
+          "hint": "Bule"
+        },
+        {
+          "text": "Jacuzzi",
+          "hint": "Bule"
+        },
+        {
+          "text": "Saună",
+          "hint": "Abur"
+        },
+        {
+          "text": "Dormitor",
+          "hint": "Pat"
+        },
+        {
+          "text": "Lenjerie de pat",
+          "hint": "Cearșaf"
+        },
+        {
+          "text": "Pernă",
+          "hint": "Puf"
+        },
+        {
+          "text": "Penumbră",
+          "hint": "Lampă"
+        },
+        {
+          "text": "Șemineu",
+          "hint": "Foc"
+        },
+        {
+          "text": "Vin",
+          "hint": "Pahar"
+        },
+        {
+          "text": "Căpșuni",
+          "hint": "Frișcă"
+        },
+        {
+          "text": "Ciocolată",
+          "hint": "Glazură"
+        },
+        {
+          "text": "Corset",
+          "hint": "Șireturi"
+        },
+        {
+          "text": "Halat",
+          "hint": "Cordon"
+        },
+        {
+          "text": "Cămașă",
+          "hint": "Nasturi"
+        },
+        {
+          "text": "Cravată",
+          "hint": "Nod"
+        },
+        {
+          "text": "Fermoar",
+          "hint": "Cheiță"
+        },
+        {
+          "text": "Claviculă",
+          "hint": "Umăr"
+        },
+        {
+          "text": "Talie",
+          "hint": "Mâini"
+        },
+        {
+          "text": "Buze",
+          "hint": "Luciu"
+        },
+        {
+          "text": "Limbă",
+          "hint": "Gust"
+        },
+        {
+          "text": "Vânătaie de sărut",
+          "hint": "Urmă"
+        },
+        {
+          "text": "Striptease",
+          "hint": "Muzică"
+        },
+        {
+          "text": "Dans",
+          "hint": "Ring"
+        },
+        {
+          "text": "Club de noapte",
+          "hint": "Portar"
+        },
+        {
+          "text": "Afterparty",
+          "hint": "Zori"
+        },
+        {
+          "text": "Mahmureală",
+          "hint": "Apă"
+        },
+        {
+          "text": "Tequila",
+          "hint": "Lămâie"
+        },
+        {
+          "text": "Cocktail",
+          "hint": "Barman"
+        },
+        {
+          "text": "Adevăr sau provocare",
+          "hint": "Sticlă"
+        },
+        {
+          "text": "Strip poker",
+          "hint": "Cărți"
+        },
+        {
+          "text": "Petrecerea burlăcițelor",
+          "hint": "Voal"
+        },
+        {
+          "text": "Petrecerea burlacilor",
+          "hint": "Limuzină"
+        },
+        {
+          "text": "Noaptea nunții",
+          "hint": "Apartament"
+        },
+        {
+          "text": "Lună de miere",
+          "hint": "Valize"
+        },
+        {
+          "text": "Plajă de nudiști",
+          "hint": "Nisip"
+        },
+        {
+          "text": "Piscină noaptea",
+          "hint": "Lună"
+        },
+        {
+          "text": "Lift",
+          "hint": "Buton stop"
+        },
+        {
+          "text": "Cabină de probă",
+          "hint": "Perdea"
+        },
+        {
+          "text": "Banchetă",
+          "hint": "Geamuri"
+        },
+        {
+          "text": "Cinema",
+          "hint": "Ultimul rând"
+        },
+        {
+          "text": "Tatuaj",
+          "hint": "Ac"
+        },
+        {
+          "text": "Piercing",
+          "hint": "Bijuterie"
+        },
+        {
+          "text": "Mască",
+          "hint": "Bal"
+        },
+        {
+          "text": "Pană",
+          "hint": "Gâdilat"
+        },
+        {
+          "text": "Cub de gheață",
+          "hint": "Rece"
+        },
+        {
+          "text": "Ulei de corp",
+          "hint": "Sticluță"
+        },
+        {
+          "text": "Miezul nopții",
+          "hint": "Ceas"
+        },
+        {
+          "text": "Dimineața de după",
+          "hint": "Cafea"
+        },
+        {
+          "text": "Gelozie",
+          "hint": "Privire"
+        },
+        {
+          "text": "Fantezie",
+          "hint": "Imaginație"
         }
       ]
     },
@@ -1440,6 +1640,206 @@
         {
           "text": "Urmărire",
           "hint": "Adrenalină"
+        },
+        {
+          "text": "Întâlnire",
+          "hint": "Cină"
+        },
+        {
+          "text": "Compliment",
+          "hint": "Laudă"
+        },
+        {
+          "text": "Zâmbet",
+          "hint": "Bucurie"
+        },
+        {
+          "text": "Privire",
+          "hint": "Ochi"
+        },
+        {
+          "text": "Mesaj nocturn",
+          "hint": "Telefon"
+        },
+        {
+          "text": "Match",
+          "hint": "Glisare"
+        },
+        {
+          "text": "Aplicație de dating",
+          "hint": "Profil"
+        },
+        {
+          "text": "Ghosting",
+          "hint": "Tăcere"
+        },
+        {
+          "text": "Friendzone",
+          "hint": "Prietenie"
+        },
+        {
+          "text": "Crush",
+          "hint": "Pasiune"
+        },
+        {
+          "text": "Fluturi în stomac",
+          "hint": "Emoții"
+        },
+        {
+          "text": "Bătaie de inimă",
+          "hint": "Puls"
+        },
+        {
+          "text": "Primul pas",
+          "hint": "Curaj"
+        },
+        {
+          "text": "Replică de agățat",
+          "hint": "Glumă"
+        },
+        {
+          "text": "Număr de telefon",
+          "hint": "Șervețel"
+        },
+        {
+          "text": "Băutură din partea mea",
+          "hint": "Bar"
+        },
+        {
+          "text": "Plimbare nocturnă",
+          "hint": "Feligare"
+        },
+        {
+          "text": "Apus",
+          "hint": "Orizont"
+        },
+        {
+          "text": "Buchet de trandafiri",
+          "hint": "Florărie"
+        },
+        {
+          "text": "Cină la lumina lumânărilor",
+          "hint": "Masă"
+        },
+        {
+          "text": "Umbrelă comună",
+          "hint": "Ploaie"
+        },
+        {
+          "text": "Ținut de mână",
+          "hint": "Degete"
+        },
+        {
+          "text": "Atingere întâmplătoare",
+          "hint": "Braț"
+        },
+        {
+          "text": "Invitație la cafea",
+          "hint": "Cafenea"
+        },
+        {
+          "text": "Sărut pe obraz",
+          "hint": "Despărțire"
+        },
+        {
+          "text": "Condus acasă",
+          "hint": "Scară"
+        },
+        {
+          "text": "Alint",
+          "hint": "Poreclă"
+        },
+        {
+          "text": "Inimioară în chat",
+          "hint": "Emoji"
+        },
+        {
+          "text": "Foc la story",
+          "hint": "Instagram"
+        },
+        {
+          "text": "Verificat profilul",
+          "hint": "Poze"
+        },
+        {
+          "text": "Steag roșu",
+          "hint": "Avertisment"
+        },
+        {
+          "text": "Steag verde",
+          "hint": "Semn bun"
+        },
+        {
+          "text": "Speed dating",
+          "hint": "Cronometru"
+        },
+        {
+          "text": "Întâlnire pe nevăzute",
+          "hint": "Surpriză"
+        },
+        {
+          "text": "Descriere profil",
+          "hint": "Text"
+        },
+        {
+          "text": "Fără nume în agendă",
+          "hint": "Contacte"
+        },
+        {
+          "text": "Trei puncte",
+          "hint": "Scrie"
+        },
+        {
+          "text": "Văzut fără răspuns",
+          "hint": "Bife"
+        },
+        {
+          "text": "Playlist romantic",
+          "hint": "Melodii"
+        },
+        {
+          "text": "Hanorac împrumutat",
+          "hint": "Miros"
+        },
+        {
+          "text": "Selfie împreună",
+          "hint": "Cameră"
+        },
+        {
+          "text": "Dans lent",
+          "hint": "Îmbrățișare"
+        },
+        {
+          "text": "Șoaptă la ureche",
+          "hint": "Zgomot"
+        },
+        {
+          "text": "Contact vizual",
+          "hint": "Ochi"
+        },
+        {
+          "text": "Dragoste la prima vedere",
+          "hint": "Clipă"
+        },
+        {
+          "text": "Fost partener",
+          "hint": "Amintire"
+        },
+        {
+          "text": "Admirator secret",
+          "hint": "Bilet"
+        },
+        {
+          "text": "Ziua Îndrăgostiților",
+          "hint": "Februarie"
+        },
+        {
+          "text": "Cerere în căsătorie",
+          "hint": "Inel"
+        },
+        {
+          "text": "Refuz",
+          "hint": "Nu"
         }
       ]
     },
@@ -1647,6 +2047,206 @@
         {
           "text": "Prone",
           "hint": "Abdomen"
+        },
+        {
+          "text": "Preludiu",
+          "hint": "Încălzire"
+        },
+        {
+          "text": "Orgasm",
+          "hint": "Culme"
+        },
+        {
+          "text": "Lubrifiant",
+          "hint": "Alunecare"
+        },
+        {
+          "text": "Prezervativ",
+          "hint": "Latex"
+        },
+        {
+          "text": "Kamasutra",
+          "hint": "Carte"
+        },
+        {
+          "text": "Linguriță",
+          "hint": "Lateral"
+        },
+        {
+          "text": "Lotus",
+          "hint": "Față în față"
+        },
+        {
+          "text": "În picioare",
+          "hint": "Perete"
+        },
+        {
+          "text": "Blat de bucătărie",
+          "hint": "Bucătărie"
+        },
+        {
+          "text": "Canapea",
+          "hint": "Sufragerie"
+        },
+        {
+          "text": "Mașină de spălat",
+          "hint": "Stoarcere"
+        },
+        {
+          "text": "Cadă",
+          "hint": "Spumă"
+        },
+        {
+          "text": "Sex la telefon",
+          "hint": "Voce"
+        },
+        {
+          "text": "Sexting",
+          "hint": "Chat"
+        },
+        {
+          "text": "Poze nud",
+          "hint": "Galerie"
+        },
+        {
+          "text": "Filmare acasă",
+          "hint": "Cameră"
+        },
+        {
+          "text": "Vorbe murdare",
+          "hint": "Cuvinte"
+        },
+        {
+          "text": "Cuvânt de siguranță",
+          "hint": "Stop"
+        },
+        {
+          "text": "Dominare",
+          "hint": "Putere"
+        },
+        {
+          "text": "Supunere",
+          "hint": "Ascultare"
+        },
+        {
+          "text": "Căluș",
+          "hint": "Tăcere"
+        },
+        {
+          "text": "Cravașă",
+          "hint": "Piele"
+        },
+        {
+          "text": "Ceară caldă",
+          "hint": "Lumânare"
+        },
+        {
+          "text": "Latex",
+          "hint": "Luciu"
+        },
+        {
+          "text": "Fetiș",
+          "hint": "Obsesie"
+        },
+        {
+          "text": "Fetiș picioare",
+          "hint": "Degete"
+        },
+        {
+          "text": "Voyerism",
+          "hint": "Privit"
+        },
+        {
+          "text": "Exhibiționism",
+          "hint": "Arătare"
+        },
+        {
+          "text": "Swingers",
+          "hint": "Schimb"
+        },
+        {
+          "text": "Cvartet",
+          "hint": "Patru"
+        },
+        {
+          "text": "Orgie",
+          "hint": "Mulțime"
+        },
+        {
+          "text": "Aventură de o noapte",
+          "hint": "Dimineață"
+        },
+        {
+          "text": "Prieteni cu beneficii",
+          "hint": "Înțelegere"
+        },
+        {
+          "text": "Sex de împăcare",
+          "hint": "Ceartă"
+        },
+        {
+          "text": "Sex de dimineață",
+          "hint": "Alarmă"
+        },
+        {
+          "text": "Mile High Club",
+          "hint": "Avion"
+        },
+        {
+          "text": "Cort",
+          "hint": "Camping"
+        },
+        {
+          "text": "Pădure",
+          "hint": "Copaci"
+        },
+        {
+          "text": "Plajă noaptea",
+          "hint": "Valuri"
+        },
+        {
+          "text": "Sex shop",
+          "hint": "Magazin"
+        },
+        {
+          "text": "Zaruri erotice",
+          "hint": "Aruncare"
+        },
+        {
+          "text": "Masaj erotic",
+          "hint": "Ulei"
+        },
+        {
+          "text": "Tantra",
+          "hint": "Respirație"
+        },
+        {
+          "text": "Zone erogene",
+          "hint": "Sensibilitate"
+        },
+        {
+          "text": "Multiplu",
+          "hint": "Serie"
+        },
+        {
+          "text": "Oral",
+          "hint": "Gură"
+        },
+        {
+          "text": "Manual",
+          "hint": "Palmă"
+        },
+        {
+          "text": "Telecomandă",
+          "hint": "Buton"
+        },
+        {
+          "text": "Geantă de jucării",
+          "hint": "Sertar"
+        },
+        {
+          "text": "Aftercare",
+          "hint": "Pătură"
         }
       ]
     },

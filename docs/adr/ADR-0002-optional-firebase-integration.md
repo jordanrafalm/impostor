@@ -32,7 +32,7 @@ flowchart LR
 
 `composeApp/build.gradle.kts` applies the Google Services plugin only when `composeApp/google-services.json` exists. `iosApp/project.yml` copies `GoogleService-Info.plist` into the app bundle only when the file exists, and `iosApp/iosApp.swift` calls `FirebaseApp.configure()` only when that bundled plist exists. The app keeps the bundled catalog and local play paths available independently of Firebase; synced prompt refresh is detailed in ADR-0006.
 
-This confirms conditional configuration wiring, not full runtime optionality. A no-configuration on-device Firebase startup/play test was not performed, nor was a separate full iOS host app build. Firebase adapter behavior when Firebase is unconfigured and when remote services are unavailable remains to be verified on device. The previously passing test/build command is recorded in `.serena/memories/testing_strategy.md`.
+This confirms conditional configuration wiring, not full runtime optionality. A no-configuration on-device Firebase startup/play test was not performed, nor was a separate full iOS host app build. Firebase adapter behavior when Firebase is unconfigured and when remote services are unavailable remains to be verified on device. The previously passing test/build command is recorded in `.github/skills/impostor-project/references/testing_strategy.md`.
 
 The former promo-code contract is not an entitlement source: ADR-0003 makes verified store state the only authority for Premium. Any retained code-related adapter must remain disconnected from subscription/category entitlement.
 

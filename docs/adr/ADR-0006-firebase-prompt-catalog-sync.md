@@ -54,7 +54,7 @@ flowchart LR
 
 Category selection is single-select. The set-shaped preference is read first for backward compatibility; multi-ID values are normalized to the first valid category in bundled catalog order and rewritten as a single-ID set, while the legacy single-ID key remains the fallback when no set value exists. The reveal screen exposes an accessible show/hide button and composes secret text only while reveal is active, the app is active, and the identity overlay is dismissed.
 
-The passing test/build command is recorded in `.serena/memories/testing_strategy.md`; it includes the catalog, category-preference, reveal-logic, and shared entitlement regression tests. This is build/test evidence, not manual runtime testing. No no-configuration Firebase device test or separate full iOS host app build was performed.
+The passing test/build command is recorded in `.github/skills/impostor-project/references/testing_strategy.md`; it includes the catalog, category-preference, reveal-logic, and shared entitlement regression tests. This is build/test evidence, not manual runtime testing. No no-configuration Firebase device test or separate full iOS host app build was performed.
 
 ## Follow-ups
 

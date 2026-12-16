@@ -102,9 +102,9 @@ Boundaries:
 **Status:** Implemented. Snapshot schema v2 stores locale and still reads v1 snapshots as Polish.
 
 ### Phase 5 – Verification and docs
-- Update tests, `docs/`, and the Serena memories (`ui_architecture`, `data_strategy`) with the localization convention. Decide on the stale `docs/seed/prompts.json`.
+- Update tests, `docs/`, and the project skill references (`ui_architecture`, `data_strategy`) with the localization convention. Decide on the stale `docs/seed/prompts.json`.
 
-**Status:** Localization docs and the two relevant memories are updated. The historical docs seed is explicitly not authoritative.
+**Status:** Localization docs and the two relevant project skill references are updated. The historical docs seed is explicitly not authoritative.
 
 ## Acceptance criteria (overall)
 

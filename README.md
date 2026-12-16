@@ -6,24 +6,31 @@ Strona wsparcia i polityka prywatności: [jordanrafalm.github.io/impostor](https
 
 ## Rozgrywka
 
+### CLASSIC — co najmniej trzy osoby
+
 1. Dodaj co najmniej trzech graczy.
-2. Wybierz kategorię oraz liczbę impostorów. Obsługa jednoczesnego wyboru wielu kategorii jest wymaganiem do wdrożenia opisanym w ADR-0006, ale obecny ekran wybiera jedną kategorię.
-3. Każda osoba przytrzymuje ekran, aby odsłonić swoją rolę, a następnie oddaje telefon kolejnej osobie.
+2. Wybierz jedną lub więcej kategorii oraz liczbę impostorów.
+3. Każda osoba odsłania swoją rolę, a następnie oddaje telefon kolejnej osobie.
 4. Agenci widzą wspólne hasło. Impostor otrzymuje tylko oznaczenie roli lub opcjonalną wskazówkę.
 5. Po ujawnieniu wszystkich ról aplikacja wskazuje osobę rozpoczynającą dyskusję.
 6. Gracze zadają pytania, próbują odnaleźć impostora, a impostor stara się rozpoznać hasło.
 
-Gra działa lokalnie i nie wymaga konta ani połączenia z siecią do podstawowej rozgrywki. Zawiera katalog haseł, pięć darmowych rozgrywek oraz opcjonalną subskrypcję odblokowującą pełny katalog.
+### DUEL — dwie osoby
+
+Gracze kolejno poznają swoje role, podają skojarzenia, głosują i zdobywają punkty. Impostor może spróbować odgadnąć hasło. Mecz trwa do osiągnięcia wybranego wyniku. Szczegóły zasad: [ADR-0015](docs/adr/ADR-0015-classic-duel.md).
+
+Gra działa lokalnie i nie wymaga konta ani połączenia z siecią do podstawowej rozgrywki. Kategorie Zwierzęta, Miejsca i Sport pozostają darmowe; pozostałe można wypróbować w pięciu darmowych grach lub odblokować subskrypcją Premium.
 
 ## Najważniejsze funkcje
 
-- Lokalna rozgrywka dla 3 lub większej liczby osób.
+- Tryb CLASSIC dla co najmniej trzech osób i DUEL dla dwóch osób.
 - Losowanie hasła, ról i osoby rozpoczynającej.
-- Wybór kategorii oraz liczby impostorów.
-- Efekt lodowego odsłaniania roli wymagający przytrzymania ekranu.
+- Wybór wielu kategorii oraz liczby impostorów.
+- Prywatne odsłanianie roli przez przytrzymanie ekranu lub dostępny przycisk.
 - Lokalne zapamiętywanie nazw graczy i ostatnio wybranych kategorii.
 - Przypomnienie o grze oraz opcjonalny dźwięk i haptyka.
-- Android i iOS z jednym współdzielonym rdzeniem w Kotlin Multiplatform.
+- Miesięczna lub roczna subskrypcja Premium z przywracaniem zakupów.
+- Android i iOS ze współdzielonym UI i logiką Kotlin Multiplatform.
 
 ## Architektura
 
@@ -41,19 +48,13 @@ flowchart LR
 
 ### Moduły
 
-**`shared:domain`** — reguły gry niezależne od platformy:
-- `GameDomain.kt` — model `Prompt`/`Category`/`Role`, losowanie przydziału ról i hasła, logika `revealText()` ujawniająca hasło agentom i podpowiedź (lub samo oznaczenie roli) impostorowi.
-- `CryoReducer.kt` — maszyna stanów efektu „lodowego” odsłaniania roli (przytrzymanie ekranu).
-- `Trial.kt` / `Subscription.kt` — reguły darmowych rozgrywek próbnych i uprawnień premium.
-- `RemoteCode.kt`, `PlayerNamesCodec.kt` — walidacja kodów promocyjnych i kodowanie lokalnej listy graczy.
+**`shared:domain`** — niezależne od platformy reguły CLASSIC i DUEL, odsłanianie ról, limit darmowych gier oraz uprawnienia Premium.
 
-**`shared:data`** — implementacje repozytoriów za interfejsami z domeny, z adapterami `expect`/`actual` dla Android, iOS i JVM (testy):
-- `SeedCatalogRepository` — wczytuje osadzony katalog języka oraz przypisane do niego kategorie aktorów i influencerów.
-- `BundledCatalogRepository.*.kt` — platformowe ładowanie zasobu JSON (Android assets, iOS bundle, JVM classpath).
-- `TrialRepository`, `SubscriptionRepository`, `SubscriptionPlatform.*.kt` — lokalny licznik prób oraz adaptery zakupów (Google Play Billing na Androidzie, StoreKit 2 przez most Swift na iOS).
-- `FirebaseCodeServices.kt`, `RemoteCodeServices.kt`, `FirebasePlatformServices.*.kt` — opcjonalna warstwa zdalnych kodów promocyjnych i telemetrii Firebase; aplikacja działa w pełni offline bez tych plików konfiguracyjnych.
+**`shared:data`** — repozytoria katalogów, stanu gry i subskrypcji; adaptery Firestore, Analytics, Google Play Billing i StoreKit.
 
-**`composeApp`** — współdzielone ekrany Compose (`App.kt`), nawigacja oparta o stan (bez biblioteki nawigacyjnej), efekt wizualny `IceBackdrop.kt` oraz adaptery platformowe (`*.android.kt` / `*.ios.kt`) dla preferencji graczy/kategorii, haptyki, dźwięku i lokalnych powiadomień (`PartyReminderReceiver` na Androidzie).
+**`composeApp`** — współdzielone ekrany Compose, nawigacja i adaptery platformowe. Ekrany są podzielone m.in. na `HomeScreen.kt`, `SetupScreens.kt` i `PremiumSubscriptionScreen.kt`.
+
+**`iosApp`** — host SwiftUI oraz mosty do StoreKit i usług iOS.
 
 ### Przepływ danych w rozgrywce
 
@@ -64,9 +65,9 @@ flowchart LR
 
 ### Dane gry
 
-The app supports Polish, English, Ukrainian, Arabic, Greek, Spanish, Italian, Portuguese, Romanian, French, German and Turkish. Each language determines its actors and influencers: Poland, the USA, Ukraine, Egypt, Greece, Spain, Italy, Portugal, Romania, France, Germany and Turkey respectively. No location access or separate country selection is needed. Bundled catalogs work offline; optional Firestore additions are loaded from cache and refreshed in the background. See [ADR-0016](docs/adr/ADR-0016-market-specific-celebrity-categories.md) and [docs/firebase.md](docs/firebase.md).
+Aplikacja obsługuje języki: polski, angielski, ukraiński, arabski, grecki, hiszpański, włoski, portugalski, rumuński, francuski, niemiecki i turecki. Język wybiera także lokalne kategorie aktorów i influencerów, bez dostępu do lokalizacji. Osadzone katalogi działają offline; opcjonalne dodatki z Firestore korzystają z lokalnej pamięci podręcznej i odświeżania w tle. Zob. [ADR-0016](docs/adr/ADR-0016-market-specific-celebrity-categories.md) i [docs/firebase.md](docs/firebase.md).
 
-The French, German and Turkish prompt translations are machine-generated drafts and require native-speaker review before release. Their celebrity lists also need editorial verification.
+Tłumaczenia haseł francuskich, niemieckich i tureckich są wstępnymi tłumaczeniami maszynowymi i wymagają weryfikacji przed wydaniem. Listy znanych osób również wymagają sprawdzenia redakcyjnego.
 
 ### Firebase i płatności (opcjonalne)
 
@@ -88,24 +89,24 @@ Więcej szczegółów architektonicznych, w tym decyzje projektowe, znajduje si�
 ./gradlew :composeApp:assembleDebug
 ```
 
-Kompilacja Androida i lokalna rozgrywka mają działać bez `google-services.json`. Opcjonalność Firebase na iOS nie została jeszcze zweryfikowana: `iosApp/iosApp.swift` wywołuje obecnie `FirebaseApp.configure()` bezwarunkowo. Wymóg uruchamiania bez konfiguracji i luka w weryfikacji są opisane w [ADR-0002](docs/adr/ADR-0002-optional-firebase-integration.md).
+Plugin Google Services jest stosowany tylko wtedy, gdy istnieje `composeApp/google-services.json`. Na iOS Firebase jest inicjalizowany, gdy w pakiecie znajduje się `GoogleService-Info.plist`. Uruchomienie na urządzeniu bez konfiguracji Firebase nadal wymaga weryfikacji; zob. [ADR-0002](docs/adr/ADR-0002-optional-firebase-integration.md).
 
 ## Szybki start: iOS
 
 ```bash
-./gradlew :composeApp:assembleComposeAppReleaseXCFramework
+./gradlew :composeApp:assembleComposeAppDebugXCFramework
 cd iosApp
 xcodegen generate
 open Impostor.xcodeproj
 ```
 
-Wybierz symulator lub urządzenie w Xcode i uruchom schemat `Impostor`. Szczegóły są w [iosApp/README.md](iosApp/README.md).
+Wybierz symulator lub urządzenie w Xcode i uruchom schemat `Impostor`. Projekt jest generowany z `iosApp/project.yml`: po zmianie tego pliku ponownie uruchom `xcodegen generate`. Jeśli XCFramework nie istnieje lub zmienił się kod Kotlin, ponów zadanie Gradle przed buildem w Xcode.
 
 ## Firebase i płatności
 
 Podstawowa rozgrywka oraz katalog haseł działają offline. Firebase jest opcjonalny i służy do funkcji zdalnych oraz telemetrii. Produkcyjne pliki `google-services.json` i `GoogleService-Info.plist` nie są częścią repozytorium. Instrukcja lokalnej konfiguracji znajduje się w [docs/firebase-setup.md](docs/firebase-setup.md).
 
-Subskrypcja używa identyfikatora produktu `com.impostor.app.premium.monthly`. Aby przetestować zakupy, skonfiguruj odpowiedni produkt w Google Play Console i App Store Connect dla własnych identyfikatorów aplikacji.
+Subskrypcje używają identyfikatorów `com.impostor.app.premium.monthly` i `com.impostor.app.premium.yearly`. Zakupy wymagają konfiguracji produktów w Google Play Console lub App Store Connect oraz odpowiedniego konta testowego.
 
 ## Testy
 

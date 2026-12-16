@@ -178,7 +178,7 @@ The shared state holder must react to renewal/revocation updates while the app i
 
 `ImpostorApp` calls `reconcileEntitlement()` on startup and again on each `ON_RESUME`. `Entitlement.unlocksAllCategories()` requires both `ACTIVE` and `STORE`; a cached active entitlement can support display continuity but does not grant premium access. The iOS bridge filters for verified transactions, posts their active/expired/revoked entitlement data, and the shared iOS billing client emits updates to `SubscriptionRepositoryImpl`, which updates shared state and the cache.
 
-The shared tests cover cache-versus-store access, reconciliation, and entitlement update propagation. The documented Gradle command passed in this session; a separate full iOS host app build and sandbox StoreKit/Play purchase tests were not performed. No manual runtime testing is claimed; see `.serena/memories/testing_strategy.md`.
+The shared tests cover cache-versus-store access, reconciliation, and entitlement update propagation. The documented Gradle command passed in this session; a separate full iOS host app build and sandbox StoreKit/Play purchase tests were not performed. No manual runtime testing is claimed; see `.github/skills/impostor-project/references/testing_strategy.md`.
 
 ## Local entitlement cache
 

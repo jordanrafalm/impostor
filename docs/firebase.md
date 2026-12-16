@@ -6,8 +6,8 @@ Firebase provides optional remote prompt additions. The bundled catalog and pass
 
 The supplied configuration identifies project `impostor-fca10`.
 
-- Android application ID: `com.impostor.app`
-- iOS bundle ID: `com.impostor.app`
+- Android application ID: `com.rafal.impostorparty`
+- iOS bundle ID: `com.rafal.impostorparty`
 - Android config: `composeApp/google-services.json`
 - iOS config: `iosApp/GoogleService-Info.plist`
 
@@ -16,10 +16,10 @@ The configuration files are intentionally ignored by Git. Never print their cont
 ## Platform setup
 
 1. Create or select the Firebase project matching the supplied platform config.
-2. Register an Android app with application ID `com.impostor.app`.
-3. Register an iOS app with bundle ID `com.impostor.app`.
+2. Register an Android app with application ID `com.rafal.impostorparty`.
+3. Register an iOS app with bundle ID `com.rafal.impostorparty`.
 4. Put the Android file at `composeApp/google-services.json`.
-5. Add `iosApp/GoogleService-Info.plist` to the iOS app target in Xcode. Add Firebase iOS SDK products `FirebaseCore`, `FirebaseAuth`, `FirebaseFirestore`, and `FirebaseAnalytics` through Swift Package Manager, then call `FirebaseApp.configure()` in the iOS host before the shared UI starts.
+5. Add `iosApp/GoogleService-Info.plist` to the iOS app target in Xcode. Add Firebase iOS SDK products `FirebaseCore`, `FirebaseFirestore`, and `FirebaseAnalytics` through Swift Package Manager, then call `FirebaseApp.configure()` in the iOS host before the shared UI starts.
 6. The Android host initializes through `com.google.gms.google-services`. GitLive uses the platform Firebase SDKs behind the shared `:shared:data` boundary.
 
 The config files are ignored by Git. Do not paste their contents into logs, issue reports, or source files.
@@ -81,7 +81,7 @@ The app maps `unlockAllCategories: true` to every active category from the bundl
 
 ## Firestore security rules
 
-Prompt and promo-code reads do not require authentication; player-name uploads require an authenticated create. Paste these rules in **Firestore Database > Rules**, then publish:
+Prompt reads are read-only; legacy `promoCodes` and `playerNameUploads` collections are locked down (no client reads or writes). Enable **Firebase App Check** in Firebase Console (Play Integrity on Android, App Attest on iOS) to protect Firestore quotas. Paste these rules in **Firestore Database > Rules**, then publish:
 
 ```text
 rules_version = '2';
@@ -92,17 +92,10 @@ service cloud.firestore {
 			allow write: if false;
 		}
 		match /promoCodes/{code} {
-			allow read: if true;
-			allow write: if false;
+			allow read, write: if false;
 		}
 		match /playerNameUploads/{uploadId} {
-			allow create: if request.auth != null
-				&& request.resource.data.keys().hasOnly(['names', 'createdAt'])
-				&& request.resource.data.keys().hasAll(['names', 'createdAt'])
-				&& request.resource.data.names is list
-				&& request.resource.data.names.size() >= 3
-				&& request.resource.data.createdAt == request.time;
-			allow read, update, delete: if false;
+			allow read, write: if false;
 		}
 		match /{document=**} {
 			allow read, write: if false;
@@ -111,7 +104,7 @@ service cloud.firestore {
 }
 ```
 
-Manage codes only through the Firebase Console or a trusted server/admin process. If other reads later require authentication, update only those collection rules; anonymous sign-in is already used behind the data boundary for player-name uploads. Gameplay must remain usable from the local cache after a successful prompt fetch.
+Gameplay must remain usable from the local cache after a successful prompt fetch. Player names remain strictly local on-device and are never uploaded to Firebase.
 
 ## Analytics
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted.
+Partially superseded (2026-12-14, IMP-01): `adult` and `sex` catalogs and the one-time `SEX` intro remain active. The `playerNameUploads` Firestore upload and Firebase Anonymous Auth integration have been removed for GDPR data minimization and App Store / Google Play compliance. Player names stay strictly local on-device.
 
 ## Context
 

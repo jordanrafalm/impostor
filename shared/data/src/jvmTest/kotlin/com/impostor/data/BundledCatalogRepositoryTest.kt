@@ -70,8 +70,10 @@ internal class BundledCatalogRepositoryTest {
 
     // Then
     assertEquals("18+", category.displayName)
-    assertEquals(50, prompts.size)
-    assertEquals(expectedPairs, prompts)
+    assertEquals(100, prompts.size)
+    assertEquals(expectedPairs, prompts.take(50))
+    assertEquals(100, prompts.map { it.first.lowercase() }.toSet().size)
+    assertTrue(prompts.all { it.first.isNotBlank() && it.second.isNotBlank() && !it.first.equals(it.second, ignoreCase = true) })
   }
 
   @Test
@@ -138,7 +140,15 @@ internal class BundledCatalogRepositoryTest {
     // Then
     assertEquals("SEX", category.displayName)
     assertEquals(50, expectedPairs.size)
-    assertEquals(expectedPairs, prompts)
+    assertEquals(100, prompts.size)
+    assertEquals(expectedPairs, prompts.take(50))
+    assertEquals(100, prompts.map { it.first.lowercase() }.toSet().size)
+    assertTrue(prompts.all { it.first.isNotBlank() && it.second.isNotBlank() && !it.first.equals(it.second, ignoreCase = true) })
+
+    val flirtPrompts = repository.prompts(setOf("flirt")).map { it.text to it.hint }
+    assertEquals(85, flirtPrompts.size)
+    assertEquals(85, flirtPrompts.map { it.first.lowercase() }.toSet().size)
+    assertTrue(flirtPrompts.all { it.first.isNotBlank() && it.second.isNotBlank() && !it.first.equals(it.second, ignoreCase = true) })
   }
 
   @Test

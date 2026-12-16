@@ -34,7 +34,6 @@ DerivedData/
 # AI agent/editor tooling state (local only)
 .claude/
 .codex/
-.serena/
 .kotlin/
 AGENTS.md
 CLAUDE.md
