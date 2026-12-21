@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -5581,6 +5582,113 @@
         {
           "text": "Sleigh ride",
           "hint": "Outing"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "New Year's Eve 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Fireworks",
+          "hint": "Sky"
+        },
+        {
+          "text": "Countdown",
+          "hint": "Seconds"
+        },
+        {
+          "text": "Midnight",
+          "hint": "Hour"
+        },
+        {
+          "text": "Champagne",
+          "hint": "Bubbles"
+        },
+        {
+          "text": "Toast",
+          "hint": "Wishes"
+        },
+        {
+          "text": "Confetti",
+          "hint": "Paper"
+        },
+        {
+          "text": "Balloon",
+          "hint": "Air"
+        },
+        {
+          "text": "Disco ball",
+          "hint": "Reflections"
+        },
+        {
+          "text": "Dance floor",
+          "hint": "Shoes"
+        },
+        {
+          "text": "Party hat",
+          "hint": "Head"
+        },
+        {
+          "text": "Streamers",
+          "hint": "Decoration"
+        },
+        {
+          "text": "DJ",
+          "hint": "Music"
+        },
+        {
+          "text": "Playlist",
+          "hint": "Songs"
+        },
+        {
+          "text": "Dancing",
+          "hint": "Movement"
+        },
+        {
+          "text": "House party",
+          "hint": "Home"
+        },
+        {
+          "text": "Masquerade mask",
+          "hint": "Mystery"
+        },
+        {
+          "text": "Dress",
+          "hint": "Elegance"
+        },
+        {
+          "text": "High heels",
+          "hint": "Shoes"
+        },
+        {
+          "text": "Suit",
+          "hint": "Tie"
+        },
+        {
+          "text": "New Year's resolution",
+          "hint": "Goal"
+        },
+        {
+          "text": "Clock",
+          "hint": "Hands"
+        },
+        {
+          "text": "Sparklers",
+          "hint": "Sparks"
+        },
+        {
+          "text": "Invitation",
+          "hint": "Guests"
+        },
+        {
+          "text": "Snacks",
+          "hint": "Table"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Microphone"
         }
       ]
     }

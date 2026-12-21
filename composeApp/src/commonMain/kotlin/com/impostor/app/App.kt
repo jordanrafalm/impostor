@@ -371,7 +371,6 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         mutableStateOf(monthlyPriceNoticePreferences.hasAcknowledged())
     }
     val reviewLaunchChecked = reviewCheckedProcessId == reviewProcessId
-    var skipBlackFridayForReview by rememberSaveable { mutableStateOf(false) }
     var reviewOpenFailed by remember { mutableStateOf(false) }
     var updateProcessId by rememberSaveable { mutableStateOf("") }
     var updatePhase by rememberSaveable { mutableStateOf("pending") }
@@ -542,10 +541,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         ),
     )
     val trialState by trialRepository.state.collectAsState()
-    var promotionDismissedThisLaunch by rememberSaveable { mutableStateOf(false) }
-    var promotionActionInProgress by remember { mutableStateOf(false) }
     var reminderRequested by rememberSaveable { mutableStateOf(false) }
-    val showBlackFriday = !trialState.blackFridayClaimed && !promotionDismissedThisLaunch
     val reviewPromptIsShown = rememberUpdatedState(showReviewPrompt)
     val reviewWasShownThisLaunch = rememberUpdatedState(reviewPromptShownThisLaunch)
     val updateWasShownThisLaunch = rememberUpdatedState(updateShownThisLaunch)
@@ -585,7 +581,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         isHome = route == Route.Home,
         isForeground = appInForeground,
         startupPromptChecked = reviewLaunchChecked,
-        hasBlockingPrompt = showBlackFriday || showSexCategoryIntro || showReviewPrompt ||
+        hasBlockingPrompt = showSexCategoryIntro || showReviewPrompt ||
             reviewPromptShownThisLaunch || updatePhase == "shown" || updateShownThisLaunch,
         notificationPermissionPromptStatus = notificationPermissionPromptStatus,
     )
@@ -648,13 +644,13 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         }
     }
     LaunchedEffect(
-        updatePhase, route, appInForeground, reviewLaunchChecked, showBlackFriday,
+        updatePhase, route, appInForeground, reviewLaunchChecked,
         showSexCategoryIntro, showReviewPrompt, showMonthlyPriceNotice, reminderRequested,
     ) {
         if (updatePhase == "available" && reviewLaunchChecked && mayOfferUpdate(
                 isHome = route == Route.Home,
                 isForeground = appInForeground,
-                hasHigherPriorityPrompt = showBlackFriday || showSexCategoryIntro ||
+                hasHigherPriorityPrompt = showSexCategoryIntro ||
                     showReviewPrompt || showMonthlyPriceNotice,
                 notificationStarted = reminderRequested,
             )
@@ -670,10 +666,8 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                 hasOtherStartupDialog = showSexCategoryIntro ||
                     priceNoticeMayShowThisLaunch || priceNoticeShownThisLaunch ||
                     updatePhase == "available" || updateShownThisLaunch,
-                blackFridayVisible = showBlackFriday,
             )
             reviewPromptShownThisLaunch = showReviewPrompt
-            skipBlackFridayForReview = showReviewPrompt && showBlackFriday
             if (showReviewPrompt) analytics.log(AnalyticsEvent.REVIEW_PROMPT_SHOWN)
             reviewCheckedProcessId = reviewProcessId
         }
@@ -697,7 +691,6 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     }
     LaunchedEffect(
         route,
-        showBlackFriday,
         showSexCategoryIntro,
         showReviewPrompt,
         reviewLaunchChecked,
@@ -705,7 +698,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         appInForeground,
         showMonthlyPriceNotice,
     ) {
-        if (route == Route.Home && !showBlackFriday && !showSexCategoryIntro &&
+        if (route == Route.Home && !showSexCategoryIntro &&
             appInForeground && reviewLaunchChecked && !showReviewPrompt &&
             updatePhase != "available" && updatePhase != "shown" &&
             !showMonthlyPriceNotice && !reminderRequested
@@ -724,11 +717,11 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
         }
     }
     LaunchedEffect(
-        route, appInForeground, reviewLaunchChecked, showBlackFriday, showSexCategoryIntro,
+        route, appInForeground, reviewLaunchChecked, showSexCategoryIntro,
         showReviewPrompt, showMonthlyPriceNotice, updatePhase, duelReady,
     ) {
         if (duelPromoDue && !duelPromoHandled && duelReady && route == Route.Home && appInForeground &&
-            reviewLaunchChecked && !showBlackFriday && !showSexCategoryIntro && !showReviewPrompt &&
+            reviewLaunchChecked && !showSexCategoryIntro && !showReviewPrompt &&
             !showMonthlyPriceNotice && updatePhase != "available" && updatePhase != "shown"
         ) {
             duelPromoHandled = true
@@ -1162,32 +1155,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                 null -> Unit
             }
         }
-        if (appInForeground && updatePhase != "shown" && route == Route.Home && reviewLaunchChecked && showBlackFriday && !skipBlackFridayForReview) {
-            BlackFridayDialog(
-                enabled = !promotionActionInProgress,
-                onAccept = {
-                    if (!promotionActionInProgress) {
-                        promotionActionInProgress = true
-                        scope.launch {
-                            try {
-                                trialRepository.claimBlackFriday()
-                                promotionDismissedThisLaunch = true
-                                analytics.log(AnalyticsEvent.BLACK_FRIDAY_ACCEPTED)
-                            } finally {
-                                promotionActionInProgress = false
-                            }
-                        }
-                    }
-                },
-                onCancel = {
-                    if (!promotionActionInProgress) {
-                        reviewPreferences.markPromotionDismissed()
-                        promotionDismissedThisLaunch = true
-                        analytics.log(AnalyticsEvent.BLACK_FRIDAY_CANCELLED)
-                    }
-                },
-            )
-        } else if (appInForeground && updatePhase != "shown" && route == Route.Home && reviewLaunchChecked && showSexCategoryIntro) {
+        if (appInForeground && updatePhase != "shown" && route == Route.Home && reviewLaunchChecked && showSexCategoryIntro) {
             SexCategoryIntroDialog {
                 if (sexIntroIsUpgradeNotice) markSexCategoryIntroDismissed()
                 sexIntroIsUpgradeNotice = false

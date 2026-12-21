@@ -52,19 +52,6 @@ internal class ReviewPromptTest {
         assertTrue(ReviewPromptPreferences(store).shouldShowAtLaunch(100, false))
     }
 
-    @Test
-    fun `should allow review to replace a repeatedly cancelled promotion on a later launch`() {
-        repeat(3) { sut.recordCompletedGame() }
-        assertFalse(sut.shouldShowAtLaunch(100, false, blackFridayVisible = true))
-
-        sut.markPromotionDismissed()
-        val restored = ReviewPromptPreferences(store)
-        assertTrue(restored.shouldShowAtLaunch(100, false, blackFridayVisible = true))
-        assertFalse(restored.shouldShowAtLaunch(100, true, blackFridayVisible = true))
-
-        restored.postpone(100)
-        assertFalse(restored.shouldShowAtLaunch(100 + week, false, blackFridayVisible = true))
-    }
 }
 
 private class FakePreferenceStore : PreferenceStore {

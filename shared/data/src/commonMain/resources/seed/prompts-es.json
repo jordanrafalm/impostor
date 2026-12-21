@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -2581,6 +2582,113 @@
         {
           "text": "Kulig",
           "hint": "Tour"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Nochevieja 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Fuegos artificiales",
+          "hint": "Cielo"
+        },
+        {
+          "text": "Cuenta atrás",
+          "hint": "Segundos"
+        },
+        {
+          "text": "Medianoche",
+          "hint": "Hora"
+        },
+        {
+          "text": "Champán",
+          "hint": "Burbujas"
+        },
+        {
+          "text": "Brindis",
+          "hint": "Deseos"
+        },
+        {
+          "text": "Confeti",
+          "hint": "Papel"
+        },
+        {
+          "text": "Globo",
+          "hint": "Aire"
+        },
+        {
+          "text": "Bola de discoteca",
+          "hint": "Reflejos"
+        },
+        {
+          "text": "Pista de baile",
+          "hint": "Zapatos"
+        },
+        {
+          "text": "Gorro de fiesta",
+          "hint": "Cabeza"
+        },
+        {
+          "text": "Serpentinas",
+          "hint": "Decoración"
+        },
+        {
+          "text": "DJ",
+          "hint": "Música"
+        },
+        {
+          "text": "Lista de reproducción",
+          "hint": "Canciones"
+        },
+        {
+          "text": "Baile",
+          "hint": "Movimiento"
+        },
+        {
+          "text": "Fiesta en casa",
+          "hint": "Hogar"
+        },
+        {
+          "text": "Máscara de carnaval",
+          "hint": "Misterio"
+        },
+        {
+          "text": "Vestido",
+          "hint": "Elegancia"
+        },
+        {
+          "text": "Tacones altos",
+          "hint": "Zapatos"
+        },
+        {
+          "text": "Traje",
+          "hint": "Corbata"
+        },
+        {
+          "text": "Propósito de Año Nuevo",
+          "hint": "Meta"
+        },
+        {
+          "text": "Reloj",
+          "hint": "Agujas"
+        },
+        {
+          "text": "Bengalas",
+          "hint": "Chispas"
+        },
+        {
+          "text": "Invitación",
+          "hint": "Invitados"
+        },
+        {
+          "text": "Aperitivos",
+          "hint": "Mesa"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Micrófono"
         }
       ]
     }

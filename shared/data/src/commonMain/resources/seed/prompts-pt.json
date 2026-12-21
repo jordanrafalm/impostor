@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -2581,6 +2582,113 @@
         {
           "text": "Kulig",
           "hint": "Tour"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Passagem de ano 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Fogo de artifício",
+          "hint": "Céu"
+        },
+        {
+          "text": "Contagem decrescente",
+          "hint": "Segundos"
+        },
+        {
+          "text": "Meia-noite",
+          "hint": "Hora"
+        },
+        {
+          "text": "Champanhe",
+          "hint": "Bolhas"
+        },
+        {
+          "text": "Brinde",
+          "hint": "Desejos"
+        },
+        {
+          "text": "Confetes",
+          "hint": "Papel"
+        },
+        {
+          "text": "Balão",
+          "hint": "Ar"
+        },
+        {
+          "text": "Bola de discoteca",
+          "hint": "Reflexos"
+        },
+        {
+          "text": "Pista de dança",
+          "hint": "Sapatos"
+        },
+        {
+          "text": "Chapéu de festa",
+          "hint": "Cabeça"
+        },
+        {
+          "text": "Serpentinas",
+          "hint": "Decoração"
+        },
+        {
+          "text": "DJ",
+          "hint": "Música"
+        },
+        {
+          "text": "Lista de músicas",
+          "hint": "Canções"
+        },
+        {
+          "text": "Dança",
+          "hint": "Movimento"
+        },
+        {
+          "text": "Festa em casa",
+          "hint": "Lar"
+        },
+        {
+          "text": "Máscara de carnaval",
+          "hint": "Mistério"
+        },
+        {
+          "text": "Vestido",
+          "hint": "Elegância"
+        },
+        {
+          "text": "Saltos altos",
+          "hint": "Sapatos"
+        },
+        {
+          "text": "Fato",
+          "hint": "Gravata"
+        },
+        {
+          "text": "Resolução de Ano Novo",
+          "hint": "Objetivo"
+        },
+        {
+          "text": "Relógio",
+          "hint": "Ponteiros"
+        },
+        {
+          "text": "Estrelinhas",
+          "hint": "Faíscas"
+        },
+        {
+          "text": "Convite",
+          "hint": "Convidados"
+        },
+        {
+          "text": "Petiscos",
+          "hint": "Mesa"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Microfone"
         }
       ]
     }

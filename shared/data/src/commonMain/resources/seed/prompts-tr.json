@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -5581,6 +5582,113 @@
         {
           "text": "Kızak gezintisi",
           "hint": "Gezi"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "2026 Yılbaşı Gecesi",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Havai fişek",
+          "hint": "Gökyüzü"
+        },
+        {
+          "text": "Geri sayım",
+          "hint": "Saniyeler"
+        },
+        {
+          "text": "Gece yarısı",
+          "hint": "Saat"
+        },
+        {
+          "text": "Şampanya",
+          "hint": "Kabarcıklar"
+        },
+        {
+          "text": "Kadeh kaldırma",
+          "hint": "Dilekler"
+        },
+        {
+          "text": "Konfeti",
+          "hint": "Kâğıt"
+        },
+        {
+          "text": "Balon",
+          "hint": "Hava"
+        },
+        {
+          "text": "Disko topu",
+          "hint": "Yansımalar"
+        },
+        {
+          "text": "Dans pisti",
+          "hint": "Ayakkabılar"
+        },
+        {
+          "text": "Parti şapkası",
+          "hint": "Baş"
+        },
+        {
+          "text": "Süs şeritleri",
+          "hint": "Süsleme"
+        },
+        {
+          "text": "DJ",
+          "hint": "Müzik"
+        },
+        {
+          "text": "Çalma listesi",
+          "hint": "Şarkılar"
+        },
+        {
+          "text": "Dans",
+          "hint": "Hareket"
+        },
+        {
+          "text": "Ev partisi",
+          "hint": "Ev"
+        },
+        {
+          "text": "Karnaval maskesi",
+          "hint": "Gizem"
+        },
+        {
+          "text": "Elbise",
+          "hint": "Zarafet"
+        },
+        {
+          "text": "Topuklu ayakkabı",
+          "hint": "Ayakkabı"
+        },
+        {
+          "text": "Takım elbise",
+          "hint": "Kravat"
+        },
+        {
+          "text": "Yeni yıl kararı",
+          "hint": "Hedef"
+        },
+        {
+          "text": "Duvar saati",
+          "hint": "Akrep ve yelkovan"
+        },
+        {
+          "text": "Maytap",
+          "hint": "Kıvılcımlar"
+        },
+        {
+          "text": "Davetiye",
+          "hint": "Misafirler"
+        },
+        {
+          "text": "Atıştırmalıklar",
+          "hint": "Masa"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Mikrofon"
         }
       ]
     }

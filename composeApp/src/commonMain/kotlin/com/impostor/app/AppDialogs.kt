@@ -437,65 +437,6 @@ internal fun MonthlyPriceNoticePriceCard(
     }
 }
 
-/** Black Friday promotion; design: https://www.figma.com/design/Lkd0bevCBZZH40R4HNjSNy/impostor?node-id=2-193 */
-@Composable
-internal fun BlackFridayDialog(enabled: Boolean, onAccept: () -> Unit, onCancel: () -> Unit) {
-    Dialog(
-        onDismissRequest = {},
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-    ) {
-        Column(
-            Modifier.fillMaxWidth().widthIn(max = 420.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(BlackFridaySurface)
-                .border(1.dp, BlackFridayMuted.copy(alpha = .3f), RoundedCornerShape(24.dp))
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Box(
-                Modifier.fillMaxWidth().background(BlackFridayAccent).padding(16.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text("BLACK FRIDAY", color = Color.Black, fontWeight = FontWeight.Bold, letterSpacing = 3.sp)
-            }
-            Column(
-                Modifier.fillMaxWidth().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Text(stringResource(Res.string.black_friday_eyebrow), color = BlackFridayMuted, fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                    Text("5", color = BlackFridayAccent, fontSize = 120.sp, lineHeight = 120.sp, fontWeight = FontWeight.Black)
-                    Text(stringResource(Res.string.black_friday_games), color = Color.White, fontSize = 24.sp,
-                        lineHeight = 28.sp, fontWeight = FontWeight.Black)
-                }
-                Text(stringResource(Res.string.black_friday_title), color = Color.White, fontSize = 28.sp,
-                    lineHeight = 32.sp, fontWeight = FontWeight.Black)
-                Text(stringResource(Res.string.black_friday_description), color = BlackFridayMuted, fontSize = 16.sp)
-                Box(Modifier.fillMaxWidth().height(1.dp).background(BlackFridayMuted.copy(alpha = .3f)))
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(stringResource(Res.string.black_friday_price), color = BlackFridayAccent, fontSize = 28.sp,
-                        fontWeight = FontWeight.Black)
-                    Text(stringResource(Res.string.black_friday_gift), color = BlackFridayMuted, fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold)
-                }
-                Box(
-                    Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(14.dp))
-                        .background(BlackFridayAccent).clickable(enabled = enabled, onClick = onAccept).padding(12.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(stringResource(Res.string.black_friday_accept), color = Color.Black,
-                        fontSize = 18.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                }
-                Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(enabled = enabled, onClick = onCancel),
-                    contentAlignment = Alignment.Center) {
-                    Text(stringResource(Res.string.black_friday_cancel), color = BlackFridayMuted,
-                        fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
-}
 
 
 @Composable

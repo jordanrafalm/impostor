@@ -14,6 +14,22 @@ import kotlin.test.assertTrue
 
 internal class SeedCatalogParityTest {
     @Test
+    fun `New Year category is playable with matching prompt ids in every locale`() {
+        var expectedIds: List<String>? = null
+        for (locale in listOf("pl", "en", "uk", "ar", "el", "es", "it", "pt", "ro", "fr", "de", "tr")) {
+            val repository = SeedCatalogRepository(resource("/seed/prompts-$locale.json"))
+            assertTrue(repository.categories().any { it.id == "new_year_2026" }, locale)
+            val prompts = repository.prompts(setOf("new_year_2026"))
+            assertEquals(25, prompts.size, locale)
+            assertEquals(25, prompts.map { it.text.lowercase() }.toSet().size, locale)
+            assertTrue(prompts.all { it.text.isNotBlank() && it.hint.isNotBlank() && !it.text.equals(it.hint, ignoreCase = true) }, locale)
+            val ids = prompts.map { it.id }
+            if (expectedIds == null) expectedIds = ids else assertEquals(expectedIds, ids, locale)
+        }
+        assertTrue("new_year_2026" !in com.impostor.domain.AlwaysFreeCategoryIds)
+    }
+
+    @Test
     fun `removed objects category is absent from every locale`() {
         for (locale in listOf("pl", "en", "uk", "ar", "el", "es", "it", "pt", "ro", "fr", "de", "tr")) {
             val document = Json.parseToJsonElement(resource("/seed/prompts-$locale.json")).jsonObject

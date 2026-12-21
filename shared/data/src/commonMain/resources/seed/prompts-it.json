@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -2581,6 +2582,113 @@
         {
           "text": "Kulig",
           "hint": "Tour"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Capodanno 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Fuochi d'artificio",
+          "hint": "Cielo"
+        },
+        {
+          "text": "Conto alla rovescia",
+          "hint": "Secondi"
+        },
+        {
+          "text": "Mezzanotte",
+          "hint": "Ora"
+        },
+        {
+          "text": "Champagne",
+          "hint": "Bollicine"
+        },
+        {
+          "text": "Brindisi",
+          "hint": "Auguri"
+        },
+        {
+          "text": "Coriandoli",
+          "hint": "Carta"
+        },
+        {
+          "text": "Palloncino",
+          "hint": "Aria"
+        },
+        {
+          "text": "Sfera da discoteca",
+          "hint": "Riflessi"
+        },
+        {
+          "text": "Pista da ballo",
+          "hint": "Scarpe"
+        },
+        {
+          "text": "Cappellino da festa",
+          "hint": "Testa"
+        },
+        {
+          "text": "Stelle filanti",
+          "hint": "Decorazione"
+        },
+        {
+          "text": "DJ",
+          "hint": "Musica"
+        },
+        {
+          "text": "Playlist",
+          "hint": "Canzoni"
+        },
+        {
+          "text": "Ballo",
+          "hint": "Movimento"
+        },
+        {
+          "text": "Festa in casa",
+          "hint": "Abitazione"
+        },
+        {
+          "text": "Maschera di carnevale",
+          "hint": "Mistero"
+        },
+        {
+          "text": "Vestito",
+          "hint": "Eleganza"
+        },
+        {
+          "text": "Tacchi alti",
+          "hint": "Scarpe"
+        },
+        {
+          "text": "Completo elegante",
+          "hint": "Cravatta"
+        },
+        {
+          "text": "Proposito per l'anno nuovo",
+          "hint": "Obiettivo"
+        },
+        {
+          "text": "Orologio",
+          "hint": "Lancette"
+        },
+        {
+          "text": "Stelline scintillanti",
+          "hint": "Scintille"
+        },
+        {
+          "text": "Invito",
+          "hint": "Ospiti"
+        },
+        {
+          "text": "Stuzzichini",
+          "hint": "Tavolo"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Microfono"
         }
       ]
     }

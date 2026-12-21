@@ -25,11 +25,8 @@ internal class ReviewPromptPreferences(private val store: PreferenceStore) {
     fun shouldShowAtLaunch(
         nowMillis: Long,
         hasOtherStartupDialog: Boolean,
-        blackFridayVisible: Boolean = false,
     ): Boolean {
-        if (hasOtherStartupDialog || hasOpenedStore() ||
-            (blackFridayVisible && !store.getBoolean(PreferenceKeys.REVIEW_PROMOTION_DISMISSED))
-        ) return false
+        if (hasOtherStartupDialog || hasOpenedStore()) return false
         val completedGames = (store.getString(PreferenceKeys.REVIEW_COMPLETED_GAMES)?.toIntOrNull() ?: 0)
             .coerceIn(0, GAMES_BEFORE_REVIEW)
         val deferredAt = store.getString(PreferenceKeys.REVIEW_DEFERRED_AT)?.toLongOrNull()
@@ -46,7 +43,4 @@ internal class ReviewPromptPreferences(private val store: PreferenceStore) {
         store.putBoolean(PreferenceKeys.REVIEW_STORE_OPENED, true)
     }
 
-    fun markPromotionDismissed() {
-        store.putBoolean(PreferenceKeys.REVIEW_PROMOTION_DISMISSED, true)
-    }
 }

@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -5581,6 +5582,113 @@
         {
           "text": "Schlittenfahrt",
           "hint": "Ausflug"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Silvester 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Feuerwerk",
+          "hint": "Himmel"
+        },
+        {
+          "text": "Countdown",
+          "hint": "Sekunden"
+        },
+        {
+          "text": "Mitternacht",
+          "hint": "Uhrzeit"
+        },
+        {
+          "text": "Sekt",
+          "hint": "Bläschen"
+        },
+        {
+          "text": "Trinkspruch",
+          "hint": "Wünsche"
+        },
+        {
+          "text": "Konfetti",
+          "hint": "Papier"
+        },
+        {
+          "text": "Luftballon",
+          "hint": "Luft"
+        },
+        {
+          "text": "Discokugel",
+          "hint": "Spiegelungen"
+        },
+        {
+          "text": "Tanzfläche",
+          "hint": "Schuhe"
+        },
+        {
+          "text": "Partyhut",
+          "hint": "Kopf"
+        },
+        {
+          "text": "Luftschlangen",
+          "hint": "Dekoration"
+        },
+        {
+          "text": "DJ",
+          "hint": "Musik"
+        },
+        {
+          "text": "Playlist",
+          "hint": "Lieder"
+        },
+        {
+          "text": "Tanzen",
+          "hint": "Bewegung"
+        },
+        {
+          "text": "Hausparty",
+          "hint": "Wohnung"
+        },
+        {
+          "text": "Karnevalsmaske",
+          "hint": "Geheimnis"
+        },
+        {
+          "text": "Kleid",
+          "hint": "Eleganz"
+        },
+        {
+          "text": "High Heels",
+          "hint": "Schuhe"
+        },
+        {
+          "text": "Anzug",
+          "hint": "Krawatte"
+        },
+        {
+          "text": "Neujahrsvorsatz",
+          "hint": "Ziel"
+        },
+        {
+          "text": "Uhr",
+          "hint": "Zeiger"
+        },
+        {
+          "text": "Wunderkerzen",
+          "hint": "Funken"
+        },
+        {
+          "text": "Einladung",
+          "hint": "Gäste"
+        },
+        {
+          "text": "Snacks",
+          "hint": "Tisch"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Mikrofon"
         }
       ]
     }

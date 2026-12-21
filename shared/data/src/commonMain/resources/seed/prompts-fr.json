@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -5581,6 +5582,113 @@
         {
           "text": "Promenade en traîneau",
           "hint": "Sortie"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Réveillon 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Feux d'artifice",
+          "hint": "Ciel"
+        },
+        {
+          "text": "Compte à rebours",
+          "hint": "Secondes"
+        },
+        {
+          "text": "Minuit",
+          "hint": "Heure"
+        },
+        {
+          "text": "Champagne",
+          "hint": "Bulles"
+        },
+        {
+          "text": "Toast",
+          "hint": "Vœux"
+        },
+        {
+          "text": "Confettis",
+          "hint": "Papier"
+        },
+        {
+          "text": "Ballon",
+          "hint": "Air"
+        },
+        {
+          "text": "Boule à facettes",
+          "hint": "Reflets"
+        },
+        {
+          "text": "Piste de danse",
+          "hint": "Chaussures"
+        },
+        {
+          "text": "Chapeau de fête",
+          "hint": "Tête"
+        },
+        {
+          "text": "Serpentins",
+          "hint": "Décoration"
+        },
+        {
+          "text": "DJ",
+          "hint": "Musique"
+        },
+        {
+          "text": "Liste de lecture",
+          "hint": "Chansons"
+        },
+        {
+          "text": "Danse",
+          "hint": "Mouvement"
+        },
+        {
+          "text": "Soirée à la maison",
+          "hint": "Domicile"
+        },
+        {
+          "text": "Masque de carnaval",
+          "hint": "Mystère"
+        },
+        {
+          "text": "Robe",
+          "hint": "Élégance"
+        },
+        {
+          "text": "Talons hauts",
+          "hint": "Chaussures"
+        },
+        {
+          "text": "Costume",
+          "hint": "Cravate"
+        },
+        {
+          "text": "Bonne résolution",
+          "hint": "Objectif"
+        },
+        {
+          "text": "Horloge",
+          "hint": "Aiguilles"
+        },
+        {
+          "text": "Cierges magiques",
+          "hint": "Étincelles"
+        },
+        {
+          "text": "Invitation",
+          "hint": "Invités"
+        },
+        {
+          "text": "Amuse-bouches",
+          "hint": "Table"
+        },
+        {
+          "text": "Karaoké",
+          "hint": "Microphone"
         }
       ]
     }

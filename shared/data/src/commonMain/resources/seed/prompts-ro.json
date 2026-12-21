@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -2581,6 +2582,113 @@
         {
           "text": "Kulig",
           "hint": "Tur"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Revelion 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Artificii",
+          "hint": "Cer"
+        },
+        {
+          "text": "Numărătoare inversă",
+          "hint": "Secunde"
+        },
+        {
+          "text": "Miezul nopții",
+          "hint": "Oră"
+        },
+        {
+          "text": "Șampanie",
+          "hint": "Bule"
+        },
+        {
+          "text": "Toast",
+          "hint": "Urări"
+        },
+        {
+          "text": "Confetti",
+          "hint": "Hârtie"
+        },
+        {
+          "text": "Balon",
+          "hint": "Aer"
+        },
+        {
+          "text": "Glob disco",
+          "hint": "Reflexii"
+        },
+        {
+          "text": "Ring de dans",
+          "hint": "Pantofi"
+        },
+        {
+          "text": "Coif de petrecere",
+          "hint": "Cap"
+        },
+        {
+          "text": "Serpentine",
+          "hint": "Decorațiune"
+        },
+        {
+          "text": "DJ",
+          "hint": "Muzică"
+        },
+        {
+          "text": "Listă de redare",
+          "hint": "Cântece"
+        },
+        {
+          "text": "Dans",
+          "hint": "Mișcare"
+        },
+        {
+          "text": "Petrecere acasă",
+          "hint": "Locuință"
+        },
+        {
+          "text": "Mască de carnaval",
+          "hint": "Mister"
+        },
+        {
+          "text": "Rochie",
+          "hint": "Eleganță"
+        },
+        {
+          "text": "Pantofi cu toc",
+          "hint": "Încălțăminte"
+        },
+        {
+          "text": "Costum",
+          "hint": "Cravată"
+        },
+        {
+          "text": "Rezoluție de Anul Nou",
+          "hint": "Obiectiv"
+        },
+        {
+          "text": "Ceas",
+          "hint": "Ace"
+        },
+        {
+          "text": "Steluțe scânteietoare",
+          "hint": "Scântei"
+        },
+        {
+          "text": "Invitație",
+          "hint": "Oaspeți"
+        },
+        {
+          "text": "Gustări",
+          "hint": "Masă"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Microfon"
         }
       ]
     }

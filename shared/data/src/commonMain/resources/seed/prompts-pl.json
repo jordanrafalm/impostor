@@ -16,7 +16,8 @@
     "polish_influencers",
     "polish_actors",
     "international_stars",
-    "christmas"
+    "christmas",
+    "new_year_2026"
   ],
   "categories": [
     {
@@ -2819,6 +2820,113 @@
         {
           "text": "Kulig",
           "hint": "Wycieczka"
+        }
+      ]
+    },
+    {
+      "id": "new_year_2026",
+      "name": "Sylwester 2026",
+      "iconKey": "sparkles",
+      "prompts": [
+        {
+          "text": "Fajerwerki",
+          "hint": "Niebo"
+        },
+        {
+          "text": "Odliczanie",
+          "hint": "Sekundy"
+        },
+        {
+          "text": "Północ",
+          "hint": "Godzina"
+        },
+        {
+          "text": "Szampan",
+          "hint": "Bąbelki"
+        },
+        {
+          "text": "Toast",
+          "hint": "Życzenia"
+        },
+        {
+          "text": "Konfetti",
+          "hint": "Papier"
+        },
+        {
+          "text": "Balon",
+          "hint": "Powietrze"
+        },
+        {
+          "text": "Kula dyskotekowa",
+          "hint": "Odbicia"
+        },
+        {
+          "text": "Parkiet",
+          "hint": "Buty"
+        },
+        {
+          "text": "Czapeczka imprezowa",
+          "hint": "Głowa"
+        },
+        {
+          "text": "Serpentyny",
+          "hint": "Dekoracja"
+        },
+        {
+          "text": "DJ",
+          "hint": "Muzyka"
+        },
+        {
+          "text": "Playlista",
+          "hint": "Utwory"
+        },
+        {
+          "text": "Taniec",
+          "hint": "Ruch"
+        },
+        {
+          "text": "Domówka",
+          "hint": "Mieszkanie"
+        },
+        {
+          "text": "Maska karnawałowa",
+          "hint": "Tajemnica"
+        },
+        {
+          "text": "Sukienka",
+          "hint": "Elegancja"
+        },
+        {
+          "text": "Szpilki",
+          "hint": "Obcasy"
+        },
+        {
+          "text": "Garnitur",
+          "hint": "Krawat"
+        },
+        {
+          "text": "Postanowienie noworoczne",
+          "hint": "Cel"
+        },
+        {
+          "text": "Zegar",
+          "hint": "Wskazówki"
+        },
+        {
+          "text": "Zimne ognie",
+          "hint": "Iskry"
+        },
+        {
+          "text": "Zaproszenie",
+          "hint": "Goście"
+        },
+        {
+          "text": "Przekąski",
+          "hint": "Stół"
+        },
+        {
+          "text": "Karaoke",
+          "hint": "Mikrofon"
         }
       ]
     }

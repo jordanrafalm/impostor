@@ -202,9 +202,6 @@ internal fun glassOpacity(color: Color): Color = color.copy(alpha = color.alpha 
 internal val PanelBorder = glassOpacity(Color(0xFF7FCBFF).copy(alpha = .44f))
 internal val PanelTop = glassOpacity(Color(0xFF5E9FE0).copy(alpha = .28f))
 internal val PanelBottom = glassOpacity(Color(0xFF0A1A43).copy(alpha = .72f))
-internal val BlackFridayAccent = Color(0xFFD8FF3F)
-internal val BlackFridaySurface = Color(0xFF111411)
-internal val BlackFridayMuted = Color(0xFFA6ABA1)
 internal const val HOLIDAY_BUTTON_TRANSITION_MILLIS = 650L
 internal const val HOLIDAY_REINDEER_FALLBACK_MILLIS = 5_500L
 internal val reviewProcessId = Random.nextLong().toString()
