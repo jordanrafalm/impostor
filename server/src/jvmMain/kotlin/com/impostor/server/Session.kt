@@ -69,6 +69,28 @@ internal class Session(
     private fun clean(text: String) = text.none { it.category == CharCategory.FORMAT } &&
         !Regex("""(?i)(https?://|www\.|@|\d{6}|ignore previous|system prompt|zignoruj instrukcje)""").containsMatchIn(text)
 
+    internal fun matchesLanguage(text: String, locale: String, phase: Phase): Boolean {
+        if (text.isBlank() || (!phase.chat && !phase.ballot)) return true
+        val lang = locale.lowercase()
+        return when (lang) {
+            "uk" -> text.any { it in '\u0400'..'\u04FF' }
+            "el" -> text.any { it in '\u0370'..'\u03FF' || it in '\u1F00'..'\u1FFF' }
+            "ar" -> text.any { it in '\u0600'..'\u06FF' }
+            "en" -> {
+                if (text.any { it in "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ" }) return false
+                val plHits = Regex("""(?iu)\b(jest|nie|się|trop|hasło|głosuję|podejrzany|podejrzana|zbyt|ogólne|pasuje|bardziej|dlaczego|wcześniej)\b""")
+                    .findAll(text).map { it.value.lowercase() }.toSet().size
+                plHits < 2
+            }
+            else -> {
+                if (text.any { it in '\u0400'..'\u04FF' || it in '\u0370'..'\u03FF' || it in '\u0600'..'\u06FF' }) return false
+                val enHits = Regex("""(?iu)\b(the|that|this|your|you|doesn't|don't|seems|sounds|because|very|their|which|would|could|should|with|from|about|what|why|who|they|too|think|agree|really|maybe|actually|suspicious)\b""")
+                    .findAll(text).map { it.value.lowercase() }.toSet().size
+                enHits < 2
+            }
+        }
+    }
+
     fun handle(uid: String, r: Request, verified: Boolean? = null, debugBuild: Boolean = false): Reply {
         val unlimited = debugBuild && uid.isNotBlank() && uid == debugPlayer
         require(r.key.matches(Regex("[a-f0-9]{32}")) && r.text.length <= 160)
@@ -196,7 +218,7 @@ internal class Session(
         if (now < m.nextBot) return response(a)
         var input = a.party?.input(m,actor,a.nickname) ?: m.perspective(actor).copy(language = a.locale)
         if (a.repairedRevision == m.revision && a.party != null)
-            input = input.copy(notes = input.notes + " Spróbuj prostszego ruchu. W skojarzeniu podaj 1–2 słowa bez hasła i powtórek. Sprawdź cel, ocenę i dozwolone ID.")
+            input = input.copy(notes = input.notes + " Spróbuj prostszego ruchu. Pisz WYŁĄCZNIE w języku ${languageLabel(a.locale)}. W skojarzeniu podaj 1–2 słowa bez hasła i powtórek. Sprawdź cel, ocenę i dozwolone ID.")
         while (inputBody(input).toByteArray().size > 4096) {
             val drop = input.history.indices.firstOrNull { index ->
                 val line = input.history[index]
@@ -216,7 +238,7 @@ internal class Session(
             logAbort(guardReason, m, a)
             return persist(a.compensate().copy(abortReason=guardReason).updated(m.abort(now),now))
         }
-        val reserved = a.copy(lease=r.key,until=now+12000,calls=a.calls+1)
+        val reserved = a.copy(lease=r.key,until=now+16000,calls=a.calls+1)
         if (!store.save(uid,snapshot,reserved)) return Reply(error="conflict")
         var aiError = ""
         val decision = try {
@@ -230,6 +252,9 @@ internal class Session(
         var rejectReason = ""
         val next = if (decision == null) null else if (!clean(decision.text)) {
             rejectReason = "move_clean"
+            null
+        } else if (!decision.guess && !matchesLanguage(decision.text, a.locale, m.phase)) {
+            rejectReason = "move_language"
             null
         } else try {
             require(!m.phase.ballot || decision.text.isNotBlank()) { "ballot_blank" }

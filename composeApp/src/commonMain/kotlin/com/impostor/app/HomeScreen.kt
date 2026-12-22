@@ -759,9 +759,10 @@ internal fun LongPressLogo(
     var lastTapMark by remember { mutableStateOf<TimeMark?>(null) }
     val currentOnTripleTap by rememberUpdatedState(onTripleTap)
     val currentOnLongPress by rememberUpdatedState(onLongPress)
+    val haptic = LocalHapticFeedback.current
     val progress by animateFloatAsState(
         targetValue = if (isHolding) 1f else 0f,
-        animationSpec = tween(if (isHolding) 2000 else 120),
+        animationSpec = tween(if (isHolding) 1000 else 120),
         label = "holiday-sequence-long-press-progress",
     )
 
@@ -771,7 +772,7 @@ internal fun LongPressLogo(
             awaitEachGesture {
                 awaitFirstDown()
                 isHolding = true
-                val completedTap = withTimeoutOrNull(2000) {
+                val completedTap = withTimeoutOrNull(1000) {
                     waitForUpOrCancellation() != null
                 } == true
                 isHolding = false
@@ -785,6 +786,7 @@ internal fun LongPressLogo(
                         currentOnTripleTap()
                     }
                 } else {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                     currentOnLongPress()
                     waitForUpOrCancellation()
                 }

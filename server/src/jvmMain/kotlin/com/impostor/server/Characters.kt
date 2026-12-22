@@ -81,7 +81,8 @@ internal data class Party(
 }
 
 private val boosted = listOf("COMEDIAN ANALYTICAL","SILENT PSYCHOLOGIST","PARTY_ANIMAL PSYCHOLOGIST",
-    "ANALYTICAL MANIPULATOR","GOOFY COMEDIAN","COMEDIAN DIRTY_MIND").map { it.split(" ").toSet() }
+    "ANALYTICAL MANIPULATOR","GOOFY COMEDIAN","COMEDIAN DIRTY_MIND","FLIRTY ANALYTICAL",
+    "FLIRTY COMEDIAN","FLIRTY PARANOID","FLIRTY DIRTY_MIND","DIRTY_MIND PSYCHOLOGIST").map { it.split(" ").toSet() }
 private val risky = listOf("RUDE GOOFY","RUDE PRINCESS","REBEL KNOW_IT_ALL","TROLL INNOCENT",
     "TROLL MANIPULATOR","PARANOID MANIPULATOR").map { it.split(" ").toSet() }
 
@@ -98,7 +99,8 @@ internal fun drawParty(match: Match, request: Request, prior: Party?, random: Ra
         .filterNot { it.toSet() == recent.lastOrNull()?.toSet() }
     val weights = pairs.map { pair ->
         val base = when (pair.toSet()) { in boosted -> 1.4; in risky -> .35; else -> 1.0 }
-        recent.takeLast(1).flatten().fold(base) { w, card -> if (card in pair) w * .4 else w }
+        val spicyBoost = if ("FLIRTY" in pair || "DIRTY_MIND" in pair) 1.8 else 1.0
+        recent.takeLast(1).flatten().fold(base * spicyBoost) { w, card -> if (card in pair) w * .4 else w }
     }
     var cursor = random.nextDouble(weights.sum())
     val pair = pairs[weights.indices.firstOrNull { cursor -= weights[it]; cursor <= 0 } ?: pairs.lastIndex].shuffled(random)

@@ -75,6 +75,10 @@ class OnlineTest {
                     assertEquals(Phase.GUESS,m.phase)
                     assertTrue(m.move(2,"dentysat",-1,3).spyWon)
                     assertFalse(m.move(2,"lekarz",-1,3).spyWon)
+                    val skipped = m.move(2,"",-1,3)
+                    assertEquals(Phase.DONE,skipped.phase)
+                    assertFalse(skipped.spyWon)
+                    assertNull(skipped.guess)
                 }
                 else -> assertTrue(m.spyWon)
             }

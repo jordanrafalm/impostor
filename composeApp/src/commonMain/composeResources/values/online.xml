@@ -91,4 +91,8 @@
     <string name="online_report_error">SEND ERROR</string>
     <string name="online_report_sent">Error report sent ✓</string>
     <string name="online_report_failed">Could not send the report. Try again.</string>
+    <string name="online_guess_title">You\'re the Impostor!</string>
+    <string name="online_guess_subtitle">Guess the secret word</string>
+    <string name="online_guess_skip">I don\'t know</string>
+    <string name="online_guess_ok">OK</string>
 </resources>

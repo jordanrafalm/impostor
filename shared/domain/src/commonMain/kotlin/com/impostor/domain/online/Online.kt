@@ -197,6 +197,7 @@ data class Match(
     }
     fun guessDuringDiscussion(raw: String, now: Long, alternatives: Set<String> = emptySet()): Match {
         require(phase.chat && me == spy && now < deadline)
+        require(normalized(raw).isNotEmpty()) { "guess" }
         // Reuse final-guess validation without putting the answer in chat or extending the timer.
         return copy(phase = Phase.GUESS).move(me, raw, -1, now, alternatives)
     }
@@ -207,7 +208,8 @@ data class Match(
         require(text.length <= 160 && text.none { it.isISOControl() || it in '\u202a'..'\u202e' }) { "chars" }
         val key = normalized(text)
         if (phase == Phase.GUESS) {
-            require(i == spy && key.isNotEmpty() && text.none { it in ",;/|" }) { "guess" }
+            require(i == spy && text.none { it in ",;/|" }) { "guess" }
+            if (key.isEmpty()) return finish(now, false)
             return finish(now, matchesAnswer(word, text, alternatives)).copy(guess = text)
         }
         require(!leaksSecret(word, text) && !leaksSecret(word, lines.filter { it.seat == i }.joinToString("") { it.text } + text)) { "secret" }

@@ -91,4 +91,8 @@
     <string name="online_report_error">ΑΠΟΣΤΟΛΗ ΣΦΑΛΜΑΤΟΣ</string>
     <string name="online_report_sent">Το σφάλμα στάλθηκε ✓</string>
     <string name="online_report_failed">Αποτυχία αποστολής αναφοράς. Δοκίμασε ξανά.</string>
+    <string name="online_guess_title">Είσαι ο απατεώνας!</string>
+    <string name="online_guess_subtitle">Μάντεψε τη μυστική λέξη</string>
+    <string name="online_guess_skip">Δεν ξέρω</string>
+    <string name="online_guess_ok">OK</string>
 </resources>

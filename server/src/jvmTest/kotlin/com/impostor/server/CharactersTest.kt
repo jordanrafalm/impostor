@@ -142,6 +142,22 @@ class CharactersTest {
         assertTrue(next.memories.isEmpty())
     }
 
+    @Test fun civilianDefenseOvercomesEarlyMismatchAndPressureDoesNotPenalize() {
+        val m = game.copy(lines = listOf(
+            Line(0, Phase.FIRST, "Biel"),
+            Line(1, Phase.FIRST, "Praca"),
+            Line(0, Phase.TALK, "Chodziło o fartuch i zęby, a rywal dał ogólnik"),
+        ))
+        val mind = Mind(evidence = listOf(
+            Evidence(0, "mismatch", 80),
+            Evidence(0, "pressure", 90),
+            Evidence(0, "defense", 90),
+            Evidence(1, "broad", 80),
+        ))
+        val suspicion = mind.suspicion(m, 2)
+        assertTrue(suspicion.getValue(1) > suspicion.getValue(0), "Expected spy (1) more suspicious than defended civilian (0): $suspicion")
+    }
+
     @Test fun liveProtocolWithStubFromStartThroughRematch() {
         var now=0L
         var state=Snapshot(Account())

@@ -799,9 +799,27 @@ fun ImpostorApp(
             }
         }
     }
+    val isNewYearsEve = remember(appInForeground) { isNewYearsEve(currentLocalMoment()) }
+    var manualFireworksActive by remember { mutableStateOf(false) }
+    var fireworksSalvoNonce by remember { mutableStateOf(0) }
+    LaunchedEffect(fireworksSalvoNonce, route) {
+        if (route != Route.Home) {
+            manualFireworksActive = false
+            return@LaunchedEffect
+        }
+        if (fireworksSalvoNonce > 0) {
+            manualFireworksActive = true
+            delay(MANUAL_FIREWORKS_DURATION_MILLIS)
+            manualFireworksActive = false
+        }
+    }
     Box(Modifier.fillMaxSize()) {
         IceBackdrop()
         SnowfallBackdrop()
+        FireworksBackdrop(
+            active = appInForeground && route == Route.Home && (isNewYearsEve || manualFireworksActive),
+            salvoNonce = fireworksSalvoNonce,
+        )
         Surface(
             color = Color.Transparent,
             modifier = Modifier.fillMaxSize().then(
@@ -867,10 +885,7 @@ fun ImpostorApp(
                         },
                         holidaySequencePhase = holidaySequencePhase,
                         onHolidayLongPress = {
-                            holidaySequencePhase = reduceHomeHolidaySequence(
-                                holidaySequencePhase,
-                                HomeHolidaySequenceEvent.START,
-                            )
+                            fireworksSalvoNonce += 1
                         },
                         onReindeerAnimationFinished = {
                             holidaySequencePhase = reduceHomeHolidaySequence(
@@ -904,7 +919,7 @@ fun ImpostorApp(
                                     navigateTo(Route.Categories)
                                     return@start
                                 }
-                                val onlinePaidAllowed = premiumUnlocked || debugUnlockCategories || online == null
+                                val onlinePaidAllowed = premiumUnlocked || online == null
                                 if (!onlinePaidAllowed && !onlineCategories.all { it in com.impostor.domain.AlwaysFreeCategoryIds }) {
                                     navigateTo(Route.Premium)
                                     return@start
@@ -926,8 +941,7 @@ fun ImpostorApp(
                                     entitlement,
                                 )
                             ) {
-                                showFreeLimitDialog = true
-                                navigateTo(Route.Categories)
+                                navigateTo(Route.Premium)
                                 return@start
                             }
                             if (homeMode == HomeMode.DUEL) {
@@ -953,8 +967,7 @@ fun ImpostorApp(
                                 }
                                 when {
                                     !selectedCategories.all { it in unlockedCategories } -> {
-                                        showFreeLimitDialog = true
-                                        navigateTo(Route.Categories)
+                                        navigateTo(Route.Premium)
                                     }
                                     setupValidation is ClassicDuelSetupValidation.Invalid -> {
                                         duelError = when (setupValidation.reason) {
@@ -1037,8 +1050,10 @@ fun ImpostorApp(
                                 locale = appLocale.languageTag,
                                 selectedCategories = onlineSelectedCategories.filter { it in allowedOnlineIds }.toSet().ifEmpty { setOf("places") },
                                 foreground = appInForeground && route == Route.Online,
+                                premiumUnlocked = premiumUnlocked || online == null,
                                 onGameStarted = { analytics.log(AnalyticsEvent.GAME_STARTED, mapOf("mode" to "online")) },
                                 onReportError = { reason -> analytics.log(AnalyticsEvent.ONLINE_ERROR_REPORTED, mapOf("reason" to reason)) },
+                                onOpenPremium = { route = Route.Premium },
                                 onBack = ::navigateBack,
                             )
                         }
@@ -1052,13 +1067,13 @@ fun ImpostorApp(
                     Route.Categories -> {
                         val isOnlineMode = homeMode == HomeMode.ONLINE
                         val categorySource = if (isOnlineMode) categories.filter { it.id !in com.impostor.domain.online.onlineExcludedCategoryIds } else categories
-                        val onlinePaidAllowed = premiumUnlocked || debugUnlockCategories || online == null
+                        val onlinePaidAllowed = premiumUnlocked || online == null
                         val onlineUnlocked = if (onlinePaidAllowed) categorySource.map { it.id }.toSet() else com.impostor.domain.AlwaysFreeCategoryIds
                         CategoriesScreen(
                             options = sortByPopularity(categorySource.map { it.displayName to it.id }) { it.second },
                             selected = if (isOnlineMode) onlineSelectedCategories else selectedCategories,
                             unlocked = if (isOnlineMode) onlineUnlocked else unlockedCategories,
-                            trialState = trialState,
+                            trialState = if (isOnlineMode) TrialState(startedGames = com.impostor.domain.FreeTrialGamesLimit) else trialState,
                             premiumUnlocked = if (isOnlineMode) onlinePaidAllowed else (premiumUnlocked || debugUnlockCategories),
                             onBack = ::navigateBack,
                             onOpenPremium = { navigateTo(Route.Premium) },
@@ -1133,8 +1148,7 @@ fun ImpostorApp(
                                         return@rematch
                                     }
                                     if (!match.setup.selectedCategoryIds.all { it in unlockedCategories }) {
-                                        showFreeLimitDialog = true
-                                        navigateTo(Route.Categories)
+                                        navigateTo(Route.Premium)
                                         return@rematch
                                     }
                                     val previousId = duelMatchId ?: return@rematch

@@ -149,7 +149,11 @@ class SessionTest {
         assertEquals("limit",send(Request(Op.START,categories=setOf("places"))).error)
         store.state=Snapshot(Account(free=3),premium=true)
         assertNotNull(send(Request(Op.START,categories=setOf("food"))).view)
-        assertEquals(14,catalog().size)
+        val loadedCatalog = catalog()
+        assertEquals(16, loadedCatalog.size)
+        assertTrue("adult" in loadedCatalog)
+        assertTrue("flirt" in loadedCatalog)
+        assertFalse("sex" in loadedCatalog)
     }
     @Test fun protectsSpyAndRejectsBadSchema() {
         val m=Match.start("id","Zawody","Dentysta",0,Random(9)).copy(me=0,spy=1,phase=Phase.TALK)
@@ -192,6 +196,45 @@ class SessionTest {
             assertNull(p.card)
             assertTrue(safeForSpy(payload(p),word),word)
         }
+    }
+
+    @Test fun reasoningEnablesForClueEvaluationAndDefenseOffsetsMismatch() {
+        val m = Match.start("id", "Zwierzęta", "Żubr", 0, Random(1)).copy(me = 0, spy = 1)
+        val opening = payload(m.copy(phase = Phase.FIRST, lines = emptyList()).perspective(2))
+        assertTrue("\"effort\":\"none\"" in opening)
+        val afterClue = payload(m.copy(phase = Phase.FIRST, lines = listOf(Line(0, Phase.FIRST, "Pekao SA"))).perspective(2))
+        assertTrue("\"effort\":\"low\"" in afterClue)
+        val voting = payload(m.copy(phase = Phase.VOTE, lines = listOf(Line(0, Phase.FIRST, "Pekao SA"))).perspective(2))
+        assertTrue("\"effort\":\"low\"" in voting)
+
+        val defendedMatch = m.copy(
+            phase = Phase.VOTE,
+            lines = listOf(
+                Line(0, Phase.FIRST, "Pekao SA"),
+                Line(0, Phase.TALK, "Bank ma to zwierzę w logo"),
+            ),
+        )
+        val mind = Mind(
+            through = 2,
+            evidence = listOf(
+                Evidence(0, "mismatch", 80),
+                Evidence(1, "defense", 80),
+            ),
+        )
+        assertTrue(mind.suspicion(defendedMatch, 2).getValue(0) < 50)
+    }
+
+    @Test fun languageGuardCatchesMidGameLanguageSwitches() {
+        assertTrue(session.matchesLanguage("Pekao SA ma to zwierzę w logo, więc trop pasuje.", "pl", Phase.TALK))
+        assertFalse(session.matchesLanguage("That clue seems way too broad and suspicious.", "pl", Phase.TALK))
+        assertFalse(session.matchesLanguage("To hasło jest zbyt ogólne i nie pasuje.", "en", Phase.VOTE))
+        assertTrue(session.matchesLanguage("That clue feels too broad compared to the first round.", "en", Phase.VOTE))
+        assertFalse(session.matchesLanguage("Ten trop brzmi podejrzanie.", "uk", Phase.TALK))
+        assertTrue(session.matchesLanguage("Ця підказка звучить надто загально.", "uk", Phase.TALK))
+        assertFalse(session.matchesLanguage("This looks suspicious.", "ar", Phase.TALK))
+        assertTrue(session.matchesLanguage("هذا التلميح عام جداً ومريب.", "ar", Phase.TALK))
+        assertFalse(session.matchesLanguage("This looks suspicious.", "el", Phase.TALK))
+        assertTrue(session.matchesLanguage("Αυτή η ένδειξη φαίνεται πολύ γενική.", "el", Phase.TALK))
     }
 
     @Test fun deleteRequiresVerifiedIdentityAndNeverAcceptsTargetUid() {

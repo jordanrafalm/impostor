@@ -8,7 +8,7 @@
     <string name="online_player">Gracz</string>
     <string name="online_play">GRAJ</string>
     <string name="online_back">POWRÓT</string>
-    <string name="online_again">ZAGRAJ PONOWNIE</string>
+    <string name="online_again">ZAGRAJ JESZCZE RAZ</string>
     <string name="online_ready">GOTOWE</string>
     <string name="online_card">Karta</string>
     <string name="online_hold">Przytrzymaj, żeby rozmrozić kartę</string>
@@ -91,4 +91,8 @@
     <string name="online_report_error">WYŚLIJ BŁĄD</string>
     <string name="online_report_sent">Błąd wysłany ✓</string>
     <string name="online_report_failed">Nie udało się wysłać błędu. Spróbuj ponownie.</string>
+    <string name="online_guess_title">Jesteś impostorem!</string>
+    <string name="online_guess_subtitle">Zgadnij hasło</string>
+    <string name="online_guess_skip">Nie wiem</string>
+    <string name="online_guess_ok">OK</string>
 </resources>

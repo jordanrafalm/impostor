@@ -91,4 +91,8 @@
     <string name="online_report_error">إرسال الخطأ</string>
     <string name="online_report_sent">تم إرسال الخطأ ✓</string>
     <string name="online_report_failed">تعذر إرسال التقرير. حاول مرة أخرى.</string>
+    <string name="online_guess_title">أنت المحتال!</string>
+    <string name="online_guess_subtitle">خمّن الكلمة السرية</string>
+    <string name="online_guess_skip">لا أعرف</string>
+    <string name="online_guess_ok">حسناً</string>
 </resources>

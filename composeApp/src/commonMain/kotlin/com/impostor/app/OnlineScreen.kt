@@ -1,7 +1,11 @@
 package com.impostor.app
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
@@ -98,8 +102,10 @@ internal fun OnlineScreen(
     locale: String = "pl",
     selectedCategories: Set<String>,
     foreground: Boolean,
+    premiumUnlocked: Boolean = false,
     onGameStarted: () -> Unit = {},
     onReportError: (String) -> Unit = {},
+    onOpenPremium: () -> Unit = {},
     onBack: () -> Unit,
 ) {
     var game by remember { mutableStateOf<View?>(null) }
@@ -115,6 +121,9 @@ internal fun OnlineScreen(
     var reportFailed by remember { mutableStateOf(false) }
     var pendingStart by remember { mutableStateOf<Request?>(null) }
     var draft by remember(game?.phase, game?.turn) { mutableStateOf("") }
+    var sendingMessage by remember(game?.id) { mutableStateOf<String?>(null) }
+    var sendingSlot by remember(game?.id) { mutableStateOf(-1) }
+    var queuedVote by remember(game?.id, game?.phase) { mutableStateOf<Int?>(null) }
     val scope = rememberCoroutineScope()
     fun request(op: Op, text: String = "", target: Int = -1) = Request(op, id = game?.id.orEmpty(),
         cast = op == Op.START,
@@ -144,6 +153,11 @@ internal fun OnlineScreen(
                         received = TimeSource.Monotonic.markNow()
                     }
                     if (result.error == null && r.op == Op.SEND && draft.trim() == r.text) draft = ""
+                    if (r.op == Op.SEND && result.error != null && draft.isBlank()) draft = r.text
+                    if (r.op == Op.SEND || result.view != null || result.error != null) {
+                        sendingMessage = null
+                        sendingSlot = -1
+                    }
                     if (r.op == Op.QUIT || result.view?.phase?.closed == true) { leaving = false; peek = false }
                     if (r.op == Op.RESUME && (result.view?.phase?.closed != false) && result.error == null) {
                         game = null
@@ -180,8 +194,14 @@ internal fun OnlineScreen(
             introStart = null
         }
     }
-    LaunchedEffect(v, received, busy, foreground, retry, introSchedule) {
+    LaunchedEffect(v, received, busy, foreground, retry, introSchedule, queuedVote) {
         if (v != null && !v.phase.closed && !busy && foreground && retry == null) {
+            val pendingTarget = queuedVote
+            if (pendingTarget != null && v.phase.ballot && !v.voted) {
+                queuedVote = null
+                submit(request(Op.VOTE, target = pendingTarget))
+                return@LaunchedEffect
+            }
             val serverWait = (v.wakeMs - received.elapsedNow().inWholeMilliseconds).coerceAtLeast(50)
             val introWait = if (v.phase == Phase.INTRO) {
                 val started = introStart ?: received
@@ -197,6 +217,11 @@ internal fun OnlineScreen(
             if (!busy) submit(request(Op.RESUME))
         }
     }
+    LaunchedEffect(error, premiumUnlocked) {
+        if (!premiumUnlocked && error in listOf("limit", "category")) {
+            onOpenPremium()
+        }
+    }
     fun back() {
         when {
             peek -> peek = false
@@ -210,6 +235,15 @@ internal fun OnlineScreen(
     if (!foreground) return
     CompositionLocalProvider(LocalContentColor provides Frost) {
         BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.TopCenter) {
+            var remaining by remember(v?.id, received) { mutableStateOf(v?.remainingMs ?: 0L) }
+            LaunchedEffect(v?.id, received) {
+                val initial = v?.remainingMs ?: 0L
+                remaining = initial
+                while (remaining > 0) {
+                    delay(200)
+                    remaining = (initial - received.elapsedNow().inWholeMilliseconds).coerceAtLeast(0)
+                }
+            }
             val reserveFooter = v?.phase == Phase.REVEAL && !hasTwoPanes(maxWidth.value - 48f,
                 minPaneWidth = 280f, horizontalGaps = 24f) && maxHeight >= 420.dp
             val bottomInset = if (!reserveFooter) 16.dp else if (maxHeight < 740.dp) 8.dp else 20.dp
@@ -252,13 +286,6 @@ internal fun OnlineScreen(
                             })
                     }
                     val phase = v.phase
-                    var remaining by remember(received) { mutableStateOf(v.remainingMs) }
-                    LaunchedEffect(received) {
-                        while (remaining > 0) {
-                            delay(200)
-                            remaining = (v.remainingMs - received.elapsedNow().inWholeMilliseconds).coerceAtLeast(0)
-                        }
-                    }
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         AnimatedContent(phase, Modifier.weight(1f)) { Text(stringResource(it.title()), color = Cyan, fontWeight = FontWeight.Bold,
                             fontSize = if (it.chat) 24.sp else 18.sp, lineHeight = 26.sp) }
@@ -309,14 +336,13 @@ internal fun OnlineScreen(
                                 display.result?.let { OutcomePanel(it,v.me,labels) }
                                 v.left?.let { Text(stringResource(Res.string.online_left) + " • $it") }
                             }
-                            if (v.cast && v.result != null)
-                                FrostButton(stringResource(Res.string.online_rematch), {
-                                    submit(request(Op.START).copy(rematch = true))
-                                }, Modifier.fillMaxWidth(), style = FrostButtonStyle.Primary, enabled = !busy && v.left != 0)
-                            FrostButton(stringResource(if (v.cast) Res.string.online_new_pair else Res.string.online_again), {
-                                submit(request(Op.START))
-                            },
-                                Modifier.fillMaxWidth(), style = FrostButtonStyle.Primary, enabled = !busy && v.left != 0)
+                            FrostButton(
+                                stringResource(Res.string.online_again),
+                                { submit(request(Op.START)) },
+                                Modifier.fillMaxWidth(),
+                                style = FrostButtonStyle.Primary,
+                                enabled = !busy && v.left != 0,
+                            )
                             FrostButton(stringResource(Res.string.online_back), ::back, Modifier.fillMaxWidth(), enabled = !busy)
                         }
                         phase == Phase.REVEAL || peek -> key(v.id,phase) {
@@ -336,12 +362,39 @@ internal fun OnlineScreen(
                             if (reserveFooter) RevealFooterSpace(8.dp)
                         }
                         else -> {
-                            OnlineChat(display, labels, draft, { draft = it }, busy,
-                                { submit(request(Op.SEND,draft.trim())) }, { submit(request(Op.VOTE,target=it)) },
+                            OnlineChat(display, labels, draft, { draft = it }, sendingMessage, sendingSlot, queuedVote != null, busy,
+                                {
+                                    val trimmed = draft.trim()
+                                    if (trimmed.isNotEmpty()) {
+                                        sendingSlot = display.lines.size
+                                        sendingMessage = trimmed
+                                        draft = ""
+                                    }
+                                    submit(request(Op.SEND, trimmed))
+                                }, { target ->
+                                    if (busy) queuedVote = target else submit(request(Op.VOTE, target = target))
+                                },
                                 { submit(request(Op.GUESS,it)) })
                         }
                     }
                 }
+            }
+            val showGuessPopup = v != null && !inJoining && !peek && v.phase == Phase.GUESS && v.turn == v.me
+            AnimatedVisibility(
+                visible = showGuessPopup,
+                enter = fadeIn(tween(220)) + scaleIn(tween(260), initialScale = 0.92f),
+                exit = fadeOut(tween(180)),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                val activeView = v ?: return@AnimatedVisibility
+                ImpostorGuessOverlay(
+                    matchId = activeView.id,
+                    category = activeView.category,
+                    remainingMs = remaining,
+                    busy = busy,
+                    onSkip = { submit(request(Op.SEND, "")) },
+                    onConfirm = { answer -> submit(request(Op.SEND, answer)) },
+                )
             }
         }
         if (leaving && v != null && !v.phase.closed) AlertDialog(
@@ -353,14 +406,43 @@ internal fun OnlineScreen(
     }
 }
 
+private fun activeTypingSeat(v: View, busy: Boolean, draftBlank: Boolean): Int? {
+    val phase = v.phase
+    if (phase.clue) return v.turn?.takeIf { it != v.me }
+    if (!phase.chat || !busy || !draftBlank) return null
+    val bots = v.seats.indices.filter { it != v.me }
+    if (bots.isEmpty()) return null
+    val phaseLines = v.lines.filter { it.phase == phase }
+    val lastLine = phaseLines.lastOrNull()
+    if (lastLine != null) {
+        val mentioned = bots.firstOrNull { seat ->
+            seat != lastLine.seat && lastLine.text.contains(v.seats[seat].alias, ignoreCase = true)
+        }
+        if (mentioned != null) return mentioned
+    }
+    val lastBot = phaseLines.lastOrNull { it.seat != v.me }?.seat
+    return bots.firstOrNull { seat -> phaseLines.none { it.seat == seat } }
+        ?: bots.firstOrNull { it != lastBot }
+        ?: bots.first()
+}
+
 @Composable
 private fun ColumnScope.OnlineChat(v: View, labels: List<String>, draft: String, edit: (String) -> Unit,
-                                   busy: Boolean, send: () -> Unit, vote: (Int) -> Unit, guess: (String) -> Unit) {
+                                   sendingMessage: String?, sendingSlot: Int, voteQueued: Boolean, busy: Boolean, send: () -> Unit, vote: (Int) -> Unit, guess: (String) -> Unit) {
     val phase = v.phase
     val list = rememberLazyListState()
-    val typing = v.turn?.takeIf { phase.clue && it != v.me }
+    val typingSeat = activeTypingSeat(v, busy, draft.isBlank() && sendingMessage == null)
     var writing by remember(v.id, phase, v.turn) { mutableStateOf(false) }
-    val ownTyping = writing && draft.isNotBlank() && (phase.chat || phase.clue)
+    val ownTyping = writing && draft.isNotBlank() && sendingMessage == null && (phase.chat || phase.clue)
+    val animatedKeys = remember(v.id) { mutableSetOf<String>() }
+    var sendPulse by remember { mutableStateOf(0) }
+    val sendScale = remember { Animatable(1f) }
+    LaunchedEffect(sendPulse) {
+        if (sendPulse > 0) {
+            sendScale.snapTo(0.88f)
+            sendScale.animateTo(1f, tween(160, easing = FastOutSlowInEasing))
+        }
+    }
     LaunchedEffect(draft, writing) {
         if (writing) {
             delay(1000)
@@ -369,43 +451,72 @@ private fun ColumnScope.OnlineChat(v: View, labels: List<String>, draft: String,
     }
     fun sendDraft() {
         writing = false
+        sendPulse++
         send()
     }
-    val otherTyping = typing != null || (phase.chat && busy && draft.isBlank())
-    val lastIndex = v.lines.lastIndex + (if (otherTyping) 1 else 0) + (if (ownTyping) 1 else 0)
-    LaunchedEffect(v.lines.size, ownTyping, otherTyping) {
+    val hasPending = !sendingMessage.isNullOrBlank() && sendingSlot == v.lines.size
+    val lastIndex = v.lines.lastIndex + (if (hasPending) 1 else 0) + (if (typingSeat != null) 1 else 0) + (if (ownTyping) 1 else 0)
+    LaunchedEffect(v.lines.size, hasPending, ownTyping, typingSeat) {
         val nearBottom = (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: Int.MAX_VALUE) >= v.lines.size - 2
-        if (lastIndex >= 0 && (ownTyping || nearBottom)) list.animateScrollToItem(lastIndex)
+        if (lastIndex >= 0 && (ownTyping || hasPending || nearBottom)) list.animateScrollToItem(lastIndex)
     }
     val colors = listOf(Cyan, Color(0xFFD1B8FF), Color(0xFF9EF2D1))
-    LazyColumn(Modifier.weight(1f).fillMaxWidth(),state = list,verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        itemsIndexed(v.lines) { index,line ->
-            if (v.lines.getOrNull(index-1)?.phase != line.phase)
-                Text(stringResource(line.phase.title()),Modifier.fillMaxWidth().padding(6.dp),textAlign = TextAlign.Center,fontSize = 12.sp)
-            val color = colors[line.seat]
-            Box(Modifier.fillMaxWidth(),contentAlignment = if (line.seat == v.me) Alignment.CenterEnd else Alignment.CenterStart) {
-                Column(Modifier.fillMaxWidth(.83f).background(color.copy(alpha=.12f),RoundedCornerShape(18.dp)).padding(12.dp)) {
-                    Text(labels[line.seat],color = color,fontWeight = FontWeight.SemiBold,fontSize = 13.sp)
-                    Text(line.text.ifEmpty { stringResource(Res.string.online_pass) },color = Color.White)
+    LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        itemsIndexed(v.lines, key = { index, line -> "${v.id}-$index-${line.seat}" }) { index, line ->
+            val itemKey = "${v.id}-$index-${line.seat}"
+            Column(Modifier.fillMaxWidth()) {
+                if (v.lines.getOrNull(index - 1)?.phase != line.phase)
+                    Text(stringResource(line.phase.title()), Modifier.fillMaxWidth().padding(6.dp), textAlign = TextAlign.Center, fontSize = 12.sp)
+                ChatMessageBubble(
+                    itemKey = itemKey,
+                    animatedKeys = animatedKeys,
+                    sender = labels[line.seat],
+                    text = line.text.ifEmpty { stringResource(Res.string.online_pass) },
+                    color = colors[line.seat],
+                    isMine = line.seat == v.me,
+                )
+            }
+        }
+        if (hasPending) {
+            val pendingKey = "${v.id}-$sendingSlot-${v.me}"
+            item(key = pendingKey) {
+                Column(Modifier.fillMaxWidth()) {
+                    if (v.lines.lastOrNull()?.phase != phase)
+                        Text(stringResource(phase.title()), Modifier.fillMaxWidth().padding(6.dp), textAlign = TextAlign.Center, fontSize = 12.sp)
+                    ChatMessageBubble(
+                        itemKey = pendingKey,
+                        animatedKeys = animatedKeys,
+                        sender = labels[v.me],
+                        text = sendingMessage.orEmpty(),
+                        color = colors[v.me],
+                        isMine = true,
+                    )
                 }
             }
         }
-        if (typing != null) item { TypingBubble(labels[typing], colors[typing]) }
-        else if (otherTyping) item { TypingBubble(null, Cyan) }
-        if (ownTyping) item {
+        if (typingSeat != null) item(key = "typing-$typingSeat") {
+            TypingBubble(labels[typingSeat], colors[typingSeat])
+        }
+        if (ownTyping) item(key = "own-typing") {
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
                 TypingBubble(null, colors[v.me], dotsOnly = true)
             }
         }
     }
     if (phase.ballot) {
-        if (v.voted) Text(stringResource(Res.string.online_voted)) else {
+        if (v.voted || voteQueued) Text(stringResource(Res.string.online_voted)) else {
             var choice by remember(phase) { mutableStateOf(-1) }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                labels.forEachIndexed { i,name -> if (i != v.me)
-                    FrostButton(name,{ choice = i },Modifier.weight(1f),selected = choice == i) }
+                labels.forEachIndexed { i, name -> if (i != v.me)
+                    FrostButton(name, { choice = i }, Modifier.weight(1f), selected = choice == i) }
             }
-            FrostButton(stringResource(Res.string.online_confirm), { vote(choice) }, Modifier.fillMaxWidth(), enabled = choice >= 0 && !busy)
+            FrostButton(
+                stringResource(Res.string.online_confirm),
+                { if (choice >= 0) vote(choice) },
+                Modifier.fillMaxWidth(),
+                style = FrostButtonStyle.Primary,
+                enabled = choice >= 0,
+            )
         }
     } else {
         val turn = v.turn
@@ -426,7 +537,7 @@ private fun ColumnScope.OnlineChat(v: View, labels: List<String>, draft: String,
                 }
                 TextButton({ writing = false; guessing = true }) { Text(stringResource(Res.string.guess_now), color = PremiumGold) }
             }
-            if (phase == Phase.GUESS) Text(stringResource(Res.string.guess_risk), color = PremiumGold)
+            if (phase == Phase.GUESS) return
             val words = draft.trim().split(Regex("\\s+")).count { it.isNotBlank() }
             val valid = !busy && words > 0 && (!phase.clue || words <= 3)
             if (phase.clue) Text(stringResource(Res.string.online_turn)+" • $words/3",color = Cyan)
@@ -440,7 +551,114 @@ private fun ColumnScope.OnlineChat(v: View, labels: List<String>, draft: String,
                     writing = next.isNotBlank() && next != draft
                     edit(next)
                 },{ if (valid) sendDraft() })
-                TextButton(::sendDraft,enabled = valid) { Text(stringResource(Res.string.online_send),color = if (valid) Cyan else Frost.copy(.5f)) }
+                TextButton(
+                    onClick = ::sendDraft,
+                    enabled = valid,
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = sendScale.value
+                        scaleY = sendScale.value
+                    },
+                ) { Text(stringResource(Res.string.online_send), color = if (valid) Cyan else Frost.copy(.5f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ImpostorGuessOverlay(
+    matchId: String,
+    category: String,
+    remainingMs: Long,
+    busy: Boolean,
+    onSkip: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    var answer by remember(matchId) { mutableStateOf("") }
+    val trimmed = answer.trim()
+    val canConfirm = !busy && trimmed.isNotEmpty()
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Ink.copy(alpha = 0.78f))
+            .clickable(enabled = false, onClick = {})
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 460.dp)
+                .fillMaxWidth()
+                .background(Navy.copy(alpha = 0.96f), RoundedCornerShape(26.dp))
+                .border(1.5.dp, PremiumGold.copy(alpha = 0.55f), RoundedCornerShape(26.dp))
+                .padding(horizontal = 22.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = category,
+                    color = Cyan,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .background(Cyan.copy(alpha = 0.14f), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 12.dp, vertical = 5.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                Countdown(remainingMs)
+            }
+            Text(
+                text = stringResource(Res.string.online_guess_title),
+                color = PremiumGold,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(Res.string.online_guess_subtitle),
+                color = Color.White,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+            )
+            Text(
+                text = stringResource(Res.string.guess_risk),
+                color = Frost.copy(alpha = 0.8f),
+                fontSize = 13.sp,
+                textAlign = TextAlign.Center,
+            )
+            Field(
+                value = answer,
+                hint = stringResource(Res.string.online_secret),
+                modifier = Modifier.fillMaxWidth(),
+                change = { answer = it.take(160) },
+                send = { if (canConfirm) onConfirm(trimmed) },
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                FrostButton(
+                    text = stringResource(Res.string.online_guess_skip),
+                    onClick = onSkip,
+                    modifier = Modifier.weight(1f),
+                    style = FrostButtonStyle.Subtle,
+                    enabled = !busy,
+                )
+                FrostButton(
+                    text = stringResource(Res.string.online_guess_ok),
+                    onClick = { onConfirm(trimmed) },
+                    modifier = Modifier.weight(1f),
+                    style = FrostButtonStyle.Primary,
+                    enabled = canConfirm,
+                )
             }
         }
     }
@@ -742,11 +960,68 @@ private fun JoiningPlayers(opponents: List<String>, startedAt: TimeMark, schedul
 }
 
 @Composable
+private fun ChatMessageBubble(
+    itemKey: String,
+    animatedKeys: MutableSet<String>,
+    sender: String,
+    text: String,
+    color: Color,
+    isMine: Boolean,
+) {
+    val alreadyShown = remember(itemKey) { !animatedKeys.add(itemKey) }
+    val appear = remember(itemKey) { Animatable(if (alreadyShown) 1f else 0f) }
+    LaunchedEffect(itemKey) {
+        if (!alreadyShown) {
+            appear.animateTo(1f, tween(220, easing = FastOutSlowInEasing))
+        }
+    }
+    val progress = appear.value
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer {
+                alpha = progress
+                translationY = (1f - progress) * 10.dp.toPx()
+                val s = 0.96f + 0.04f * progress
+                scaleX = s
+                scaleY = s
+            },
+        contentAlignment = if (isMine) Alignment.CenterEnd else Alignment.CenterStart,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(.85f)
+                .background(color.copy(alpha = .12f), RoundedCornerShape(18.dp))
+                .padding(horizontal = 13.dp, vertical = 11.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text(sender, color = color, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp)
+            Text(text, color = Color.White, fontSize = 16.5.sp, lineHeight = 22.sp)
+        }
+    }
+}
+
+@Composable
 private fun TypingBubble(name: String?, color: Color, dotsOnly: Boolean = false) {
     val progress by cycle(1100)
-    Row(Modifier.background(color.copy(.14f), RoundedCornerShape(18.dp)).padding(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (!dotsOnly) Text(name ?: stringResource(Res.string.online_typing), color = color, fontSize = 13.sp)
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        appear.animateTo(1f, tween(220, easing = FastOutSlowInEasing))
+    }
+    val typingLabel = stringResource(Res.string.online_typing)
+    val labelText = if (name.isNullOrBlank()) typingLabel else "$name $typingLabel"
+    Row(
+        Modifier
+            .graphicsLayer {
+                alpha = appear.value
+                translationY = (1f - appear.value) * 8.dp.toPx()
+            }
+            .background(color.copy(.14f), RoundedCornerShape(18.dp))
+            .padding(horizontal = 13.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!dotsOnly) Text(labelText, color = color, fontSize = 13.5.sp, fontWeight = FontWeight.Medium)
         repeat(3) { index ->
             Spacer(Modifier.size(6.dp).graphicsLayer {
                 val t = (progress - .14f * index).coerceIn(0f, .4f)

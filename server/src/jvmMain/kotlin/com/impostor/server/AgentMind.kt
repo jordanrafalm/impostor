@@ -14,8 +14,8 @@ internal data class Mind(
 )
 
 private val signals = mapOf("fit" to -1.1, "broad" to .45, "mismatch" to .75,
-    "coherent" to -.55, "shift" to .60, "defense" to -.55, "inconsistent" to .65,
-    "pressure" to .35, "echo" to .25, "support" to 0.0, "joke" to 0.0, "neutral" to 0.0)
+    "coherent" to -.85, "shift" to .60, "defense" to -1.35, "inconsistent" to .65,
+    "pressure" to 0.0, "echo" to .35, "support" to 0.0, "joke" to 0.0, "neutral" to 0.0)
 
 // Only facts preceding this clue can discount its independence.
 internal fun independence(lines: List<Line>, index: Int): Double {
@@ -84,10 +84,10 @@ internal fun Party.input(m: Match, actor: Int, nick: String): Perspective {
         if (mind.relations(m,actor).any { it.endsWith("/2") || it.endsWith("/3") }) append(" Bez docinek. Uspokój rozmowę.")
     }
     return m.perspective(actor).copy(style = style, history = history, events = indexes, notes = notes,
-        strategy = profile.traits.filterKeys { it != "flirt" && it != "sexualInnuendo" }.entries.joinToString(" "),
+        strategy = profile.traits.filterKeys { (it != "flirt" || flirt) && (it != "sexualInnuendo" || innuendo) }.entries.joinToString(" "),
         language = locale, tone = buildString {
-            if (flirt) append("Dozwolony lekki flirt tylko po wyraźnym odwzajemnieniu przez adresata, inaczej neutralny komplement o ruchu. ")
-            if (innuendo) append("Dopuszczalna lekka gra słów o przedmiocie z drugim znaczeniem.")
+            if (flirt) append("Dozwolony lekki, figlarny flirt i zalotne zaczepki od pierwszej wiadomości, dopóki nikt nie poprosi o przerwanie. ")
+            if (innuendo) append("Dozwolone pikantne, dwuznaczne gry słów z przymrużeniem oka, bez wulgarności.")
         })
 }
 

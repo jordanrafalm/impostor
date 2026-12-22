@@ -91,4 +91,8 @@
     <string name="online_report_error">HATA GÖNDER</string>
     <string name="online_report_sent">Hata gönderildi ✓</string>
     <string name="online_report_failed">Rapor gönderilemedi. Tekrar dene.</string>
+    <string name="online_guess_title">İmpostor sensin!</string>
+    <string name="online_guess_subtitle">Gizli kelimeyi tahmin et</string>
+    <string name="online_guess_skip">Bilmiyorum</string>
+    <string name="online_guess_ok">Tamam</string>
 </resources>

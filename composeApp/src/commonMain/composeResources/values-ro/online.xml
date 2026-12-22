@@ -91,4 +91,8 @@
     <string name="online_report_error">TRIMITE EROAREA</string>
     <string name="online_report_sent">Eroare trimisă ✓</string>
     <string name="online_report_failed">Nu s-a putut trimite raportul. Încearcă din nou.</string>
+    <string name="online_guess_title">Ești impostorul!</string>
+    <string name="online_guess_subtitle">Ghicește cuvântul secret</string>
+    <string name="online_guess_skip">Nu știu</string>
+    <string name="online_guess_ok">OK</string>
 </resources>

@@ -31,7 +31,7 @@ fun Match.perspective(actor: Int): Perspective {
 fun interface AiBotService { fun decide(input: Perspective): Decision }
 
 /** Categories excluded from ONLINE due to third-party AI content filters. */
-val onlineExcludedCategoryIds = setOf("sex", "adult", "flirt")
+val onlineExcludedCategoryIds = setOf("sex")
 
 /** Local scripted practice pool. */
 val pilotWords = mapOf(

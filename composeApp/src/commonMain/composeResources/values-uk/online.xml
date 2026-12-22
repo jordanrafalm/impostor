@@ -91,4 +91,8 @@
     <string name="online_report_error">НАДІСЛАТИ ПОМИЛКУ</string>
     <string name="online_report_sent">Помилку надіслано ✓</string>
     <string name="online_report_failed">Не вдалося надіслати звіт. Спробуй ще раз.</string>
+    <string name="online_guess_title">Ти — імпостор!</string>
+    <string name="online_guess_subtitle">Вгадай секретне слово</string>
+    <string name="online_guess_skip">Не знаю</string>
+    <string name="online_guess_ok">ОК</string>
 </resources>
