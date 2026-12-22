@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Приватність і гостьовий акаунт</string>
+    <string name="online_privacy_body">ONLINE створює гостьовий акаунт Firebase. Псевдонім і бали видно в рейтингу. Сервер зберігає гру й надсилає підказки, повідомлення та контекст гри до OpenAI для відповідей персонажів ШІ. Не вводьте особисті дані. Можна відмовитися й грати локально або відкликати згоду пізніше.</string>
+    <string name="online_privacy_accept">Погоджуюся</string>
+    <string name="online_privacy_decline">Відмовитися</string>
+    <string name="online_privacy_withdraw">Відкликати згоду</string>
+    <string name="online_delete_account">Видалити гостьовий акаунт</string>
+    <string name="online_delete_warning">Назавжди видалити акаунт ONLINE, ігрові дані й бали в рейтингу? Передплата залишиться активною.</string>
+    <string name="online_deleted">Акаунт видалено.</string>
+    <string name="online_delete_failed">Видалення не підтверджено. Спробуйте ще раз.</string>
+</resources>

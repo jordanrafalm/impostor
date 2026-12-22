@@ -1,0 +1,10 @@
+# ADR 0017 · ONLINE solo
+Accepted for implementation, production rollout pending. The local games require neither a backend nor billing connectivity. Online games need a trusted party to withhold the other cards, serialize votes and bound model spend. Do not copy GameSession into saved state or call models from Compose.
+
+One Kotlin JVM server reuses shared:domain. Only the server owns private matches. Project an explicit player DTO and independent allow-listed bot inputs. Shared:data handles HTTPS. Firestore conditional writes and a reservation per generation prevent duplicate workers. No live provisioning in this change. Require authenticated identity and attestation, a private database, store verification, reviewed locale and budget before enabling production. Until then keep an explicitly labelled local development demonstration separate from paid sessions. No fallback from live to demo on error.
+
+## Online standings
+
+The server records one result per completed match in the existing conditional Firestore commit. The anonymous Firebase account owns the counters. Neither a nickname change nor a retry creates another player. Rank by points. A correct personal vote in the last ballot earns one point regardless of the team outcome. A winning spy receives two points once for evasion or a correct guess. The human spy may risk a single private guess during discussion. A wrong guess ends the game. The existing final chance after exposure remains available if no early guess was made. Weeks begin on Monday in Europe/Warsaw. The first accepted start creates a zero-point entry. Each subsequent start refreshes the displayed nickname on the same anonymous account. Do not send the profile nickname to the model. There is no historical backfill.
+
+Keep onlineRanks/{period}/players private to the server. RANKS uses authenticated, attested requests and an exclusive cursor, returning 25 standings per page. Deploy the server before clients that send nickname on START. Review database access, retention and privacy disclosures before rollout.

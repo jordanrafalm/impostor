@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Datenschutz und Gastkonto</string>
+    <string name="online_privacy_body">ONLINE erstellt ein Firebase-Gastkonto. Spitzname und Punkte sind in der Rangliste sichtbar. Unser Server speichert die Partie und sendet Hinweise, Nachrichten und Spielkontext an OpenAI, damit KI-Figuren antworten können. Gib keine persönlichen Daten ein. Du kannst ablehnen und lokal spielen oder später widerrufen.</string>
+    <string name="online_privacy_accept">Ich stimme zu</string>
+    <string name="online_privacy_decline">Ablehnen</string>
+    <string name="online_privacy_withdraw">Einwilligung widerrufen</string>
+    <string name="online_delete_account">Gastkonto löschen</string>
+    <string name="online_delete_warning">ONLINE-Konto, Spieldaten und Ranglistenpunkte endgültig löschen? Dein Abo bleibt bestehen.</string>
+    <string name="online_deleted">Gastkonto gelöscht.</string>
+    <string name="online_delete_failed">Löschung nicht bestätigt. Bitte erneut versuchen.</string>
+</resources>

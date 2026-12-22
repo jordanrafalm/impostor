@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Απόρρητο και λογαριασμός επισκέπτη</string>
+    <string name="online_privacy_body">Το ONLINE δημιουργεί λογαριασμό επισκέπτη στο Firebase. Το ψευδώνυμο και οι βαθμοί φαίνονται στην κατάταξη. Ο διακομιστής αποθηκεύει την παρτίδα και στέλνει στοιχεία, μηνύματα και το πλαίσιο του παιχνιδιού στην OpenAI για τις απαντήσεις των χαρακτήρων AI. Μη γράφεις προσωπικά δεδομένα. Μπορείς να αρνηθείς και να παίξεις τοπικά ή να ανακαλέσεις τη συγκατάθεση αργότερα.</string>
+    <string name="online_privacy_accept">Συμφωνώ</string>
+    <string name="online_privacy_decline">Άρνηση</string>
+    <string name="online_privacy_withdraw">Ανάκληση συγκατάθεσης</string>
+    <string name="online_delete_account">Διαγραφή λογαριασμού επισκέπτη</string>
+    <string name="online_delete_warning">Οριστική διαγραφή λογαριασμού ONLINE, δεδομένων παιχνιδιού και βαθμών κατάταξης; Η συνδρομή παραμένει ενεργή.</string>
+    <string name="online_deleted">Ο λογαριασμός διαγράφηκε.</string>
+    <string name="online_delete_failed">Η διαγραφή δεν επιβεβαιώθηκε. Δοκίμασε ξανά.</string>
+</resources>

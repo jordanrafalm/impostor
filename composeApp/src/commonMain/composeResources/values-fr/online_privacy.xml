@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Confidentialité et compte invité</string>
+    <string name="online_privacy_body">ONLINE crée un compte invité Firebase. Votre pseudo et vos points figurent au classement. Notre serveur enregistre la partie et transmet indices, messages et contexte du jeu à OpenAI pour que les personnages IA répondent. Évitez les données personnelles. Vous pouvez refuser et jouer en local ou retirer votre accord plus tard.</string>
+    <string name="online_privacy_accept">J’accepte</string>
+    <string name="online_privacy_decline">Refuser</string>
+    <string name="online_privacy_withdraw">Retirer mon accord</string>
+    <string name="online_delete_account">Supprimer le compte invité</string>
+    <string name="online_delete_warning">Supprimer définitivement le compte ONLINE, les données de jeu et les scores du classement ? Votre abonnement restera actif.</string>
+    <string name="online_deleted">Compte invité supprimé.</string>
+    <string name="online_delete_failed">Suppression non confirmée. Réessayez.</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">الخصوصية وحساب الضيف</string>
+    <string name="online_privacy_body">ينشئ وضع ONLINE حساب ضيف في Firebase. يظهر لقبك ونقاطك في الترتيب. يحفظ الخادم اللعبة ويرسل التلميحات والرسائل وسياق اللعب إلى OpenAI لترد شخصيات الذكاء الاصطناعي. لا تكتب بيانات شخصية. يمكنك الرفض واللعب محليًا أو سحب موافقتك لاحقًا.</string>
+    <string name="online_privacy_accept">أوافق</string>
+    <string name="online_privacy_decline">أرفض</string>
+    <string name="online_privacy_withdraw">سحب الموافقة</string>
+    <string name="online_delete_account">حذف حساب الضيف</string>
+    <string name="online_delete_warning">هل تريد حذف حساب ONLINE وبيانات اللعب ونقاط الترتيب نهائيًا؟ لن يُلغى اشتراكك.</string>
+    <string name="online_deleted">تم حذف الحساب.</string>
+    <string name="online_delete_failed">تعذر تأكيد الحذف. حاول مرة أخرى.</string>
+</resources>

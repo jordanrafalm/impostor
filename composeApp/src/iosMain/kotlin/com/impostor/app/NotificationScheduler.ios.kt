@@ -69,7 +69,34 @@ private class IosNotificationScheduler : NotificationScheduler {
     }
 }
 
+private fun scheduleSpecialReminders(center: UNUserNotificationCenter) {
+    val prefs = platformPreferenceStore()
+    val anchor = prefs.getString(ONLINE_PROMO_KEY)?.toIntOrNull() ?: 0
+    if (onlineEndpoint().isBlank()) return
+    if (NSBundle.mainBundle.preferredLocalizations.firstOrNull() != "pl") return
+    for ((key, date, scheduledHour) in specialReminders(anchor, currentLocalMoment())) {
+        val components = NSDateComponents().apply {
+            year = date.year.toLong()
+            month = date.month.toLong()
+            day = date.day.toLong()
+            hour = scheduledHour.toLong()
+            minute = 0
+        }
+        val content = UNMutableNotificationContent()
+        content.setTitle(if (key == NYE_KEY) NYE_TITLE else ONLINE_PROMO_TITLE)
+        content.setBody(if (key == NYE_KEY) NYE_BODY else ONLINE_PROMO_BODY)
+        content.setSound(UNNotificationSound.defaultSound)
+        val request = UNNotificationRequest.requestWithIdentifier(
+            identifier = if (key == NYE_KEY) key else "online-solo-${date.year}-${date.month}-${date.day}",
+            content = content,
+            trigger = UNCalendarNotificationTrigger.triggerWithDateMatchingComponents(components, repeats = false),
+        )
+        center.addNotificationRequest(request, withCompletionHandler = null)
+    }
+}
+
 private fun scheduleMonthlyPartyReminder(center: UNUserNotificationCenter) {
+    scheduleSpecialReminders(center)
     val current = NSCalendar.currentCalendar.components(
         NSCalendarUnitYear or NSCalendarUnitMonth or NSCalendarUnitDay or NSCalendarUnitHour,
         fromDate = NSDate(),

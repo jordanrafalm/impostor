@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Privacy e account ospite</string>
+    <string name="online_privacy_body">ONLINE crea un account ospite Firebase. Nome di gioco e punti appaiono in classifica. Il server salva la partita e invia indizi, messaggi e contesto di gioco a OpenAI per le risposte dei personaggi IA. Evita dati personali. Puoi rifiutare e giocare in locale o revocare il consenso in seguito.</string>
+    <string name="online_privacy_accept">Accetto</string>
+    <string name="online_privacy_decline">Rifiuta</string>
+    <string name="online_privacy_withdraw">Revoca consenso</string>
+    <string name="online_delete_account">Elimina account ospite</string>
+    <string name="online_delete_warning">Eliminare per sempre account ONLINE, dati di gioco e punti in classifica? L’abbonamento resterà attivo.</string>
+    <string name="online_deleted">Account eliminato.</string>
+    <string name="online_delete_failed">Eliminazione non confermata. Riprova.</string>
+</resources>

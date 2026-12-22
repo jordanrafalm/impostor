@@ -214,21 +214,67 @@ internal fun Shell(
 
 @Composable
 internal fun HomeModeContent(
-    duelSelected: Boolean,
+    mode: HomeMode,
     modifier: Modifier = Modifier,
-    content: @Composable (Boolean) -> Unit,
+    content: @Composable (HomeMode) -> Unit,
 ) {
     val layoutDirection = LocalLayoutDirection.current
     AnimatedContent(
-        targetState = duelSelected,
+        targetState = mode,
         modifier = modifier.clipToBounds(),
         transitionSpec = {
-            val direction = homeModeSlideDirection(targetState, layoutDirection)
+            val forward = targetState.ordinal > initialState.ordinal
+            val direction = homeModeSlideDirection(forward, layoutDirection)
             (slideInHorizontally(tween(300)) { direction * it } + fadeIn(tween(300)))
                 .togetherWith(slideOutHorizontally(tween(300)) { -direction * it } + fadeOut(tween(300)))
         },
         label = "home-mode",
-    ) { mode -> content(mode) }
+    ) { currentMode -> content(currentMode) }
+}
+
+@Composable
+private fun OnlineNicknameField(nickname: String, onNickname: (String) -> Unit) {
+    val label = stringResource(Res.string.online_nick)
+    BasicTextField(
+        value = nickname,
+        onValueChange = { raw -> onNickname(raw.filter { c -> c.isLetterOrDigit() || c == ' ' }.take(18)) },
+        textStyle = TextStyle(color = Color.White, fontSize = 18.sp, textAlign = TextAlign.Center),
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).frostSettingBackground()
+            .semantics { contentDescription = label }
+            .padding(horizontal = 16.dp),
+        decorationBox = { field ->
+            Box(Modifier.fillMaxWidth().heightIn(min = 72.dp), contentAlignment = Alignment.Center) {
+                if (nickname.isEmpty()) Text(label, color = Color(0xFFBDDAF1), fontSize = 18.sp)
+                field()
+            }
+        },
+    )
+}
+
+@Composable
+private fun OnlineModeSummary(
+    service: com.impostor.domain.online.OnlineSessionRepository?,
+    onPrivacy: (() -> Unit)?,
+) {
+    Column(
+        Modifier.fillMaxWidth().frostSettingBackground().padding(horizontal = 16.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (service == null) {
+            Text(stringResource(Res.string.online_pitch), color = Cyan, fontSize = 14.sp, textAlign = TextAlign.Center)
+            if (onPrivacy == null) Text(stringResource(Res.string.online_demo), color = Frost, fontSize = 13.sp, textAlign = TextAlign.Center)
+        } else {
+            OnlineRankings(service)
+        }
+        if (onPrivacy != null) {
+            androidx.compose.material3.TextButton(onClick = onPrivacy) {
+                Text(stringResource(Res.string.online_privacy_title), color = Cyan, textAlign = TextAlign.Center)
+            }
+        }
+    }
 }
 
 @Composable internal fun HomeScreen(
@@ -236,11 +282,16 @@ internal fun HomeModeContent(
     impostorCount: Int,
     hintsEnabled: Boolean,
     error: SetupValidation.Reason?,
-    duelSelected: Boolean,
+    mode: HomeMode,
     duelTargetScore: Int,
     onDuelTargetDecrease: () -> Unit,
     onDuelTargetIncrease: () -> Unit,
-    onDuelSelected: (Boolean) -> Unit,
+    onModeSelected: (HomeMode) -> Unit,
+    onlineAvailable: Boolean,
+    onlineNickname: String,
+    onOnlineNickname: (String) -> Unit,
+    rankingService: com.impostor.domain.online.OnlineSessionRepository?,
+    onOnlinePrivacy: (() -> Unit)?,
     duelFirstName: String,
     duelSecondName: String,
     onDuelFirstName: (String) -> Unit,
@@ -290,8 +341,8 @@ internal fun HomeModeContent(
 
     val swipeThreshold = with(LocalDensity.current) { 64.dp.toPx() }
     val swipeLayoutDirection = LocalLayoutDirection.current
-    val currentDuelSelected by rememberUpdatedState(duelSelected)
-    val currentOnDuelSelected by rememberUpdatedState(onDuelSelected)
+    val currentMode by rememberUpdatedState(mode)
+    val currentOnModeSelected by rememberUpdatedState(onModeSelected)
     BoxWithConstraints(
         Modifier.fillMaxSize().pointerInput(swipeThreshold, swipeLayoutDirection) {
             var drag = 0f
@@ -299,8 +350,8 @@ internal fun HomeModeContent(
                 onDragStart = { drag = 0f },
                 onHorizontalDrag = { _, amount -> drag += amount },
                 onDragEnd = {
-                    val next = homeModeAfterSwipe(currentDuelSelected, drag, swipeThreshold, swipeLayoutDirection)
-                    if (next != currentDuelSelected) currentOnDuelSelected(next)
+                    val next = homeModeAfterSwipe(currentMode, drag, swipeThreshold, swipeLayoutDirection, onlineAvailable)
+                    if (next != currentMode) currentOnModeSelected(next)
                 },
             )
         },
@@ -329,7 +380,7 @@ internal fun HomeModeContent(
                         LongPressLogo(onLongPress = onHolidayLongPress, onTripleTap = onShowSexCategoryIntro)
                     }
                     Spacer(Modifier.height(12.dp))
-                    HomeModeSelector(duelSelected, onDuelSelected)
+                    HomeModeSelector(mode, onModeSelected, onlineAvailable)
                     Spacer(Modifier.height(10.dp))
                     val playingNow = remember { playersOnline(currentLocalMoment()) }
                     HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
@@ -355,12 +406,12 @@ internal fun HomeModeContent(
                         .graphicsLayer { translationX = buttonOffset.value * screenWidthPx },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                    HomeModeContent(mode, Modifier.fillMaxWidth()) { activeMode ->
                         HomeReveal(index = 4, height = 72.dp, animateIntro = animateIntro) {
-                            if (currentDuel) {
-                                DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
-                            } else {
-                                FrostSettingButton(stringResource(Res.string.home_players), players.size.toString(),
+                            when (activeMode) {
+                                HomeMode.DUEL -> DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
+                                HomeMode.ONLINE -> OnlineNicknameField(onlineNickname, onOnlineNickname)
+                                HomeMode.CLASSIC -> FrostSettingButton(stringResource(Res.string.home_players), players.size.toString(),
                                     onPlayers, autoPulse = true, pulseDelayMillis = 0L)
                             }
                         }
@@ -372,19 +423,23 @@ internal fun HomeModeContent(
                                 stringResource(Res.string.home_selected_category, it)
                             })
                     }
-                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                    HomeModeContent(mode, Modifier.fillMaxWidth()) { activeMode ->
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (currentDuel) {
-                                FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
-                                if (duelError != null) {
-                                    Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                            when (activeMode) {
+                                HomeMode.DUEL -> {
+                                    FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
+                                    if (duelError != null) {
+                                        Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                                    }
                                 }
-                            } else {
-                                HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
-                                    FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
-                                }
-                                HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
-                                    FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                HomeMode.ONLINE -> OnlineModeSummary(rankingService, onOnlinePrivacy)
+                                HomeMode.CLASSIC -> {
+                                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
+                                        FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
+                                    }
+                                    HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
+                                        FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                    }
                                 }
                             }
                         }
@@ -485,7 +540,7 @@ internal fun HomeModeContent(
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                HomeModeSelector(duelSelected, onDuelSelected, Modifier.padding(horizontal = 24.dp))
+                HomeModeSelector(mode, onModeSelected, onlineAvailable, Modifier.padding(horizontal = 24.dp))
                 Spacer(Modifier.height(10.dp))
                 val playingNow = remember { playersOnline(currentLocalMoment()) }
                 HomeReveal(index = 2, height = 20.dp, animateIntro = animateIntro) {
@@ -522,13 +577,13 @@ internal fun HomeModeContent(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     // Only the mode-specific controls slide; shared buttons stay in place.
-                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                    HomeModeContent(mode, Modifier.fillMaxWidth()) { activeMode ->
                         Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
                             HomeReveal(index = 4, height = 72.dp, animateIntro = animateIntro) {
-                                if (currentDuel) {
-                                    DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
-                                } else {
-                                    FrostSettingButton(
+                                when (activeMode) {
+                                    HomeMode.DUEL -> DuelPlayerFields(duelFirstName, duelSecondName, onDuelFirstName, onDuelSecondName)
+                                    HomeMode.ONLINE -> OnlineNicknameField(onlineNickname, onOnlineNickname)
+                                    HomeMode.CLASSIC -> FrostSettingButton(
                                         stringResource(Res.string.home_players),
                                         players.size.toString(),
                                         onPlayers,
@@ -552,22 +607,26 @@ internal fun HomeModeContent(
                             },
                         )
                     }
-                    HomeModeContent(duelSelected, Modifier.fillMaxWidth()) { currentDuel ->
+                    HomeModeContent(mode, Modifier.fillMaxWidth()) { activeMode ->
                         Column(
                             Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (currentDuel) {
-                                FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
-                                if (duelError != null) {
-                                    Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                            when (activeMode) {
+                                HomeMode.DUEL -> {
+                                    FrostCountSetting(stringResource(Res.string.duel_target), duelTargetScore, onDuelTargetDecrease, onDuelTargetIncrease)
+                                    if (duelError != null) {
+                                        Text(duelError, color = Color(0xFFFFA5B3), fontSize = 13.sp)
+                                    }
                                 }
-                            } else {
-                                HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
-                                    FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
-                                }
-                                HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
-                                    FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                HomeMode.ONLINE -> OnlineModeSummary(rankingService, onOnlinePrivacy)
+                                HomeMode.CLASSIC -> {
+                                    HomeReveal(index = 6, height = 72.dp, animateIntro = animateIntro) {
+                                        FrostToggleSetting(stringResource(Res.string.home_hint), hintsEnabled, onHintsChanged)
+                                    }
+                                    HomeReveal(index = 7, height = 72.dp, animateIntro = animateIntro) {
+                                        FrostImpostorSetting(impostorCount, onImpostorDecrease, onImpostorIncrease)
+                                    }
                                 }
                             }
                         }
@@ -676,7 +735,7 @@ internal fun HomeModeContent(
             )
         }
         if (showRules) {
-            GameRulesOverlay(duel = duelSelected, onDismiss = { showRules = false })
+            GameRulesOverlay(mode = mode, onDismiss = { showRules = false })
         }
         if (holidaySequencePhase == HomeHolidaySequencePhase.REINDEER) {
             HolidayLottie(

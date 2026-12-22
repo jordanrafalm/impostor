@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Privacidad y cuenta de invitado</string>
+    <string name="online_privacy_body">ONLINE crea una cuenta de invitado en Firebase. Tu alias y puntos aparecen en la clasificación. El servidor guarda la partida y envía pistas, mensajes y contexto del juego a OpenAI para que respondan los personajes de IA. Evita los datos personales. Puedes rechazar y jugar en local o retirar tu consentimiento después.</string>
+    <string name="online_privacy_accept">Acepto</string>
+    <string name="online_privacy_decline">Rechazar</string>
+    <string name="online_privacy_withdraw">Retirar consentimiento</string>
+    <string name="online_delete_account">Eliminar cuenta de invitado</string>
+    <string name="online_delete_warning">¿Eliminar para siempre tu cuenta ONLINE, datos de juego y puntos de la clasificación? La suscripción seguirá activa.</string>
+    <string name="online_deleted">Cuenta eliminada.</string>
+    <string name="online_delete_failed">No se pudo confirmar la eliminación. Inténtalo de nuevo.</string>
+</resources>

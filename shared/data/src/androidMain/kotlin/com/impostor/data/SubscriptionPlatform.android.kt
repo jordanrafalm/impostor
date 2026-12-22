@@ -30,6 +30,9 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.CancellableContinuation
 import kotlin.coroutines.resume
 
+@Volatile internal var currentOnlinePurchase: String? = null
+    private set
+
 private var billingContext: Context? = null
 private var billingActivity: WeakReference<Activity>? = null
 
@@ -286,6 +289,7 @@ private class AndroidStoreBillingClient(
 		} else {
 			matchingPurchases.firstOrNull()
 		}
+        currentOnlinePurchase = purchase?.takeIf { it.purchaseState == Purchase.PurchaseState.PURCHASED }?.purchaseToken
 		when {
 			purchase == null -> finish(Result.success(lockedEntitlement()), continuation, client)
 			purchase.purchaseState == Purchase.PurchaseState.PENDING ->

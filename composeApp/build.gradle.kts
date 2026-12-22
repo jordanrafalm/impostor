@@ -37,6 +37,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
+            implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
         androidMain.dependencies {
             implementation("androidx.activity:activity-compose:1.10.1")
@@ -67,8 +68,8 @@ android {
         applicationId = "com.rafal.impostorparty"
         minSdk = 26
         targetSdk = 36
-        versionCode = 36
-        versionName = "1.1.24"
+        versionCode = 39
+        versionName = "1.1.26"
     }
     buildFeatures {
         compose = true

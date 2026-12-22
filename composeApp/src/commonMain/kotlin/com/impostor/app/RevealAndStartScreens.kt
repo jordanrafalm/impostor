@@ -384,18 +384,23 @@ import impostor.composeapp.generated.resources.*
                 card(Modifier.fillMaxWidth().height(cardHeight))
                 Spacer(Modifier.weight(1f))
                 instructionsAndAction(Modifier.fillMaxWidth())
-                // Reserve the home footer's measured height, including localized text.
-                Box(Modifier.padding(top = 2.dp).alpha(0f).clearAndSetSemantics {}) {
-                    FrostButton(
-                        text = stringResource(Res.string.unlock_full_version),
-                        onClick = {},
-                        modifier = Modifier.fillMaxWidth(),
-                        style = FrostButtonStyle.Subtle,
-                        enabled = false,
-                    )
-                }
+                RevealFooterSpace(2.dp)
             }
         }
+    }
+}
+
+@Composable
+internal fun RevealFooterSpace(topGap: androidx.compose.ui.unit.Dp) {
+    // Reserve the home footer's measured height, including localized text.
+    Box(Modifier.padding(top = topGap).alpha(0f).clearAndSetSemantics {}) {
+        FrostButton(
+            text = stringResource(Res.string.unlock_full_version),
+            onClick = {},
+            modifier = Modifier.fillMaxWidth(),
+            style = FrostButtonStyle.Subtle,
+            enabled = false,
+        )
     }
 }
 

@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Gizlilik ve misafir hesabı</string>
+    <string name="online_privacy_body">ONLINE bir Firebase misafir hesabı oluşturur. Takma adın ve puanın sıralamada görünür. Sunucu oyunu kaydeder ve yapay zekâ karakterlerinin yanıt vermesi için ipuçlarını, mesajları ve oyun bağlamını OpenAI’a gönderir. Kişisel bilgi girme. Reddedip yerel oynayabilir veya onayını sonra geri çekebilirsin.</string>
+    <string name="online_privacy_accept">Kabul ediyorum</string>
+    <string name="online_privacy_decline">Reddet</string>
+    <string name="online_privacy_withdraw">Onayı geri çek</string>
+    <string name="online_delete_account">Misafir hesabını sil</string>
+    <string name="online_delete_warning">ONLINE hesabın, oyun verilerin ve sıralama puanların kalıcı olarak silinsin mi? Aboneliğin iptal edilmez.</string>
+    <string name="online_deleted">Hesap silindi.</string>
+    <string name="online_delete_failed">Silme işlemi doğrulanamadı. Tekrar dene.</string>
+</resources>

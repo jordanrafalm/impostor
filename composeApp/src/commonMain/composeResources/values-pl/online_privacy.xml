@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Prywatność i konto gościa</string>
+    <string name="online_privacy_body">ONLINE tworzy konto gościa w Firebase. Nick i punkty widać w rankingu. Serwer zapisuje grę i wysyła Twoje podpowiedzi, wiadomości i kontekst gry do OpenAI, aby postacie AI mogły odpowiadać. Nie wpisuj danych osobowych. Możesz odmówić i grać lokalnie lub później wycofać zgodę.</string>
+    <string name="online_privacy_accept">Zgadzam się</string>
+    <string name="online_privacy_decline">Nie zgadzam się</string>
+    <string name="online_privacy_withdraw">Wycofaj zgodę</string>
+    <string name="online_delete_account">Usuń konto gościa</string>
+    <string name="online_delete_warning">Trwale usunąć konto ONLINE, dane gry i wyniki z rankingu? To nie anuluje subskrypcji.</string>
+    <string name="online_deleted">Usunięto konto gościa.</string>
+    <string name="online_delete_failed">Nie udało się potwierdzić usunięcia. Spróbuj ponownie.</string>
+</resources>

@@ -197,6 +197,7 @@ internal sealed interface Route {
     data object Players : Route
     data object Categories : Route
     data object Premium : Route
+    data object Online : Route
     data object Duel : Route
     data class Reveal(val session: GameSession) : Route
     data class GameStart(val session: GameSession) : Route
@@ -243,6 +244,7 @@ internal fun saveRoute(route: Route): List<String> =
             Route.Players -> listOf("players")
             Route.Categories -> listOf("categories")
             Route.Premium -> listOf("premium")
+            Route.Online -> listOf("online")
             Route.Duel -> listOf("home")
             is Route.Reveal -> listOf("reveal") + saveGameSession(route.session)
             is Route.GameStart -> listOf("gameStart") + saveGameSession(route.session)
@@ -251,6 +253,7 @@ internal fun saveRoute(route: Route): List<String> =
 internal fun restoreRoute(saved: List<String>): Route? =
         when (saved.firstOrNull()) {
             "home" -> Route.Home
+            "online" -> Route.Online
             "players" -> Route.Players
             "categories" -> Route.Categories
             "premium" -> Route.Premium
@@ -294,15 +297,30 @@ internal val routeStackSaver = listSaver<List<Route>, String>(
 
 @OptIn(ExperimentalResourceApi::class)
 @Composable
-fun ImpostorApp(debugUnlockCategories: Boolean = false) {
+fun ImpostorApp(
+    debugUnlockCategories: Boolean = false,
+    online: com.impostor.domain.online.OnlineSessionRepository? = null,
+) {
     var route by rememberSaveable(stateSaver = routeSaver) { mutableStateOf<Route>(Route.Home) }
     var routeBackStack by rememberSaveable(stateSaver = routeStackSaver) { mutableStateOf(emptyList()) }
-    var duelSelected by rememberSaveable { mutableStateOf(false) }
+    var homeModeOrdinal by rememberSaveable { mutableStateOf(0) }
+    val homeMode = HomeMode.entries.getOrElse(homeModeOrdinal) { HomeMode.CLASSIC }
+    val duelPreferences = remember { platformPreferenceStore() }
+    var onlineConsent by remember { mutableStateOf(duelPreferences.getBoolean(PreferenceKeys.ONLINE_CONSENT)) }
+    var showOnlinePrivacy by remember { mutableStateOf(false) }
+    var onlineNickname by remember {
+        mutableStateOf(duelPreferences.getString(PreferenceKeys.ONLINE_NICKNAME).orEmpty())
+    }
+    var onlineSelectedCategoriesRaw by rememberSaveable {
+        mutableStateOf(duelPreferences.getString(PreferenceKeys.ONLINE_SELECTED_CATEGORIES).orEmpty().ifBlank { "places" })
+    }
+    val onlineSelectedCategories = onlineSelectedCategoriesRaw.split(",").filter { it.isNotBlank() }.toSet()
     var duelTargetScore by rememberSaveable { mutableStateOf(CLASSIC_DUEL_WINNING_SCORE) }
     val duelPromoDue = rememberSaveable { registerDuelPromoLaunch() }
     var duelPromoHandled by rememberSaveable { mutableStateOf(false) }
     var showDuelPromo by rememberSaveable { mutableStateOf(false) }
-    val duelPreferences = remember { platformPreferenceStore() }
+    var onlinePromoHandled by rememberSaveable { mutableStateOf(duelPreferences.getBoolean(PreferenceKeys.ONLINE_PROMO_SEEN)) }
+    var showOnlinePromo by rememberSaveable { mutableStateOf(false) }
     var duelFirstName by rememberSaveable {
         mutableStateOf(duelPreferences.getString(PreferenceKeys.DUEL_FIRST_NAME).orEmpty())
     }
@@ -339,7 +357,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             route = Route.Home
         }
     }
-    PlatformBackHandler(enabled = route != Route.Home, onBack = {
+    PlatformBackHandler(enabled = route != Route.Home && route != Route.Online, onBack = {
         if (!duelBusy) {
             if (route == Route.Duel && duelCategoryPicker) duelCategoryPicker = false
             else if (route == Route.Duel) duelExitDialog = true else navigateBack()
@@ -718,11 +736,26 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
     }
     LaunchedEffect(
         route, appInForeground, reviewLaunchChecked, showSexCategoryIntro,
-        showReviewPrompt, showMonthlyPriceNotice, updatePhase, duelReady,
+        showReviewPrompt, showMonthlyPriceNotice, showDuelPromo, updatePhase, duelReady,
+    ) {
+        val onlineReady = online != null || debugUnlockCategories
+        if (onlineReady && !onlinePromoHandled && duelReady && route == Route.Home && appInForeground &&
+            reviewLaunchChecked && !showSexCategoryIntro && !showReviewPrompt &&
+            !showMonthlyPriceNotice && !showDuelPromo && updatePhase != "available" && updatePhase != "shown"
+        ) {
+            onlinePromoHandled = true
+            duelPreferences.putBoolean(PreferenceKeys.ONLINE_PROMO_SEEN, true)
+            showOnlinePromo = true
+            analytics.log(AnalyticsEvent.ONLINE_PROMO_SHOWN)
+        }
+    }
+    LaunchedEffect(
+        route, appInForeground, reviewLaunchChecked, showSexCategoryIntro,
+        showReviewPrompt, showMonthlyPriceNotice, showOnlinePromo, updatePhase, duelReady,
     ) {
         if (duelPromoDue && !duelPromoHandled && duelReady && route == Route.Home && appInForeground &&
             reviewLaunchChecked && !showSexCategoryIntro && !showReviewPrompt &&
-            !showMonthlyPriceNotice && updatePhase != "available" && updatePhase != "shown"
+            !showMonthlyPriceNotice && !showOnlinePromo && updatePhase != "available" && updatePhase != "shown"
         ) {
             duelPromoHandled = true
             markDuelPromoSeen()
@@ -780,11 +813,26 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
             AnimatedContent(route) { current ->
                 when (current) {
                     Route.Home -> HomeScreen(players, impostorCount, hintsEnabled, error,
-                        duelSelected = duelSelected,
+                        mode = homeMode,
                         duelTargetScore = duelTargetScore,
                         onDuelTargetDecrease = { duelTargetScore = (duelTargetScore - 1).coerceAtLeast(CLASSIC_DUEL_MIN_TARGET_SCORE) },
                         onDuelTargetIncrease = { duelTargetScore = (duelTargetScore + 1).coerceAtMost(CLASSIC_DUEL_MAX_TARGET_SCORE) },
-                        onDuelSelected = { duelSelected = it; error = null; duelError = 0 },
+                        onlineAvailable = online != null || debugUnlockCategories,
+                        onlineNickname = onlineNickname,
+                        onOnlineNickname = {
+                            onlineNickname = it
+                            duelPreferences.putString(PreferenceKeys.ONLINE_NICKNAME, it)
+                        },
+                        rankingService = online?.takeIf { onlineConsent },
+                        onOnlinePrivacy = if (online != null) ({ showOnlinePrivacy = true }) else null,
+                        onModeSelected = {
+                            if (it == HomeMode.ONLINE && homeMode != HomeMode.ONLINE) {
+                                analytics.log(AnalyticsEvent.ONLINE_MODE_ENTERED, mapOf("source" to "home_tab"))
+                            }
+                            homeModeOrdinal = it.ordinal
+                            error = null
+                            duelError = 0
+                        },
                         duelFirstName = duelFirstName,
                         duelSecondName = duelSecondName,
                         onDuelFirstName = {
@@ -802,8 +850,9 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                             else -> null
                         },
                         animateIntro = animateHomeIntro,
-                        selectedCategorySummary = categories.filter { it.id in selectedCategories }
-                            .map { it.displayName }.takeIf { it.isNotEmpty() }?.joinToString(", "),
+                        selectedCategorySummary = categories.filter {
+                            it.id in if (homeMode == HomeMode.ONLINE) onlineSelectedCategories else selectedCategories
+                        }.map { it.displayName }.takeIf { it.isNotEmpty() }?.joinToString(", "),
                         onPlayers = { navigateTo(Route.Players) }, onCategories = { navigateTo(Route.Categories) },
                         onCodes = { navigateTo(Route.Premium) }, onImpostorDecrease = {
                             error = null
@@ -844,6 +893,25 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                             val secondDefault = stringResource(Res.string.default_player, 2)
                             val action: () -> Unit = start@{
                             if (startingGame || duelBusy || route != Route.Home) return@start
+                            if (homeMode == HomeMode.ONLINE) {
+                                if (online != null && !onlineConsent) {
+                                    showOnlinePrivacy = true
+                                    return@start
+                                }
+                                val allowedOnlineIds = categories.map { it.id }.toSet() - com.impostor.domain.online.onlineExcludedCategoryIds
+                                val onlineCategories = onlineSelectedCategories.filter { it in allowedOnlineIds }.toSet()
+                                if (onlineCategories.isEmpty()) {
+                                    navigateTo(Route.Categories)
+                                    return@start
+                                }
+                                val onlinePaidAllowed = premiumUnlocked || debugUnlockCategories || online == null
+                                if (!onlinePaidAllowed && !onlineCategories.all { it in com.impostor.domain.AlwaysFreeCategoryIds }) {
+                                    navigateTo(Route.Premium)
+                                    return@start
+                                }
+                                navigateTo(Route.Online)
+                                return@start
+                            }
                             if (selectedCategories.isEmpty()) {
                                 error = null
                                 navigateTo(Route.Categories)
@@ -862,7 +930,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                                 navigateTo(Route.Categories)
                                 return@start
                             }
-                            if (duelSelected) {
+                            if (homeMode == HomeMode.DUEL) {
                                 if (!duelReady) {
                                     if (!duelBusy) duelStorageError = true
                                     return@start
@@ -910,7 +978,10 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                                                     matchId, ClassicDuelGame.exportSnapshot(match), requiresTrial,
                                                 )
                                                 applyDuelSessionResult(result, restored = false)
-                                                if (result is ClassicDuelSessionResult.Available) navigateTo(Route.Duel)
+                                                if (result is ClassicDuelSessionResult.Available) {
+                                                    analytics.log(AnalyticsEvent.GAME_STARTED, mapOf("mode" to "duel"))
+                                                    navigateTo(Route.Duel)
+                                                }
                                             } finally {
                                                 duelBusy = false
                                             }
@@ -940,6 +1011,7 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                                                 RecordStartedGameUseCase(trialRepository).invoke(session.sessionId)
                                             }
                                             navigateTo(Route.Reveal(session))
+                                            analytics.log(AnalyticsEvent.GAME_STARTED, mapOf("mode" to "classic"))
                                             reportGameStartedCategories(setup.selectedCategoryIds, analytics)
                                         } finally {
                                             startingGame = false
@@ -951,25 +1023,57 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                             }
                             action
                         })
+                    Route.Online -> {
+                        if ((online == null && !debugUnlockCategories) || (online != null && !onlineConsent)) {
+                            LaunchedEffect(Unit) { navigateBack() }
+                        } else {
+                            val repositoryOnline = remember(online) {
+                                online ?: com.impostor.data.online.Practice(prompts, categories.associate { it.id to it.displayName })
+                            }
+                            val allowedOnlineIds = categories.map { it.id }.toSet() - com.impostor.domain.online.onlineExcludedCategoryIds
+                            OnlineScreen(
+                                service = repositoryOnline,
+                                nickname = onlineNickname,
+                                locale = appLocale.languageTag,
+                                selectedCategories = onlineSelectedCategories.filter { it in allowedOnlineIds }.toSet().ifEmpty { setOf("places") },
+                                foreground = appInForeground && route == Route.Online,
+                                onGameStarted = { analytics.log(AnalyticsEvent.GAME_STARTED, mapOf("mode" to "online")) },
+                                onReportError = { reason -> analytics.log(AnalyticsEvent.ONLINE_ERROR_REPORTED, mapOf("reason" to reason)) },
+                                onBack = ::navigateBack,
+                            )
+                        }
+                    }
                     Route.Players -> PlayersScreen(players, onBack = ::navigateBack, onPlayers = {
                         error = null
                         players = it
                         savePlayers(it)
                         impostorCount = impostorCount.coerceAtMost((it.size - 1).coerceAtLeast(1))
                     })
-                    Route.Categories -> CategoriesScreen(
-                        options = sortByPopularity(categories.map { it.displayName to it.id }) { it.second },
-                        selected = selectedCategories,
-                        unlocked = unlockedCategories,
-                        trialState = trialState,
-                        premiumUnlocked = premiumUnlocked || debugUnlockCategories,
-                        onBack = ::navigateBack,
-                        onOpenPremium = { navigateTo(Route.Premium) },
-                        onSelected = {
-                            error = null
-                            selectedCategories = it
-                        },
-                    )
+                    Route.Categories -> {
+                        val isOnlineMode = homeMode == HomeMode.ONLINE
+                        val categorySource = if (isOnlineMode) categories.filter { it.id !in com.impostor.domain.online.onlineExcludedCategoryIds } else categories
+                        val onlinePaidAllowed = premiumUnlocked || debugUnlockCategories || online == null
+                        val onlineUnlocked = if (onlinePaidAllowed) categorySource.map { it.id }.toSet() else com.impostor.domain.AlwaysFreeCategoryIds
+                        CategoriesScreen(
+                            options = sortByPopularity(categorySource.map { it.displayName to it.id }) { it.second },
+                            selected = if (isOnlineMode) onlineSelectedCategories else selectedCategories,
+                            unlocked = if (isOnlineMode) onlineUnlocked else unlockedCategories,
+                            trialState = trialState,
+                            premiumUnlocked = if (isOnlineMode) onlinePaidAllowed else (premiumUnlocked || debugUnlockCategories),
+                            onBack = ::navigateBack,
+                            onOpenPremium = { navigateTo(Route.Premium) },
+                            onSelected = {
+                                error = null
+                                if (isOnlineMode) {
+                                    val encoded = it.sorted().joinToString(",")
+                                    onlineSelectedCategoriesRaw = encoded
+                                    duelPreferences.putString(PreferenceKeys.ONLINE_SELECTED_CATEGORIES, encoded)
+                                } else {
+                                    selectedCategories = it
+                                }
+                            },
+                        )
+                    }
                     Route.Premium -> PremiumSubscriptionScreen(
                         repository = subscriptionRepository,
                         analytics = analytics,
@@ -1228,11 +1332,42 @@ fun ImpostorApp(debugUnlockCategories: Boolean = false) {
                 onDismiss = { updatePhase = "done" },
             )
         }
+        if (showOnlinePrivacy && online != null) {
+            OnlinePrivacyDialog(
+                service = online,
+                consent = onlineConsent,
+                onConsent = {
+                    duelPreferences.putBoolean(PreferenceKeys.ONLINE_CONSENT, it)
+                    onlineConsent = it
+                },
+                onDeleted = {
+                    onlineNickname = ""
+                    duelPreferences.putString(PreferenceKeys.ONLINE_NICKNAME, "")
+                    onlineSelectedCategoriesRaw = "places"
+                    duelPreferences.putString(PreferenceKeys.ONLINE_SELECTED_CATEGORIES, "places")
+                },
+                onDismiss = { showOnlinePrivacy = false },
+            )
+        }
+        if (showOnlinePromo && route == Route.Home) {
+            OnlinePromoDialog(
+                onTry = {
+                    analytics.log(AnalyticsEvent.ONLINE_PROMO_TRY_CLICKED)
+                    analytics.log(AnalyticsEvent.ONLINE_MODE_ENTERED, mapOf("source" to "promo_dialog"))
+                    homeModeOrdinal = HomeMode.ONLINE.ordinal
+                    showOnlinePromo = false
+                },
+                onDismiss = {
+                    analytics.log(AnalyticsEvent.ONLINE_PROMO_DISMISSED)
+                    showOnlinePromo = false
+                },
+            )
+        }
         if (showDuelPromo && route == Route.Home) {
             DuelPromoDialog(
                 onTry = {
                     analytics.log(AnalyticsEvent.DUEL_PROMO_TRY_CLICKED)
-                    duelSelected = true
+                    homeModeOrdinal = HomeMode.DUEL.ordinal
                     showDuelPromo = false
                 },
                 onDismiss = {

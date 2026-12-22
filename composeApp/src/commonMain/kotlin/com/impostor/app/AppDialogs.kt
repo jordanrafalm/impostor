@@ -539,7 +539,7 @@ internal fun SexCategoryIntroDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-internal fun GameRulesOverlay(duel: Boolean, onDismiss: () -> Unit) {
+internal fun GameRulesOverlay(mode: HomeMode, onDismiss: () -> Unit) {
     Box(
         Modifier.fillMaxSize()
             .background(Ink.copy(alpha = .72f))
@@ -563,15 +563,20 @@ internal fun GameRulesOverlay(duel: Boolean, onDismiss: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
-                stringResource(if (duel) Res.string.duel_rules_title else Res.string.rules_title),
+                stringResource(
+                    when (mode) {
+                        HomeMode.DUEL -> Res.string.duel_rules_title
+                        HomeMode.ONLINE -> Res.string.online_rules_title
+                        HomeMode.CLASSIC -> Res.string.rules_title
+                    },
+                ),
                 color = Color.White, fontSize = 24.sp, letterSpacing = 2.sp,
             )
-            listOf(
-                if (duel) Res.string.duel_rules_step_1 else Res.string.rules_step_1,
-                if (duel) Res.string.duel_rules_step_2 else Res.string.rules_step_2,
-                if (duel) Res.string.duel_rules_step_3 else Res.string.rules_step_3,
-                if (duel) Res.string.duel_rules_step_4 else Res.string.rules_step_4,
-            ).forEach { Text(stringResource(it), color = Frost, fontSize = 16.sp) }
+            when (mode) {
+                HomeMode.DUEL -> listOf(Res.string.duel_rules_step_1, Res.string.duel_rules_step_2, Res.string.duel_rules_step_3, Res.string.duel_rules_step_4)
+                HomeMode.ONLINE -> listOf(Res.string.online_rules_step_1, Res.string.online_rules_step_2, Res.string.online_rules_step_3, Res.string.online_rules_step_4, Res.string.online_free, Res.string.online_notice)
+                HomeMode.CLASSIC -> listOf(Res.string.rules_step_1, Res.string.rules_step_2, Res.string.rules_step_3, Res.string.rules_step_4)
+            }.forEach { Text(stringResource(it), color = Frost, fontSize = 16.sp) }
             FrostButton(
                 text = stringResource(Res.string.close),
                 onClick = onDismiss,

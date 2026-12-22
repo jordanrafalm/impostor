@@ -45,32 +45,38 @@ import impostor.composeapp.generated.resources.duel_mode_classic
 import impostor.composeapp.generated.resources.duel_mode_classic_players
 import impostor.composeapp.generated.resources.duel_mode_duel
 import impostor.composeapp.generated.resources.duel_mode_duel_players
+import impostor.composeapp.generated.resources.online_mode_players
 import org.jetbrains.compose.resources.stringResource
 
+internal enum class HomeMode { CLASSIC, DUEL, ONLINE }
+
 internal fun homeModeAfterSwipe(
-    duelSelected: Boolean,
+    current: HomeMode,
     drag: Float,
     threshold: Float,
     layoutDirection: LayoutDirection,
-): Boolean {
-    if (kotlin.math.abs(drag) < threshold) return duelSelected
-    return if (layoutDirection == LayoutDirection.Ltr) drag < 0 else drag > 0
+    onlineAvailable: Boolean,
+): HomeMode {
+    if (kotlin.math.abs(drag) < threshold) return current
+    val forward = (drag < 0) == (layoutDirection == LayoutDirection.Ltr)
+    return HomeMode.entries[(current.ordinal + if (forward) 1 else -1).coerceIn(0, if (onlineAvailable) 2 else 1)]
 }
 
 internal fun homeModeSlideDirection(duelSelected: Boolean, layoutDirection: LayoutDirection): Int =
     if (duelSelected == (layoutDirection == LayoutDirection.Ltr)) 1 else -1
 
 @Composable
-internal fun HomeModeSelector(duelSelected: Boolean, onSelect: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+internal fun HomeModeSelector(mode: HomeMode, onSelect: (HomeMode) -> Unit, onlineAvailable: Boolean, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(18.dp)
     val threshold = with(LocalDensity.current) { 48.dp.toPx() }
     val layoutDirection = LocalLayoutDirection.current
     val currentOnSelect by rememberUpdatedState(onSelect)
-    val slide by animateFloatAsState(if (duelSelected) 1f else 0f, tween(300), label = "home-mode-pill")
+    val modes = HomeMode.entries.take(if (onlineAvailable) 3 else 2)
+    val slide by animateFloatAsState(mode.ordinal.toFloat(), tween(300), label = "home-mode-pill")
     Box(
         modifier.fillMaxWidth().clip(shape).background(Color(0xFF13243F))
             .border(1.dp, Color(0xFF547C9F), shape)
-            .pointerInput(duelSelected, threshold, layoutDirection) {
+            .pointerInput(mode, threshold, layoutDirection) {
                 var drag = 0f
                 detectHorizontalDragGestures(
                     onDragStart = { drag = 0f },
@@ -79,34 +85,35 @@ internal fun HomeModeSelector(duelSelected: Boolean, onSelect: (Boolean) -> Unit
                         change.consume()
                     },
                     onDragEnd = {
-                        val next = homeModeAfterSwipe(duelSelected, drag, threshold, layoutDirection)
-                        if (next != duelSelected) currentOnSelect(next)
+                        val next = homeModeAfterSwipe(mode, drag, threshold, layoutDirection, onlineAvailable)
+                        if (next != mode) currentOnSelect(next)
                     },
                 )
             }
             .selectableGroup().padding(3.dp),
     ) {
         BoxWithConstraints(Modifier.matchParentSize()) {
-            val half = constraints.maxWidth / 2
+            val segment = constraints.maxWidth.toFloat() / modes.size
             Box(
-                Modifier.fillMaxHeight().fillMaxWidth(.5f)
-                    .offset { IntOffset((half * slide * if (layoutDirection == LayoutDirection.Ltr) 1 else -1).roundToInt(), 0) }
+                Modifier.fillMaxHeight().fillMaxWidth(1f / modes.size)
+                    .offset { IntOffset((segment * slide).roundToInt(), 0) }
                     .clip(RoundedCornerShape(14.dp)).background(Color(0xFF315D85)),
             )
         }
         Row {
-        listOf(false, true).forEach { duel ->
-            val selected = duelSelected == duel
+        modes.forEach { tab ->
+            val duel = tab == HomeMode.DUEL
+            val selected = mode == tab
             Column(
                 Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
-                    .selectable(selected, role = Role.Tab, onClick = { onSelect(duel) })
-                    .padding(horizontal = 8.dp, vertical = 12.dp),
+                    .selectable(selected, role = Role.Tab, onClick = { onSelect(tab) })
+                    .padding(horizontal = if (onlineAvailable) 2.dp else 8.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 val iconColor = if (selected) Color(0xFF73F5FF) else Color(0xFFA3BDD5)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Canvas(Modifier.size(20.dp)) {
+                    if (!onlineAvailable) Canvas(Modifier.size(20.dp)) {
                         val stroke = 1.7.dp.toPx()
                         if (duel) {
                             drawLine(iconColor, Offset(size.width * .2f, size.height * .15f), Offset(size.width * .8f, size.height * .85f), stroke, cap = StrokeCap.Round)
@@ -121,14 +128,14 @@ internal fun HomeModeSelector(duelSelected: Boolean, onSelect: (Boolean) -> Unit
                         }
                     }
                     Text(
-                        stringResource(if (duel) Res.string.duel_mode_duel else Res.string.duel_mode_classic),
+                        if (tab == HomeMode.ONLINE) "ONLINE" else stringResource(if (duel) Res.string.duel_mode_duel else Res.string.duel_mode_classic),
                         color = if (selected) Color.White else Color(0xFFA3BDD5),
-                        fontSize = 15.sp,
+                        fontSize = if (onlineAvailable) 13.sp else 15.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
                 Text(
-                    stringResource(if (duel) Res.string.duel_mode_duel_players else Res.string.duel_mode_classic_players),
+                    if (tab == HomeMode.ONLINE) stringResource(Res.string.online_mode_players) else stringResource(if (duel) Res.string.duel_mode_duel_players else Res.string.duel_mode_classic_players),
                     color = Color(0xFFA8C9E2),
                     fontSize = 12.sp,
                 )

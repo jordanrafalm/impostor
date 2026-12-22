@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Impostor"
 include(":composeApp", ":shared:domain", ":shared:data")
+include(":server")

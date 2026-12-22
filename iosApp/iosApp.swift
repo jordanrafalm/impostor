@@ -1,21 +1,27 @@
 import SwiftUI
 import ComposeApp
 import FirebaseCore
+import FirebaseAnalytics
+import FirebaseAuth
+import FirebaseAppCheck
 import Foundation
 import CryptoKit
 import Security
 import StoreKit
 import UIKit
+import UserNotifications
 
 @main
 struct iosApp: App {
     init() {
         if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+            if OnlineHTTP.enabled { AppCheck.setAppCheckProviderFactory(OnlineAttestation()) }
             FirebaseApp.configure()
         }
         StoreKitBridge.install()
         DuelSnapshotBridge.install()
         AppUpdateLookup.install()
+        NotificationTapTracker.install()
     }
 
     var body: some Scene {
@@ -493,12 +499,104 @@ private struct ComposeRootView: UIViewControllerRepresentable {
         #else
         let debugUnlockCategories = false
         #endif
-        let viewController = MainViewControllerKt.MainViewController(debugUnlockCategories: debugUnlockCategories)
+        let viewController = MainViewControllerKt.MainViewController(debugUnlockCategories: debugUnlockCategories, bridge: OnlineHTTP.enabled ? OnlineHTTP() : nil)
         viewController.modalPresentationStyle = .fullScreen
         viewController.additionalSafeAreaInsets = .zero
         return viewController
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+    }
+}
+
+private final class NotificationTapTracker: NSObject, UNUserNotificationCenterDelegate {
+    private static var shared: NotificationTapTracker?
+
+    static func install() {
+        let tracker = NotificationTapTracker()
+        shared = tracker
+        UNUserNotificationCenter.current().delegate = tracker
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        let id = response.notification.request.identifier
+        let type: String
+        if id == "nye-2026" {
+            type = "nye_2026"
+        } else if id.hasPrefix("online-solo-") {
+            type = "online_promo"
+        } else {
+            type = "party_reminder"
+        }
+        Analytics.logEvent("notification_clicked", parameters: ["notification_type": type])
+        completionHandler()
+    }
+}
+
+private final class OnlineAttestation: NSObject, AppCheckProviderFactory {
+    func createProvider(with app: FirebaseApp) -> AppCheckProvider? {
+        #if DEBUG
+        return AppCheckDebugProvider(app: app)
+        #else
+        return AppAttestProvider(app: app)
+        #endif
+    }
+}
+
+private final class OnlineHTTP: NSObject, OnlineBridge, URLSessionTaskDelegate {
+    static var enabled: Bool { MainViewControllerKt.onlineEndpoint().hasPrefix("https://") }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+
+    func post(body: String, completion: @escaping (String) -> Void) {
+        Task { @MainActor in
+            guard FirebaseApp.app() != nil, let url = URL(string: MainViewControllerKt.onlineEndpoint())
+                else { completion(""); return }
+            do {
+                let deleting = body == #"{"op":"DELETE_ACCOUNT"}"#
+                let deleted = #"{"deleted":true}"#
+                let auth = Auth.auth()
+                if deleting && auth.currentUser == nil { completion(deleted); return }
+                let attestation = try await AppCheck.appCheck().token(forcingRefresh: false)
+                if !deleting && auth.currentUser == nil { _ = try await auth.signInAnonymously() }
+                guard let user = auth.currentUser, !deleting || user.isAnonymous else { completion(""); return }
+                let token = try await user.getIDToken()
+                var request = URLRequest(url: url, timeoutInterval: 15)
+                request.httpMethod = "POST"
+                request.httpBody = Data(body.utf8)
+                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+                request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+                request.setValue(attestation.token, forHTTPHeaderField: "X-Firebase-AppCheck")
+                if let payload = try JSONSerialization.jsonObject(with: Data(body.utf8)) as? [String: Any],
+                   payload["op"] as? String == "START" {
+                    for await result in StoreKit.Transaction.currentEntitlements {
+                        if case let .verified(transaction) = result,
+                           ["com.impostor.app.premium.monthly","com.impostor.app.premium.yearly"].contains(transaction.productID) {
+                            request.setValue("ios:" + result.jwsRepresentation, forHTTPHeaderField: "X-Store-Proof")
+                            break
+                        }
+                    }
+                }
+                let session = URLSession(configuration: .ephemeral, delegate: self, delegateQueue: nil)
+                defer { session.finishTasksAndInvalidate() }
+                let (data, response) = try await session.data(for: request)
+                guard (response as? HTTPURLResponse)?.statusCode == 200 else { completion(""); return }
+                let result = String(decoding: data, as: UTF8.self)
+                if deleting {
+                    guard result.trimmingCharacters(in: .whitespacesAndNewlines) == deleted,
+                          user.isAnonymous, auth.currentUser?.uid == user.uid else { completion(""); return }
+                    try await user.delete()
+                }
+                completion(result)
+            } catch { completion("") }
+        }
     }
 }

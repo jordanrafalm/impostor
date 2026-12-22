@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Privacy and guest account</string>
+    <string name="online_privacy_body">ONLINE creates a Firebase guest account. Your nickname and score appear on the leaderboard. Our server saves your game and sends clues, messages and game context to OpenAI so AI characters can respond. Avoid personal details. You can decline and play locally or withdraw consent later.</string>
+    <string name="online_privacy_accept">I agree</string>
+    <string name="online_privacy_decline">Decline</string>
+    <string name="online_privacy_withdraw">Withdraw consent</string>
+    <string name="online_delete_account">Delete guest account</string>
+    <string name="online_delete_warning">Permanently delete your ONLINE account, game data and leaderboard scores? This will not cancel your subscription.</string>
+    <string name="online_deleted">Guest account deleted.</string>
+    <string name="online_delete_failed">Deletion could not be confirmed. Please retry.</string>
+</resources>

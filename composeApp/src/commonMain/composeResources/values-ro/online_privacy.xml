@@ -1,0 +1,11 @@
+<resources>
+    <string name="online_privacy_title">Confidențialitate și cont de oaspete</string>
+    <string name="online_privacy_body">ONLINE creează un cont de oaspete Firebase. Pseudonimul și punctele apar în clasament. Serverul salvează partida și trimite indicii, mesaje și contextul jocului către OpenAI pentru răspunsurile personajelor AI. Nu introduce date personale. Poți refuza și juca local sau retrage acordul ulterior.</string>
+    <string name="online_privacy_accept">Sunt de acord</string>
+    <string name="online_privacy_decline">Refuz</string>
+    <string name="online_privacy_withdraw">Retrage acordul</string>
+    <string name="online_delete_account">Șterge contul de oaspete</string>
+    <string name="online_delete_warning">Ștergi definitiv contul ONLINE, datele jocului și punctele din clasament? Abonamentul rămâne activ.</string>
+    <string name="online_deleted">Cont șters.</string>
+    <string name="online_delete_failed">Ștergerea nu a fost confirmată. Încearcă din nou.</string>
+</resources>

@@ -9,12 +9,15 @@ import kotlin.test.assertTrue
 class AdaptiveLayoutTest {
     @Test
     fun `mode swipe requires threshold and follows tab order in both layout directions`() {
-        assertFalse(homeModeAfterSwipe(false, -47f, 48f, LayoutDirection.Ltr))
-        assertTrue(homeModeAfterSwipe(false, -48f, 48f, LayoutDirection.Ltr))
-        assertFalse(homeModeAfterSwipe(true, 48f, 48f, LayoutDirection.Ltr))
-        assertTrue(homeModeAfterSwipe(true, -80f, 48f, LayoutDirection.Ltr))
-        assertTrue(homeModeAfterSwipe(false, 48f, 48f, LayoutDirection.Rtl))
-        assertFalse(homeModeAfterSwipe(true, -48f, 48f, LayoutDirection.Rtl))
+        fun swipe(mode: HomeMode, drag: Float, rtl: Boolean = false, enabled: Boolean = true) =
+            homeModeAfterSwipe(mode, drag, 48f, if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr, enabled)
+        assertEquals(HomeMode.CLASSIC, swipe(HomeMode.CLASSIC, -47f))
+        assertEquals(HomeMode.DUEL, swipe(HomeMode.CLASSIC, -48f))
+        assertEquals(HomeMode.CLASSIC, swipe(HomeMode.DUEL, 48f))
+        assertEquals(HomeMode.ONLINE, swipe(HomeMode.DUEL, -80f))
+        assertEquals(HomeMode.DUEL, swipe(HomeMode.DUEL, -80f, enabled = false))
+        assertEquals(HomeMode.DUEL, swipe(HomeMode.CLASSIC, 48f, rtl = true))
+        assertEquals(HomeMode.DUEL, swipe(HomeMode.ONLINE, -48f, rtl = true))
     }
 
     @Test
