@@ -60,7 +60,12 @@ internal class SyncedCatalogRepositoryTest {
 
     @Test
     fun `should merge valid remote prompts after bundled prompts`() = runTest {
-        val repository = SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r2"), remote("r1")) }, FakeStore())
+        val repository = SyncedCatalogRepository(
+            bundled,
+            FakeSource { listOf(remote("r2"), remote("r1")) },
+            FakeStore(),
+            AppLocale.POLISH,
+        )
 
         repository.refresh()
 
@@ -70,7 +75,7 @@ internal class SyncedCatalogRepositoryTest {
     @Test
     fun `should keep bundled gameplay available when Firebase is not configured`() = runTest {
         val source = FirestorePromptSource { error("Firebase is not configured") }
-        val repository = SyncedCatalogRepository(bundled, source, FakeStore())
+        val repository = SyncedCatalogRepository(bundled, source, FakeStore(), AppLocale.POLISH)
 
         assertEquals(listOf("animals-001"), ids(repository))
         assertTrue(repository.refresh().isFailure)
@@ -80,7 +85,7 @@ internal class SyncedCatalogRepositoryTest {
     @Test
     fun `should not duplicate ids across repeated syncs or with bundled prompts`() = runTest {
         val source = FakeSource { listOf(remote("animals-001", text = "Inny"), remote("r1"), remote("r1")) }
-        val repository = SyncedCatalogRepository(bundled, source, FakeStore())
+        val repository = SyncedCatalogRepository(bundled, source, FakeStore(), AppLocale.POLISH)
 
         repository.refresh()
         repository.refresh()
@@ -94,14 +99,14 @@ internal class SyncedCatalogRepositoryTest {
         val store = FakeStore()
         var records = listOf(remote("r1", text = "Stary tekst", hint = "Stara podpowiedź"))
         val source = FakeSource { records }
-        val repository = SyncedCatalogRepository(bundled, source, store)
+        val repository = SyncedCatalogRepository(bundled, source, store, AppLocale.POLISH)
         repository.refresh()
 
         records = listOf(remote("r1", text = "Nowszy tekst", hint = "Nowa podpowiedź"))
         assertTrue(repository.refresh().isSuccess)
 
         assertEquals("Nowszy tekst", repository.prompts(setOf("animals")).last().text)
-        val restarted = SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store)
+        val restarted = SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store, AppLocale.POLISH)
         assertEquals("Nowszy tekst", restarted.prompts(setOf("animals")).last().text)
     }
 
@@ -113,7 +118,7 @@ internal class SyncedCatalogRepositoryTest {
                 remote("nocat", category = null), remote("blank", text = " "), remote("nohint", hint = null),
             )
         }
-        val repository = SyncedCatalogRepository(bundled, source, FakeStore())
+        val repository = SyncedCatalogRepository(bundled, source, FakeStore(), AppLocale.POLISH)
 
         repository.refresh()
 
@@ -123,9 +128,9 @@ internal class SyncedCatalogRepositoryTest {
     @Test
     fun `should reuse persisted snapshot after restart without network`() = runTest {
         val store = FakeStore()
-        SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, store).refresh()
+        SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, store, AppLocale.POLISH).refresh()
 
-        val restarted = SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store)
+        val restarted = SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store, AppLocale.POLISH)
 
         assertEquals(listOf("animals-001", "r1"), ids(restarted))
         restarted.refresh()
@@ -136,7 +141,7 @@ internal class SyncedCatalogRepositoryTest {
     fun `should keep last valid snapshot when fetch fails or returns only invalid data`() = runTest {
         val store = FakeStore()
         val source = FakeSource { listOf(remote("r1")) }
-        val repository = SyncedCatalogRepository(bundled, source, store)
+        val repository = SyncedCatalogRepository(bundled, source, store, AppLocale.POLISH)
         assertTrue(repository.refresh().isSuccess)
         val saved = store.value
 
@@ -153,7 +158,7 @@ internal class SyncedCatalogRepositoryTest {
     fun `should keep cached prompts when later response omits or deactivates them`() = runTest {
         val store = FakeStore()
         val source = FakeSource { listOf(remote("r1"), remote("r2")) }
-        val repository = SyncedCatalogRepository(bundled, source, store)
+        val repository = SyncedCatalogRepository(bundled, source, store, AppLocale.POLISH)
         repository.refresh()
 
         source.result = { listOf(remote("r1", active = false), remote("r3")) }
@@ -161,22 +166,22 @@ internal class SyncedCatalogRepositoryTest {
 
         val expected = listOf("animals-001", "r1", "r2", "r3")
         assertEquals(expected, ids(repository))
-        assertEquals(expected, ids(SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store)))
+        assertEquals(expected, ids(SyncedCatalogRepository(bundled, FakeSource { error("offline") }, store, AppLocale.POLISH)))
     }
 
     @Test
     fun `should fall back to bundled prompts when cache is corrupt or write fails`() = runTest {
-        val corrupt = SyncedCatalogRepository(bundled, FakeSource { emptyList() }, FakeStore("{not json"))
+        val corrupt = SyncedCatalogRepository(bundled, FakeSource { emptyList() }, FakeStore("{not json"), AppLocale.POLISH)
         assertEquals(listOf("animals-001"), ids(corrupt))
 
-        val failing = SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, FakeStore(failWrite = true))
+        val failing = SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, FakeStore(failWrite = true), AppLocale.POLISH)
         assertTrue(failing.refresh().isFailure)
         assertEquals(listOf("animals-001"), ids(failing))
     }
 
     @Test
     fun `should not change prompt lists already handed out`() = runTest {
-        val repository = SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, FakeStore())
+        val repository = SyncedCatalogRepository(bundled, FakeSource { listOf(remote("r1")) }, FakeStore(), AppLocale.POLISH)
         val before = repository.prompts(setOf("animals"))
 
         repository.refresh()
@@ -186,7 +191,7 @@ internal class SyncedCatalogRepositoryTest {
 
     @Test
     fun `should propagate cancellation from remote source`() = runTest {
-        val repository = SyncedCatalogRepository(bundled, FakeSource { throw CancellationException("stop") }, FakeStore())
+        val repository = SyncedCatalogRepository(bundled, FakeSource { throw CancellationException("stop") }, FakeStore(), AppLocale.POLISH)
 
         assertFailsWith<CancellationException> { repository.refresh() }
         assertTrue(ids(repository) == listOf("animals-001"))

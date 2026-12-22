@@ -10,7 +10,7 @@ internal class BundledCatalogRepositoryTest {
   @Test
   fun `should expose exactly the ordered adult prompt pairs`() {
     // Given
-    val repository = bundledCatalogRepository()
+    val repository = bundledCatalogRepository(AppLocale.POLISH)
     val expectedPairs = listOf(
       "Pocałunek" to "Pierwszy",
       "Flirt" to "Wzrok",
@@ -79,7 +79,7 @@ internal class BundledCatalogRepositoryTest {
   @Test
   fun `should expose all ordered sex category pairs in the active catalog`() {
     // Given
-    val repository = bundledCatalogRepository()
+    val repository = bundledCatalogRepository(AppLocale.POLISH)
     val expectedPairs = listOf(
       "Laska" to "Kolana",
       "Gardło" to "Łzy",
